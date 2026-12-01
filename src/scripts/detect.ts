@@ -1,9 +1,16 @@
 /**
- * Client-side entry point. Runs an animated "scan": each signal lights up in
- * turn, the gauge climbs as contributions add up, and once every signal has
- * been checked it shows a verdict plus the list of matched signals.
+ * Client-side entry point. Runs an animated scan: each weighted signal lights
+ * up in turn and the gauge climbs as its contribution is added. Four
+ * unweighted environment rows then run in the same list and do not move the
+ * gauge. The verdict lists only the weighted matches.
  * Everything runs locally in the browser.
  */
+import {
+  decideEnvCheck,
+  ENV_CHECKS,
+  envRowVerdict,
+  type EnvProbe,
+} from '../config/env-checks';
 import {
   regionForLang,
   riskBand,
@@ -110,6 +117,17 @@ function resetUI() {
     const dot = q('[data-field="dot"]', row);
     if (val) val.textContent = '';
     if (contrib) contrib.textContent = '';
+    if (dot) dot.className = 'dot';
+  }
+  for (const check of ENV_CHECKS) {
+    const row = q(`[data-env="${check.id}"]`);
+    if (!row) continue;
+    row.classList.remove('is-active', 'is-done');
+    row.classList.add('is-pending');
+    row.removeAttribute('data-verdict');
+    const val = q('[data-field="value"]', row);
+    const dot = q('[data-field="dot"]', row);
+    if (val) val.textContent = '';
     if (dot) dot.className = 'dot';
   }
 }
@@ -392,6 +410,81 @@ function initApiCopy() {
   });
 }
 
+interface UaData {
+  brands?: Array<{ brand: string }>;
+  mobile?: boolean;
+}
+
+function readEnvProbe(): Promise<EnvProbe> {
+  const nav = navigator as Navigator & { userAgentData?: UaData };
+  const uaData = nav.userAgentData;
+  const blink = uaData != null;
+  const probe: EnvProbe = {
+    webdriver: navigator.webdriver === true,
+    userAgent: navigator.userAgent || '',
+    brands: (uaData?.brands ?? []).map((brand) => brand.brand).filter(Boolean),
+    blink,
+    mobile: uaData?.mobile === true,
+    hasChromeObject: 'chrome' in window,
+    notificationPermission: typeof Notification === 'undefined' ? null : Notification.permission,
+    permissionsState: null,
+  };
+  if (!blink || !navigator.permissions?.query) return Promise.resolve(probe);
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(probe), 800);
+    navigator.permissions
+      .query({ name: 'notifications' })
+      .then((status) => {
+        probe.permissionsState = status.state;
+        clearTimeout(timer);
+        resolve(probe);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        resolve(probe);
+      });
+  });
+}
+
+/** Paint the four unweighted rows. Does not call setRing or change `total`. */
+async function runEnvChecks() {
+  let probe: EnvProbe;
+  try {
+    probe = await readEnvProbe();
+  } catch {
+    probe = {
+      webdriver: false,
+      userAgent: '',
+      brands: [],
+      blink: false,
+      mobile: false,
+      hasChromeObject: false,
+      notificationPermission: null,
+      permissionsState: null,
+    };
+  }
+
+  for (const check of ENV_CHECKS) {
+    const row = q(`[data-env="${check.id}"]`);
+    row?.classList.remove('is-pending');
+    row?.classList.add('is-active');
+    await delay(SCAN_STEP_MS);
+
+    const status = decideEnvCheck(check.id, probe);
+    const verdict = envRowVerdict(status);
+    if (row) {
+      const val = q('[data-field="value"]', row);
+      const dot = q('[data-field="dot"]', row);
+      if (val) val.textContent = t(`env.${status}`);
+      if (dot) dot.className = `dot dot--${verdict}`;
+      row.classList.remove('is-active');
+      row.classList.add('is-done');
+      row.setAttribute('data-verdict', verdict);
+    }
+    await delay(SETTLE_MS);
+  }
+}
+
 let running = false;
 
 async function run() {
@@ -443,6 +536,9 @@ async function run() {
     if (verdict !== 'low') hits.push({ signal, contribution });
     await delay(SETTLE_MS);
   }
+
+  // Environment rows share the list but never move the ring or the total.
+  await runEnvChecks();
 
   finalize(Math.min(100, total), hits);
   document.dispatchEvent(new CustomEvent('fc:scan-complete'));

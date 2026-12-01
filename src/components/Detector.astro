@@ -2,6 +2,7 @@
 import { localePath, type Lang } from '../i18n/locales';
 import { localize } from '../i18n/localize';
 import { useTranslations } from '../i18n/ui';
+import { ENV_CHECKS } from '../config/env-checks';
 import { regionForLang, signalsFor } from '../config/signals';
 import { getGuide, type GuideArticle } from '../config/guides';
 import SiteHeader from './SiteHeader.astro';
@@ -167,7 +168,27 @@ const apiExamples = [
           </li>
         ))
       }
+      {
+        ENV_CHECKS.map((check) => (
+          <li class="scan-row is-pending" data-env={check.id}>
+            <span class="scan-row__icon" set:html={check.icon} />
+            <span class="scan-row__main">
+              <span class="scan-row__name">
+                {t(`env.${check.id}.name`)}
+                <span class="badge">{t('env.badge')}</span>
+              </span>
+              <span class="scan-row__desc">{t(`env.${check.id}.desc`)}</span>
+            </span>
+            <span class="scan-row__status">
+              <span class="scan-row__value" data-field="value" />
+              <span class="dot" data-field="dot" />
+              <span class="spinner" aria-hidden="true" />
+            </span>
+          </li>
+        ))
+      }
     </ol>
+    <p class="scan-note">{t('env.note')}</p>
   </section>
 
   <section id="how-sec" aria-labelledby="how-title">

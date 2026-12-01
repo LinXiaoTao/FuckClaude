@@ -174,6 +174,23 @@ export const ui = {
     'signal.emoji.desc':
       'OS vendor guessed from the user agent; a weak, loosely correlated signal.',
 
+    'env.webdriver.name': 'Automation flag',
+    'env.webdriver.desc':
+      'navigator.webdriver is true when the browser says automation is driving it.',
+    'env.headless-ua.name': 'Headless browser name',
+    'env.headless-ua.desc': 'The user agent or client-hint brands contain HeadlessChrome.',
+    'env.chrome-object.name': 'Chrome object',
+    'env.chrome-object.desc':
+      'Desktop Chrome normally exposes window.chrome. Firefox, Safari, mobile Chrome, and other browsers are marked not applicable.',
+    'env.notification-permission.name': 'Notification permission',
+    'env.notification-permission.desc':
+      'On Chromium, a Permissions API state of prompt together with Notification.permission denied is an automation tell. A denial by itself is not. Firefox, Safari, and other non-Chromium browsers are marked not applicable.',
+    'env.badge': 'Not scored',
+    'env.note': 'The last four rows stay on this list and are not added to the 0–100 score.',
+    'env.clear': 'No',
+    'env.hit': 'Yes',
+    'env.na': 'N/A',
+
     'scan.detecting': 'Checking',
     'scan.ready': 'Ready to scan',
     'result.hitsTitle': 'Matched signals',
@@ -771,6 +788,22 @@ export const ui = {
       '探测浏览器 RTCPeerConnection 是否通过 STUN 服务泄露真实内网或公网 IP。',
     'signal.emoji.name': 'Emoji 渲染风格',
     'signal.emoji.desc': '由 UA 推断操作系统厂商，弱相关信号。',
+
+    'env.webdriver.name': '自动化标记',
+    'env.webdriver.desc': 'navigator.webdriver 为 true 时，浏览器声明自己正被自动化程序驱动。',
+    'env.headless-ua.name': '无头浏览器名称',
+    'env.headless-ua.desc': 'User-Agent 或客户端提示 brands 中含有 HeadlessChrome。',
+    'env.chrome-object.name': 'Chrome 对象',
+    'env.chrome-object.desc':
+      '桌面版 Chrome 通常存在 window.chrome。Firefox、Safari、手机版 Chrome 以及其他浏览器标为不适用。',
+    'env.notification-permission.name': '通知权限',
+    'env.notification-permission.desc':
+      '在 Chromium 上，Permissions API 为 prompt 且 Notification.permission 为 denied 是自动化痕迹。仅用户自己拒绝通知不算。Firefox、Safari 以及其他非 Chromium 浏览器标为不适用。',
+    'env.badge': '不计分',
+    'env.note': '最后四行留在这张列表里，不计入 0–100 分。',
+    'env.clear': '无',
+    'env.hit': '有',
+    'env.na': '不适用',
 
     'scan.detecting': '检测中',
     'scan.ready': '待检测',

@@ -143,6 +143,23 @@ export default {
   'signal.emoji.desc':
     'Fabricante del SO inferido del user agent; señal débil y poco correlacionada.',
 
+  'env.webdriver.name': 'Indicador de automatización',
+  'env.webdriver.desc':
+    'navigator.webdriver es true cuando el navegador declara que lo controla un programa de automatización.',
+  'env.headless-ua.name': 'Nombre de navegador headless',
+  'env.headless-ua.desc': 'El user agent o las marcas de client hints contienen HeadlessChrome.',
+  'env.chrome-object.name': 'Objeto Chrome',
+  'env.chrome-object.desc':
+    'Chrome de escritorio suele exponer window.chrome. Firefox, Safari, Chrome móvil y otros navegadores se marcan como no aplicable.',
+  'env.notification-permission.name': 'Permiso de notificaciones',
+  'env.notification-permission.desc':
+    'En Chromium, un estado prompt de la Permissions API junto con Notification.permission denied es una señal de automatización. Una denegación por sí sola no cuenta. Firefox, Safari y otros navegadores que no son Chromium se marcan como no aplicable.',
+  'env.badge': 'Sin puntaje',
+  'env.note': 'Las últimas cuatro filas siguen en esta lista y no se suman a la puntuación de 0–100.',
+  'env.clear': 'No',
+  'env.hit': 'Sí',
+  'env.na': 'N/A',
+
   'scan.detecting': 'Comprobando',
   'scan.ready': 'Listo para escanear',
   'result.hitsTitle': 'Señales coincidentes',

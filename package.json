@@ -20,7 +20,8 @@
     "i18n:validate": "tsx scripts/i18n-validate.mjs",
     "signals:check": "tsx scripts/signals-check.mjs",
     "memorial:check": "tsx scripts/memorial-check.mjs",
-    "whoami:check": "tsx scripts/whoami-check.mjs"
+    "whoami:check": "tsx scripts/whoami-check.mjs",
+    "env:check": "tsx scripts/env-checks.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

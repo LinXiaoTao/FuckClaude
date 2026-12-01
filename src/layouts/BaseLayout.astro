@@ -950,6 +950,9 @@ const jsonLd = {
       .scan-row[data-verdict='high']::before {
         background: var(--high);
       }
+      .scan-row[data-verdict='na']::before {
+        background: var(--muted-2);
+      }
       .scan-row.is-active::after {
         content: '';
         position: absolute;
@@ -1085,6 +1088,15 @@ const jsonLd = {
       }
       .dot--high {
         background: var(--high);
+      }
+      .dot--na {
+        background: var(--muted-2);
+      }
+      .scan-note {
+        margin: 12px 0 0;
+        max-width: 76ch;
+        color: var(--muted);
+        font-size: 0.84rem;
       }
 
       /* ---------- how + faq ---------- */
