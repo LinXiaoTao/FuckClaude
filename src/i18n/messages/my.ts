@@ -141,6 +141,23 @@ export default {
   'signal.emoji.name': 'Emoji render ပုံစံ',
   'signal.emoji.desc': 'user agent မှ OS vendor ခန့်မှန်းခြင်း။ အားနည်းပြီး ချိတ်ဆက်မှု လျော့သော signal။',
 
+  'env.webdriver.name': 'အလိုအလျောက် မောင်းနှင်မှု အမှတ်',
+  'env.webdriver.desc':
+    'browser က အလိုအလျောက် ပရိုဂရမ်က မောင်းနေသည်ဟု ပြောသောအခါ navigator.webdriver သည် true ဖြစ်သည်။',
+  'env.headless-ua.name': 'Headless browser အမည်',
+  'env.headless-ua.desc': 'User-Agent သို့မဟုတ် client-hint brands တွင် HeadlessChrome ပါသည်။',
+  'env.chrome-object.name': 'Chrome object',
+  'env.chrome-object.desc':
+    'Desktop Chrome တွင် window.chrome ပုံမှန်ရှိသည်။ Firefox၊ Safari၊ မိုဘိုင်း Chrome နှင့် အခြား browser များကို မသက်ဆိုင်ဟု ပြသည်။',
+  'env.notification-permission.name': 'အသိပေးချက် ခွင့်ပြုချက်',
+  'env.notification-permission.desc':
+    'Chromium တွင် Permissions API က prompt ဖြစ်ပြီး Notification.permission က denied ဖြစ်ခြင်းသည် အလိုအလျောက် မောင်းနှင်မှု လက္ခဏာဖြစ်သည်။ အသုံးပြုသူ ငြင်းပယ်ခြင်းတစ်ခုတည်းကို မရေတွက်ပါ။ Firefox၊ Safari နှင့် Chromium မဟုတ်သော browser များကို မသက်ဆိုင်ဟု ပြသည်။',
+  'env.badge': 'အမှတ်မထည့်',
+  'env.note': 'နောက်ဆုံး လေးကြောင်းသည် ဤစာရင်းတွင် ရှိနေပြီး ၀–၁၀၀ အမှတ်ထဲ မဝင်ပါ။',
+  'env.clear': 'မရှိ',
+  'env.hit': 'ရှိ',
+  'env.na': 'N/A',
+
   'scan.detecting': 'စစ်ဆေးနေသည်',
   'scan.ready': 'စကင်စစ်ဆေးရန် အဆင်သင့်',
   'result.hitsTitle': 'တိုက်ဆိုင် signal များ',

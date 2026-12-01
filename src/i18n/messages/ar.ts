@@ -142,6 +142,23 @@ export default {
   'signal.emoji.name': 'أسلوب عرض Emoji',
   'signal.emoji.desc': 'مورّد نظام التشغيل مُستنتج من user agent؛ إشارة ضعيفة وارتباطها فضفاض.',
 
+  'env.webdriver.name': 'علامة الأتمتة',
+  'env.webdriver.desc':
+    'يكون navigator.webdriver بقيمة true عندما يصرّح المتصفح بأن برنامجاً آلياً يقوده.',
+  'env.headless-ua.name': 'اسم متصفح headless',
+  'env.headless-ua.desc': 'يحتوي وكيل المستخدم أو علامات client hints على HeadlessChrome.',
+  'env.chrome-object.name': 'كائن Chrome',
+  'env.chrome-object.desc':
+    'يعرض Chrome لسطح المكتب عادةً window.chrome. يُعلَّم Firefox وSafari وChrome للهاتف والمتصفحات الأخرى بأنها غير منطبقة.',
+  'env.notification-permission.name': 'إذن الإشعارات',
+  'env.notification-permission.desc':
+    'في Chromium، حالة prompt من Permissions API مع Notification.permission بقيمة denied علامة أتمتة. الرفض وحده لا يُحتسب. Firefox وSafari والمتصفحات غير Chromium تُعلَّم بأنها غير منطبقة.',
+  'env.badge': 'خارج الدرجة',
+  'env.note': 'تبقى الصفوف الأربعة الأخيرة في هذه القائمة ولا تُضاف إلى الدرجة 0–100.',
+  'env.clear': 'لا',
+  'env.hit': 'نعم',
+  'env.na': 'N/A',
+
   'scan.detecting': 'جارٍ الفحص',
   'scan.ready': 'جاهز للفحص',
   'result.hitsTitle': 'إشارات متطابقة',

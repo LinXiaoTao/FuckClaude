@@ -142,6 +142,23 @@ export default {
   'signal.emoji.name': 'سبک رندر ایموجی',
   'signal.emoji.desc': 'سازندهٔ سیستم‌عامل از user agent حدس زده می‌شود؛ سیگنال ضعیف و کم‌همبستگی.',
 
+  'env.webdriver.name': 'نشان خودکارسازی',
+  'env.webdriver.desc':
+    'وقتی navigator.webdriver برابر true باشد، مرورگر می‌گوید یک برنامهٔ خودکار آن را می‌راند.',
+  'env.headless-ua.name': 'نام مرورگر headless',
+  'env.headless-ua.desc': 'User-Agent یا برندهای client hint شامل HeadlessChrome است.',
+  'env.chrome-object.name': 'شیء Chrome',
+  'env.chrome-object.desc':
+    'Chrome رومیزی معمولاً window.chrome دارد. Firefox، Safari، Chrome موبایل و مرورگرهای دیگر «نامربوط» علامت می‌خورند.',
+  'env.notification-permission.name': 'اجازهٔ اعلان',
+  'env.notification-permission.desc':
+    'در Chromium، حالت prompt در Permissions API همراه با Notification.permission برابر denied نشانهٔ خودکارسازی است. رد کردن اعلان به‌تنهایی حساب نمی‌شود. Firefox، Safari و مرورگرهای غیر Chromium «نامربوط» هستند.',
+  'env.badge': 'بدون امتیاز',
+  'env.note': 'چهار ردیف آخر در همین فهرست می‌مانند و به امتیاز ۰–۱۰۰ اضافه نمی‌شوند.',
+  'env.clear': 'خیر',
+  'env.hit': 'بله',
+  'env.na': 'N/A',
+
   'scan.detecting': 'در حال بررسی',
   'scan.ready': 'آمادهٔ اسکن',
   'result.hitsTitle': 'سیگنال‌های منطبق',

@@ -146,6 +146,23 @@ export default {
   'signal.emoji.name': 'Стиль отрисовки emoji',
   'signal.emoji.desc': 'Вендор ОС угадывается по user agent; слабый, слабо коррелированный сигнал.',
 
+  'env.webdriver.name': 'Флаг автоматизации',
+  'env.webdriver.desc':
+    'navigator.webdriver равен true, когда браузер сообщает, что им управляет автоматизация.',
+  'env.headless-ua.name': 'Имя headless-браузера',
+  'env.headless-ua.desc': 'User-Agent или бренды client hints содержат HeadlessChrome.',
+  'env.chrome-object.name': 'Объект Chrome',
+  'env.chrome-object.desc':
+    'У настольного Chrome обычно есть window.chrome. Firefox, Safari, мобильный Chrome и другие браузеры помечаются как неприменимо.',
+  'env.notification-permission.name': 'Разрешение уведомлений',
+  'env.notification-permission.desc':
+    'В Chromium состояние prompt у Permissions API вместе с Notification.permission denied — признак автоматизации. Сам по себе отказ пользователя не считается. Firefox, Safari и другие не-Chromium браузеры помечаются как неприменимо.',
+  'env.badge': 'Не в оценке',
+  'env.note': 'Последние четыре строки остаются в этом списке и не входят в оценку 0–100.',
+  'env.clear': 'Нет',
+  'env.hit': 'Да',
+  'env.na': 'Н/П',
+
   'scan.detecting': 'Проверка',
   'scan.ready': 'Готово к сканированию',
   'result.hitsTitle': 'Совпавшие сигналы',
