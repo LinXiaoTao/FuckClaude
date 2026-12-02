@@ -94,6 +94,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'ရန်ပုံငွေ',
+  'sponsors.offers': '{name} ထောက်ပံ့သော ကမ်းလှမ်းချက်များ။ စည်းမျဉ်းများကို sponsor က သတ်မှတ်သည်။',
   'sponsors.cta': 'ဤနေရာတွင် ပေါ်ချင်ပါသလား?',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

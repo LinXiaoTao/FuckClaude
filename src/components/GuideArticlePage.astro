@@ -7,6 +7,7 @@ import { GUIDE_CATEGORIES, getGuide, getRelatedGuides, toIsoDate } from '../conf
 import { SITE_AUTHOR } from '../config/site';
 import I18nNotice from './I18nNotice.astro';
 import { resolveGuideBody } from '../i18n/guide-content';
+import GuideSponsorBanner from './GuideSponsorBanner.astro';
 import { LOCALES, localePath, type Lang } from '../i18n/locales';
 import { localize, translationNoticeApplies } from '../i18n/localize';
 import { useTranslations } from '../i18n/ui';
@@ -37,7 +38,6 @@ const thinEnDuplicate = bodySource === 'fallback' && lang !== 'en' && lang !== '
 const { html, toc } = prepareArticleHtml(rawHtml, t('guides.tableLabel'));
 const readTime = t('guides.readTime').replace('{n}', String(estimateReadMinutes(rawHtml, lang)));
 const relatedGuides = getRelatedGuides(guide);
-
 const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
 const currentUrl = new URL(articlePath, site).href;
 const homeUrl = new URL(home, site).href;
@@ -143,6 +143,8 @@ const jsonLdExtra = [
       }
 
       <div class="article__body prose" set:html={html} />
+
+      <GuideSponsorBanner lang={lang} slug={slug} />
 
       {
         guide.sources && guide.sources.length > 0 && (

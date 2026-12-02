@@ -95,6 +95,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'برعاية',
+  'sponsors.offers': 'عروض من {name}. الراعي يحدّد الشروط.',
   'sponsors.cta': 'تريد الظهور هنا؟',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

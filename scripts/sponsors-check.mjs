@@ -1,0 +1,182 @@
+/**
+ * Validates sponsor config, assets, guide placeholders, and UI keys.
+ * Run: npm run sponsors:check
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GUIDES } from '../src/config/guides.ts';
+import { GUIDE_CONTENT } from '../src/content/guidesData.ts';
+import { ui } from '../src/i18n/ui.ts';
+import { LOCALES } from '../src/i18n/locales.ts';
+import {
+  SPONSORS,
+  activePerks,
+  campaignState,
+  getSponsor,
+  guidePlacementFor,
+} from '../src/config/sponsors.ts';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(__dirname, '..');
+const publicDir = path.join(root, 'public');
+
+const SPONSOR_ANCHOR = /data-sponsor="([^"]+)"/g;
+const errors = [];
+
+function fail(msg) {
+  errors.push(msg);
+}
+
+const ids = new Set();
+for (const sponsor of SPONSORS) {
+  if (ids.has(sponsor.id)) fail(`Duplicate sponsor id: ${sponsor.id}`);
+  ids.add(sponsor.id);
+  for (const lang of ['en', 'zh']) {
+    const url = sponsor.url[lang];
+    if (!url?.startsWith('https://')) fail(`Sponsor ${sponsor.id} url.${lang} is not https`);
+  }
+  const logoPath = path.join(publicDir, sponsor.logo.replace(/^\//, ''));
+  if (!fs.existsSync(logoPath)) fail(`Missing logo file: ${sponsor.logo}`);
+
+  if (sponsor.campaign) {
+    const endMs = Date.parse(sponsor.campaign.endsAt);
+    if (Number.isNaN(endMs)) fail(`Invalid endsAt for ${sponsor.id}: ${sponsor.campaign.endsAt}`);
+    const beforeEnd = new Date(endMs - 1);
+    const atEnd = new Date(endMs);
+    if (campaignState(sponsor.campaign, beforeEnd) !== 'active') {
+      fail(`campaignState should be active just before endsAt for ${sponsor.id}`);
+    }
+    if (campaignState(sponsor.campaign, atEnd) !== 'ended') {
+      fail(`campaignState should be ended at endsAt for ${sponsor.id}`);
+    }
+    for (const lang of Object.keys(sponsor.campaign.images)) {
+      if (!(lang in LOCALES)) fail(`Campaign image locale invalid: ${lang}`);
+      const img = sponsor.campaign.images[lang];
+      if (!img) continue;
+      const imgPath = path.join(publicDir, img.src.replace(/^\//, ''));
+      if (!fs.existsSync(imgPath)) fail(`Missing campaign image: ${img.src}`);
+    }
+  }
+
+  if (sponsor.guides) {
+    for (const slug of sponsor.guides.slugs) {
+      const listed = GUIDES.some((g) => g.slug === slug && g.listed !== false);
+      if (!listed) fail(`Guide slug not listed in GUIDES: ${slug}`);
+      if (!guidePlacementFor(slug)) fail(`guidePlacementFor failed for ${slug}`);
+    }
+  }
+
+  if (sponsor.perks?.length) {
+    const perkIds = new Set();
+    for (const perk of sponsor.perks) {
+      if (perkIds.has(perk.id)) fail(`Duplicate perk id for ${sponsor.id}: ${perk.id}`);
+      perkIds.add(perk.id);
+      if (perk.endsAt !== undefined && Number.isNaN(Date.parse(perk.endsAt))) {
+        fail(`Invalid perk.endsAt for ${sponsor.id}/${perk.id}: ${perk.endsAt}`);
+      }
+      for (const lang of ['en', 'zh']) {
+        const text = perk.text[lang] ?? '';
+        const codeCount = (text.match(/\{code\}/g) ?? []).length;
+        if (perk.code) {
+          if (codeCount !== 1) {
+            fail(
+              `Perk ${sponsor.id}/${perk.id} text.${lang} must contain {code} exactly once, got ${codeCount}`,
+            );
+          }
+        } else if (codeCount !== 0) {
+          fail(`Perk ${sponsor.id}/${perk.id} text.${lang} must not contain {code}`);
+        }
+      }
+    }
+  }
+}
+
+const adspower = getSponsor('adspower');
+const dec2026 = new Date('2026-12-01T00:00:00Z');
+const feb28 = new Date('2027-02-28T00:00:00Z');
+const mar1 = new Date('2027-03-01T00:00:00Z');
+const activeDec = activePerks(adspower, dec2026).map((p) => p.id).sort();
+const activeFeb28 = activePerks(adspower, feb28).map((p) => p.id).sort();
+const activeMar1 = activePerks(adspower, mar1).map((p) => p.id).sort();
+if (activeDec.join(',') !== 'discount-code,weekly-pass') {
+  fail(`activePerks at 2026-12-01 expected weekly-pass+discount-code, got ${activeDec.join(',')}`);
+}
+if (activeFeb28.join(',') !== 'discount-code') {
+  fail(`activePerks at 2027-02-28 expected discount-code only, got ${activeFeb28.join(',')}`);
+}
+if (activeMar1.join(',') !== 'discount-code') {
+  fail(`activePerks at 2027-03-01 expected discount-code only, got ${activeMar1.join(',')}`);
+}
+
+function countSponsorAnchors(html) {
+  return [...html.matchAll(SPONSOR_ANCHOR)].length;
+}
+
+function loadGuideI18nBodies() {
+  const dir = path.join(root, 'src/content/guides-i18n');
+  const out = {};
+  for (const lang of fs.readdirSync(dir)) {
+    const langDir = path.join(dir, lang);
+    if (!fs.statSync(langDir).isDirectory()) continue;
+    out[lang] = {};
+    for (const file of fs.readdirSync(langDir)) {
+      if (!file.endsWith('.ts')) continue;
+      const slug = file.replace(/\.ts$/, '');
+      const text = fs.readFileSync(path.join(langDir, file), 'utf8');
+      const m = text.match(/content:\s*`([\s\S]*)`\s*,?\s*$/m);
+      out[lang][slug] = m ? m[1] : '';
+    }
+  }
+  return out;
+}
+
+const i18nBodies = loadGuideI18nBodies();
+
+for (const [slug, body] of Object.entries(GUIDE_CONTENT)) {
+  const enHtml = body.en ?? '';
+  const enCount = countSponsorAnchors(enHtml);
+  const zhCount = countSponsorAnchors(body.zh ?? '');
+  if (enCount !== zhCount) {
+    fail(`Guide ${slug}: en/zh data-sponsor count mismatch (${enCount} vs ${zhCount})`);
+  }
+
+  const checkHtml = (html, label) => {
+    for (const match of html.matchAll(SPONSOR_ANCHOR)) {
+      const id = match[1];
+      try {
+        getSponsor(id);
+      } catch {
+        fail(`${label} ${slug}: unknown data-sponsor="${id}"`);
+      }
+    }
+  };
+  checkHtml(enHtml, 'en');
+  checkHtml(body.zh ?? '', 'zh');
+
+  for (const [lang, slugs] of Object.entries(i18nBodies)) {
+    const html = slugs[slug];
+    if (!html) continue;
+    const count = countSponsorAnchors(html);
+    if (count !== enCount) {
+      fail(`Guide ${slug} (${lang}): expected ${enCount} data-sponsor anchors, got ${count}`);
+    }
+    checkHtml(html, lang);
+  }
+}
+
+if (!('sponsors.offers' in ui.en)) fail('Missing ui.en key: sponsors.offers');
+if (!('sponsors.offers' in ui.zh)) fail('Missing ui.zh key: sponsors.offers');
+if (!ui.en['sponsors.offers']?.includes('{name}')) {
+  fail('ui.en sponsors.offers must contain {name}');
+}
+if (!ui.zh['sponsors.offers']?.includes('{name}')) {
+  fail('ui.zh sponsors.offers must contain {name}');
+}
+
+if (errors.length) {
+  console.error('sponsors:check failed:\n' + errors.map((e) => `  - ${e}`).join('\n'));
+  process.exit(1);
+}
+
+console.log('sponsors:check passed');

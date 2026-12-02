@@ -123,7 +123,7 @@ date
 </ul>
 
 <h2>3. Lista de aislamiento con navegador anti-detección</h2>
-<p>Cuando un equipo opera legítimamente cuentas separadas (por ejemplo, asientos individuales de empresa), los navegadores anti-detección (AdsPower, GoLogin, Multilogin, etc.) mantienen la configuración de cada perfil separada y coherente. Esto es higiene del entorno, no una forma de eludir los términos de Anthropic: compartir cuentas, evadir prohibiciones y acceder desde regiones no compatibles siguen siendo contrarios a las reglas.</p>
+<p>Cuando un equipo opera legítimamente cuentas separadas (por ejemplo, asientos individuales de empresa), los navegadores anti-detección (<a data-sponsor="adspower">AdsPower</a>, GoLogin, Multilogin, etc.) mantienen la configuración de cada perfil separada y coherente. Esto es higiene del entorno, no una forma de eludir los términos de Anthropic: compartir cuentas, evadir prohibiciones y acceder desde regiones no compatibles siguen siendo contrarios a las reglas.</p>
 
 <ol>
   <li><strong>Un perfil dedicado por cuenta:</strong> Nunca comparta cookies ni localStorage entre asientos Pro.</li>

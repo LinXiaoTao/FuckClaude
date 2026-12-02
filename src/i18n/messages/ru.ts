@@ -95,6 +95,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'Реклама',
+  'sponsors.offers': 'Предложения от {name}. Условия задаёт спонсор.',
   'sponsors.cta': 'Хотите попасть в список?',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

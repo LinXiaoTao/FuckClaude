@@ -184,7 +184,7 @@ export const TRUST_CONTENT: Record<TrustPageId, { en: string; zh: string }> = {
 <p>The China-user scanner runs in your browser and we keep no logs of those signals. The separate IP purity check (<a href="/ip/">/ip</a>) sends your egress IP to <code>/api/ip</code>, which queries third-party reputation sources and keeps only a short in-memory cache. If you believe we hold information about you, or you want to ask about cookies used by Google AdSense or Google Analytics on this site, email us with the subject line "Privacy request". See the <a href="/privacy/">Privacy Policy</a> for details and opt-out links.</p>
 
 <h2>Advertising and Sponsorship</h2>
-<p>Ads on this site are served by Google AdSense, and sponsor placements are labeled as sponsored. For sponsorship inquiries, email us with your product, the regions you target, and the placement you are interested in. Sponsorship never changes the content of our guides or the detector's scoring.</p>
+<p>Ads on this site are served by Google AdSense, and sponsor placements are labeled as sponsored. Some guide pages also contain affiliate links in the article text and sponsored banners. If you sign up or buy through one of them, we may earn a commission at no extra cost to you. For sponsorship inquiries, email us with your product, the regions you target, and the placement you are interested in. Sponsorship never changes the detector's scoring or the official facts and sources cited in our guides.</p>
 
 <h2>What We Cannot Help With</h2>
 <p>Fuck Claude is an independent project, not Anthropic. We cannot restore, unlock or review Claude accounts, process refunds, or change anything on your Anthropic subscription. For those, contact <a href="https://support.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic Support</a>. Our <a href="/guides/account-appeal-and-recovery-sop/">appeal guide</a> explains how the official appeal process works.</p>
@@ -216,7 +216,7 @@ export const TRUST_CONTENT: Record<TrustPageId, { en: string; zh: string }> = {
 <p>中国用户检测在浏览器内运行，我们不保存这些信号的日志。单独的 IP 纯净度检查（<a href="/zh/ip/">/zh/ip</a>）会把出口 IP 发到 <code>/api/ip</code>，由第三方信誉源查询，并且只做短时内存缓存。如果你认为我们保存了与你有关的信息，或想咨询本站 Google AdSense、Google Analytics 使用的 Cookie，请发邮件并在标题注明“隐私请求”。详细说明与退出个性化广告的方式见 <a href="/zh/privacy/">隐私政策</a>。</p>
 
 <h2>广告与赞助</h2>
-<p>本站广告由 Google AdSense 投放，赞助位会明确标注为赞助内容。赞助合作请发邮件说明产品、目标地区和希望的展示位置。赞助不会影响指南内容或检测器的评分。</p>
+<p>本站广告由 Google AdSense 投放，赞助位会明确标注为赞助内容。部分指南页还在正文中含有联盟链接，并含有赞助横幅；若你通过其中任一链接注册或购买，我们可能会获得佣金，且不会向你收取额外费用。赞助合作请发邮件说明产品、目标地区及希望的展示位置。赞助不会影响检测器评分，也不会改变指南中引用的官方事实与来源。</p>
 
 <h2>我们无法处理的事项</h2>
 <p>Fuck Claude 是独立项目，不是 Anthropic。我们无法恢复、解封或审核 Claude 账号，无法处理退款，也无法修改你的 Anthropic 订阅。这些问题请联系 <a href="https://support.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic 官方支持</a>。官方申诉流程可参考本站的 <a href="/zh/guides/account-appeal-and-recovery-sop/">申诉指南</a>。</p>

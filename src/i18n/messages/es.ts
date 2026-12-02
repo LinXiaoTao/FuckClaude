@@ -95,6 +95,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'Patrocinado',
+  'sponsors.offers': 'Ofertas de {name}. El patrocinador fija los términos.',
   'sponsors.cta': '¿Quiere aparecer aquí?',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

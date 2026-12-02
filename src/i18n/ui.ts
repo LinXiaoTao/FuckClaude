@@ -122,6 +122,7 @@ export const ui = {
     'hero.scoreOutOf': '/ 100',
 
     'sponsors.label': 'Sponsored',
+    'sponsors.offers': 'Offers from {name}. The sponsor sets the terms.',
     'sponsors.cta': 'Want to be listed here?',
 
     'result.sponsor.brand': 'CDND · CODE NEVER DIE',
@@ -742,6 +743,7 @@ export const ui = {
     'hero.scoreOutOf': '/ 100',
 
     'sponsors.label': '赞助',
+    'sponsors.offers': '{name} 提供的优惠，条款由赞助商设定。',
     'sponsors.cta': '想显示在下方？',
 
     'result.sponsor.brand': 'CDND · CODE NEVER DIE',

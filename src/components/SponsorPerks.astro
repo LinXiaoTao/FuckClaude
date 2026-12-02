@@ -1,0 +1,97 @@
+---
+import { activePerks, type Sponsor } from '../config/sponsors';
+import { localize } from '../i18n/localize';
+import type { Lang } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  sponsor: Sponsor;
+  compact?: boolean;
+}
+
+const { lang, sponsor, compact = false } = Astro.props;
+const t = useTranslations(lang);
+const perks = activePerks(sponsor, new Date());
+const label = t('sponsors.offers').replace('{name}', sponsor.name);
+---
+
+{
+  perks.length > 0 && (
+    <div class:list={['sponsor-perks', { 'sponsor-perks--compact': compact }]} data-perks>
+      <p class="sponsor-perks__label">{label}</p>
+      <ul class="sponsor-perks__list">
+        {perks.map((perk) => {
+          const text = localize(perk.text, lang);
+          const parts = perk.code ? text.split('{code}') : null;
+          return (
+            <li class="sponsor-perks__item" {...(perk.endsAt ? { 'data-ends-at': perk.endsAt } : {})}>
+              {parts ? (
+                <>
+                  {parts[0]}
+                  <code class="sponsor-perks__code">{perk.code}</code>
+                  {parts[1]}
+                </>
+              ) : (
+                text
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .sponsor-perks {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  }
+  .sponsor-perks__label {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .sponsor-perks__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sponsor-perks__item {
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .sponsor-perks__code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    user-select: all;
+  }
+  .sponsor-perks--compact {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .sponsor-perks--compact .sponsor-perks__label {
+    margin-bottom: 6px;
+    font-size: 0.64rem;
+  }
+  .sponsor-perks--compact .sponsor-perks__list {
+    gap: 6px;
+  }
+  .sponsor-perks--compact .sponsor-perks__item {
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import { activeCampaign } from '../config/sponsors';
+import { localize } from '../i18n/localize';
+import type { Lang } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+import SponsorPerks from './SponsorPerks.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const slot = activeCampaign(lang, new Date());
+if (!slot) {
+  return null;
+}
+
+const { sponsor, campaign, image } = slot;
+const href = localize(sponsor.url, lang);
+---
+
+<aside
+  class="campaign-rail"
+  aria-label={t('sponsors.label')}
+  data-ends-at={campaign.endsAt}
+>
+  <span class="campaign-rail__label">{t('sponsors.label')}</span>
+  <a
+    class="campaign-rail__link"
+    href={href}
+    target="_blank"
+    rel="sponsored nofollow noopener noreferrer"
+    data-ga-event="sponsor_click"
+    data-ga-id="adspower-bf"
+  >
+    <img
+      class="campaign-rail__img"
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={image.alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <SponsorPerks lang={lang} sponsor={sponsor} compact />
+</aside>
+
+<script>import '../scripts/campaign';</script>
+
+<style>
+  .campaign-rail {
+    margin: 14px auto 0;
+    max-width: min(320px, 100%);
+    padding: 10px 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+  .campaign-rail__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .campaign-rail__link {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .campaign-rail__link:hover {
+    text-decoration: none;
+    opacity: 0.96;
+  }
+  .campaign-rail__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .campaign-rail[hidden] {
+    display: none !important;
+  }
+  @media (min-width: 1440px) {
+    .campaign-rail {
+      position: fixed;
+      /* Below the sticky header (61px) plus the locale suggestion banner (53px) above it. */
+      top: 128px;
+      inset-inline-end: max(12px, calc((100vw - 1040px) / 2 - 172px));
+      width: 160px;
+      max-width: 160px;
+      margin: 0;
+      z-index: 15;
+    }
+  }
+</style>
