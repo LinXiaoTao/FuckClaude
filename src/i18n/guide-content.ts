@@ -1,4 +1,6 @@
 import { GUIDE_CONTENT } from '../content/guidesData';
+import { getSponsor } from '../config/sponsors';
+import { localize } from './localize';
 import { localePath, stripLocalePrefix, type Lang } from './locales';
 import type { ContentSource } from './types';
 
@@ -37,6 +39,15 @@ export type GuideBodyResolution = {
 };
 
 const INTERNAL_HREF = /href="(\/(?!\/)[^"#?]*)([^"]*)"/g;
+const SPONSOR_ANCHOR = /<a data-sponsor="([^"]+)">([^<]*)<\/a>/g;
+
+function resolveSponsorAnchors(html: string, lang: Lang): string {
+  return html.replace(SPONSOR_ANCHOR, (_match, id: string, text: string) => {
+    const sponsor = getSponsor(id);
+    const href = localize(sponsor.url, lang);
+    return `<a href="${href}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-ga-event="sponsor_click" data-ga-id="${id}-guide-inline">${text}</a>`;
+  });
+}
 
 /** Point same-site links at the reader's locale whatever prefix the authored body used. */
 function localizeInternalLinks(html: string, lang: Lang): string {
@@ -71,5 +82,6 @@ function pickGuideBody(slug: string, lang: Lang): GuideBodyResolution {
 
 export function resolveGuideBody(slug: string, lang: Lang): GuideBodyResolution {
   const body = pickGuideBody(slug, lang);
-  return { ...body, html: localizeInternalLinks(body.html, lang) };
+  const linked = localizeInternalLinks(body.html, lang);
+  return { ...body, html: resolveSponsorAnchors(linked, lang) };
 }

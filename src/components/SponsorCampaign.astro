@@ -1,0 +1,134 @@
+---
+import { activeCampaign } from '../config/sponsors';
+import { localize } from '../i18n/localize';
+import type { Lang } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const slot = activeCampaign(lang, new Date());
+if (!slot) {
+  return null;
+}
+
+const { sponsor, campaign, image } = slot;
+const href = localize(sponsor.url, lang);
+---
+
+<aside
+  class="campaign-rail"
+  aria-label={t('sponsors.label')}
+  data-campaign
+  data-campaign-id={campaign.id}
+  data-ends-at={campaign.endsAt}
+>
+  <span class="campaign-rail__label">{t('sponsors.label')}</span>
+  <a
+    class="campaign-rail__link"
+    href={href}
+    target="_blank"
+    rel="sponsored nofollow noopener noreferrer"
+    data-ga-event="sponsor_click"
+    data-ga-id="adspower-bf"
+  >
+    <img
+      class="campaign-rail__img"
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={image.alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <button type="button" class="campaign-rail__close" data-campaign-close aria-label={t('sponsors.close')}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18"></path>
+    </svg>
+  </button>
+</aside>
+
+<script>import '../scripts/campaign';</script>
+
+<style>
+  .campaign-rail {
+    margin: 14px auto 0;
+    max-width: min(320px, 100%);
+    padding: 10px 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+  .campaign-rail__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .campaign-rail__link {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .campaign-rail__link:hover {
+    text-decoration: none;
+    opacity: 0.96;
+  }
+  .campaign-rail__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .campaign-rail__close {
+    display: none;
+    position: absolute;
+    top: 6px;
+    inset-inline-end: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+  .campaign-rail__close svg {
+    width: 14px;
+    height: 14px;
+  }
+  .campaign-rail__close:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .campaign-rail[hidden] {
+    display: none !important;
+  }
+  @media (min-width: 1440px) {
+    .campaign-rail {
+      position: fixed;
+      top: 96px;
+      inset-inline-end: max(12px, calc((100vw - 1040px) / 2 - 172px));
+      width: 160px;
+      max-width: 160px;
+      margin: 0;
+      z-index: 15;
+    }
+    .campaign-rail__close {
+      display: inline-flex;
+    }
+  }
+</style>

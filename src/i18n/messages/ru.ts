@@ -95,6 +95,11 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'Реклама',
+  'sponsors.close': 'Закрыть',
+  'sponsors.guideNote':
+    'На странице есть спонсируемая ссылка и баннер AdsPower. При регистрации мы можем получить комиссию. Спонсорство не меняет официальные факты и источники в этом гайде.',
+  'sponsors.offers':
+    'Предложения от {name}. Условия задаёт спонсор и может их менять.',
   'sponsors.cta': 'Хотите попасть в список?',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

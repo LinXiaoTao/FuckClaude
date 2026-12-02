@@ -95,6 +95,11 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'برعاية',
+  'sponsors.close': 'إغلاق',
+  'sponsors.guideNote':
+    'تحتوي هذه الصفحة على رابط ولافتة برعاية AdsPower. إذا سجّلت قد نحصل على عمولة. الرعاية لا تغيّر الحقائق الرسمية والمصادر المذكورة في هذا الدليل.',
+  'sponsors.offers':
+    'عروض من {name}. الراعي يحدّد الشروط وقد يغيّرها.',
   'sponsors.cta': 'تريد الظهور هنا؟',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

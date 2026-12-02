@@ -122,6 +122,11 @@ export const ui = {
     'hero.scoreOutOf': '/ 100',
 
     'sponsors.label': 'Sponsored',
+    'sponsors.close': 'Close',
+    'sponsors.guideNote':
+      'This page contains a sponsored AdsPower link and banner. We may earn a commission if you sign up. Sponsorship does not change the official facts and sources cited in this guide.',
+    'sponsors.offers':
+      'Offers from {name}. The sponsor sets the terms and may change them.',
     'sponsors.cta': 'Want to be listed here?',
 
     'result.sponsor.brand': 'CDND · CODE NEVER DIE',
@@ -742,6 +747,10 @@ export const ui = {
     'hero.scoreOutOf': '/ 100',
 
     'sponsors.label': '赞助',
+    'sponsors.close': '关闭',
+    'sponsors.guideNote':
+      '本页含有 AdsPower 赞助链接与横幅广告；若你通过链接注册，我们可能会获得佣金。赞助不影响本指南引用的官方事实与来源。',
+    'sponsors.offers': '{name} 提供的优惠，条款由赞助商设定，可能随时调整。',
     'sponsors.cta': '想显示在下方？',
 
     'result.sponsor.brand': 'CDND · CODE NEVER DIE',

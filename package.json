@@ -21,6 +21,7 @@
     "signals:check": "tsx scripts/signals-check.mjs",
     "memorial:check": "tsx scripts/memorial-check.mjs",
     "whoami:check": "tsx scripts/whoami-check.mjs",
+    "sponsors:check": "tsx scripts/sponsors-check.mjs",
     "env:check": "tsx scripts/env-checks.mjs"
   },
   "dependencies": {
