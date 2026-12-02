@@ -30,6 +30,7 @@ Claude's real check. The other signals are general "Chinese environment" fingerp
 | --- | --- |
 | <a href="https://go.apimart.ai/s-fuck-claude"><img src="public/sponsors/apimart-wordmark.jpg" width="160" alt="APIMart.AI"></a> | **[APIMart.AI — GPT-Image-2 from $0.006 per image](https://go.apimart.ai/s-fuck-claude)**<br>Thanks to APIMart for sponsoring this project! A low-cost API platform focused on AI image and video generation, stable and fast. GPT-Image-2 starts at $0.006 per image, so $1 generates 160+ images. [Try now](https://go.apimart.ai/s-fuck-claude). |
 | <a href="https://cdnd.sh/from/fuck-claude"><img src="public/sponsors/cdnd-icon.png" width="48" alt="CDND"></a> | **[CDND · CODE NEVER DIE](https://cdnd.sh/from/fuck-claude)**<br>Thanks to CDND for sponsoring this project! 100% official pass-through Claude Code gateway — full power, zero injection, domestic direct access, unlimited concurrency, ~28% of list price. [Try now](https://cdnd.sh/from/fuck-claude). |
+| <a href="https://www.adspower.net/share/4GTDjt"><img src="public/sponsors/adspower-wordmark.png" width="200" alt="AdsPower"></a> | **[AdsPower — Several accounts in one browser?](https://www.adspower.net/share/4GTDjt)**<br>Thanks to AdsPower for sponsoring this project! AdsPower gives each account its own browser profile, with cookies, fingerprint settings and proxy kept separate. [Use for free](https://www.adspower.net/share/4GTDjt). |
 
 ## Detected signals & weights
 
@@ -203,6 +204,7 @@ Claude Code 标记为中国用户。点击后会有逐项检测的扫描动效,�
 | --- | --- |
 | <a href="https://go.apimart.ai/s-fuck-claude"><img src="public/sponsors/apimart-wordmark.jpg" width="160" alt="APIMart.AI"></a> | **[APIMart.AI — GPT-Image-2 低至 $0.006/张](https://go.apimart.ai/s-fuck-claude)**<br>感谢 APIMart 赞助本项目！专注 AI 图片/视频生成的低价 API 平台，长期稳定、响应快。GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。欢迎[立即体验](https://go.apimart.ai/s-fuck-claude)。 |
 | <a href="https://cdnd.sh/from/fuck-claude"><img src="public/sponsors/cdnd-icon.png" width="48" alt="CDND"></a> | **[CDND · CODE NEVER DIE](https://cdnd.sh/from/fuck-claude)**<br>感谢 CDND 赞助本项目！100% 官方透传 Claude Code 中转，全功能、零注入、国内直连、无限并发，约官方价格 28%。[立即体验](https://cdnd.sh/from/fuck-claude)。 |
+| <a href="https://www.adspower.net/share/4GTDjt"><img src="public/sponsors/adspower-wordmark.png" width="200" alt="AdsPower"></a> | **[AdsPower — 多个账号共用一个浏览器？](https://www.adspower.net/share/4GTDjt)**<br>感谢 AdsPower 赞助本项目！AdsPower 为每个账号提供独立的浏览器配置文件，Cookie、指纹参数与代理互相隔离。[免费使用](https://www.adspower.net/share/4GTDjt)。 |
 
 ## 检测信号与权重
 
