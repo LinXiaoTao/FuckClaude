@@ -1,8 +1,9 @@
 ---
-import { activePerks, guidePlacementFor } from '../config/sponsors';
+import { guidePlacementFor } from '../config/sponsors';
 import { localize } from '../i18n/localize';
 import type { Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
+import SponsorPerks from './SponsorPerks.astro';
 
 interface Props {
   lang: Lang;
@@ -18,8 +19,6 @@ if (!placement) {
 const t = useTranslations(lang);
 const { sponsor, headline, tagline, cta } = placement;
 const href = localize(sponsor.url, lang);
-const perks = activePerks(sponsor, new Date());
-const offersLabel = t('sponsors.offers').replace('{name}', sponsor.name);
 ---
 
 <aside class="guide-sponsor" aria-label={t('sponsors.label')}>
@@ -48,32 +47,7 @@ const offersLabel = t('sponsors.offers').replace('{name}', sponsor.name);
       <span class="guide-sponsor__cta">{localize(cta, lang)}</span>
     </div>
   </a>
-  {
-    perks.length > 0 && (
-      <div class="guide-sponsor__perks" data-perks>
-        <p class="guide-sponsor__offers-label">{offersLabel}</p>
-        <ul class="guide-sponsor__perk-list">
-          {perks.map((perk) => {
-            const text = localize(perk.text, lang);
-            const parts = perk.code ? text.split('{code}') : null;
-            return (
-              <li class="guide-sponsor__perk" {...(perk.endsAt ? { 'data-ends-at': perk.endsAt } : {})}>
-                {parts ? (
-                  <>
-                    {parts[0]}
-                    <code class="guide-sponsor__code">{perk.code}</code>
-                    {parts[1]}
-                  </>
-                ) : (
-                  text
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    )
-  }
+  <SponsorPerks lang={lang} sponsor={sponsor} />
 </aside>
 
 <script>import '../scripts/campaign';</script>
@@ -167,41 +141,6 @@ const offersLabel = t('sponsors.offers').replace('{name}', sponsor.name);
   }
   .guide-sponsor__link:hover .guide-sponsor__cta {
     background: var(--accent-strong);
-  }
-  .guide-sponsor__perks {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-  }
-  .guide-sponsor__offers-label {
-    margin: 0 0 8px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-  .guide-sponsor__perk-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .guide-sponsor__perk {
-    font-size: 0.76rem;
-    line-height: 1.5;
-    color: var(--text);
-  }
-  .guide-sponsor__code {
-    font-family: var(--mono);
-    font-size: 0.88em;
-    font-weight: 700;
-    padding: 1px 5px;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--accent) 18%, var(--surface));
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-    user-select: all;
   }
   @media (max-width: 640px) {
     .guide-sponsor__row {

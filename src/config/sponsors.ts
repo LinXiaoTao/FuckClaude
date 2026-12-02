@@ -17,7 +17,6 @@ export interface SponsorImage {
 }
 
 export interface SponsorCampaign {
-  id: string;
   /** Exclusive end instant (ISO). */
   endsAt: string;
   images: Partial<Record<Lang, SponsorImage>>;
@@ -143,7 +142,6 @@ export const SPONSORS: Sponsor[] = [
       en: 'Use for free',
     },
     campaign: {
-      id: 'black-friday-2026',
       endsAt: '2027-01-04T00:00:00Z',
       images: {
         en: {
@@ -181,16 +179,16 @@ export const SPONSORS: Sponsor[] = [
         // Sponsor did not specify a time zone; ends at start of 2027-02-28 UTC.
         endsAt: '2027-02-28T00:00:00Z',
         text: {
-          en: 'Sign up through this link before Feb 28, 2027 and get one free 10-profile weekly pass. Activate it from the free trial entry at the bottom left of the client.',
-          zh: '通过本站链接注册，2027 年 2 月 28 日前可免费领取 10 环境周卡一张，在客户端左下角“免费试用”中激活即可。',
+          en: 'Sign up through this link before Feb 28, 2027 for a free 10-profile weekly pass.',
+          zh: '2027 年 2 月 28 日前通过本站链接注册，可免费领取 10 环境周卡一张。',
         },
       },
       {
         id: 'discount-code',
         code: 'fuckclaude',
         text: {
-          en: 'Discount code {code} for accounts registered through this link: 10% off a first 30-day plan, 5% off other plans. It does not stack with sale discounts. While a sale such as Black Friday is running, the offer AdsPower shows applies.',
-          zh: '优惠码 {code}，适用于通过本站链接注册的用户：首次订阅 30 天套餐优惠 10%，订阅其他套餐优惠 5%。不与大促折扣叠加，黑五等大促期间以 AdsPower 实际优惠为准。',
+          en: 'Code {code} for accounts registered through this link: 10% off a first 30-day plan, 5% off other plans. Not combined with sale discounts.',
+          zh: '通过本站链接注册的账号可用优惠码 {code}：首次 30 天套餐优惠 10%，其他套餐优惠 5%，不与大促折扣叠加。',
         },
       },
     ],

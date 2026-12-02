@@ -94,11 +94,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'ရန်ပုံငွေ',
-  'sponsors.close': 'ပိတ်ရန်',
-  'sponsors.guideNote':
-    'ဤစာမျက်နှာတွင် AdsPower sponsor လင့်နှင့် ဘန်နာ ပါသည်။ စာရင်းသွင်းပါက ကော်မရှင် ရနိုင်ပါသည်။ sponsor သည် ဤလမ်းညွှန်၏ တရားဝင် အချက်အလက်နှင့် ရင်းမြစ်များကို မပြောင်းပါ။',
-  'sponsors.offers':
-    '{name} ထောက်ပံ့သော ကမ်းလှမ်းချက်များ။ စည်းမျဉ်းများကို sponsor က သတ်မှတ်ပြီး ပြောင်းလဲနိုင်သည်။',
+  'sponsors.offers': '{name} ထောက်ပံ့သော ကမ်းလှမ်းချက်များ။ စည်းမျဉ်းများကို sponsor က သတ်မှတ်သည်။',
   'sponsors.cta': 'ဤနေရာတွင် ပေါ်ချင်ပါသလား?',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

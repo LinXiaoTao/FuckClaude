@@ -94,11 +94,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'حمایت‌شده',
-  'sponsors.close': 'بستن',
-  'sponsors.guideNote':
-    'این صفحه پیوند و بنر حمایت‌شده AdsPower دارد. در صورت ثبت‌نام ممکن است کارمزد دریافت کنیم. حمایت مالی حقایق و منابع رسمی این راهنما را تغییر نمی‌دهد.',
-  'sponsors.offers':
-    'پیشنهادهای {name}. شرایط را اسپانسر تعیین می‌کند و ممکن است تغییر دهد.',
+  'sponsors.offers': 'پیشنهادهای {name}. شرایط را اسپانسر تعیین می‌کند.',
   'sponsors.cta': 'می‌خواهید اینجا لیست شوید؟',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

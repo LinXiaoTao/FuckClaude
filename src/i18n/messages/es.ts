@@ -95,11 +95,7 @@ export default {
   'hero.scoreOutOf': '/ 100',
 
   'sponsors.label': 'Patrocinado',
-  'sponsors.close': 'Cerrar',
-  'sponsors.guideNote':
-    'Esta página incluye un enlace y un banner patrocinados de AdsPower. Si se registra, podemos ganar una comisión. El patrocinio no cambia los hechos oficiales ni las fuentes citadas en esta guía.',
-  'sponsors.offers':
-    'Ofertas de {name}. El patrocinador fija los términos y puede cambiarlos.',
+  'sponsors.offers': 'Ofertas de {name}. El patrocinador fija los términos.',
   'sponsors.cta': '¿Quiere aparecer aquí?',
 
   'result.sponsor.brand': 'CDND · CODE NEVER DIE',

@@ -165,10 +165,8 @@ for (const [slug, body] of Object.entries(GUIDE_CONTENT)) {
   }
 }
 
-for (const key of ['sponsors.close', 'sponsors.guideNote', 'sponsors.offers']) {
-  if (!(key in ui.en)) fail(`Missing ui.en key: ${key}`);
-  if (!(key in ui.zh)) fail(`Missing ui.zh key: ${key}`);
-}
+if (!('sponsors.offers' in ui.en)) fail('Missing ui.en key: sponsors.offers');
+if (!('sponsors.offers' in ui.zh)) fail('Missing ui.zh key: sponsors.offers');
 if (!ui.en['sponsors.offers']?.includes('{name}')) {
   fail('ui.en sponsors.offers must contain {name}');
 }
