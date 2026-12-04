@@ -1,0 +1,273 @@
+---
+import { homeBannerSponsor } from '../config/sponsors';
+import { localize } from '../i18n/localize';
+import type { Lang } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const sponsor = homeBannerSponsor();
+const offer = sponsor?.offer;
+if (!sponsor || !offer) {
+  return null;
+}
+
+const t = useTranslations(lang);
+const href = localize(sponsor.url, lang);
+---
+
+<aside class="home-banner" aria-label={t('sponsors.label')}>
+  <span class="home-banner__label">{t('sponsors.label')}</span>
+  <div class="home-banner__grid">
+    <a
+      class="home-banner__main"
+      href={href}
+      target="_blank"
+      rel="sponsored nofollow noopener noreferrer"
+      data-ga-event="sponsor_click"
+      data-ga-id={sponsor.id}
+    >
+      <img
+        class="home-banner__logo"
+        src={sponsor.logo}
+        width={sponsor.logoWidth}
+        height={sponsor.logoHeight}
+        alt={sponsor.name}
+      />
+      <div class="home-banner__copy">
+        <p class="home-banner__lead" dir="auto">
+          <strong>{sponsor.name}</strong>
+          {' — '}
+          {localize(sponsor.headline, lang)}
+        </p>
+        <p class="home-banner__text" dir="auto">{localize(sponsor.tagline, lang)}</p>
+        <span class="home-banner__cta">
+          {localize(sponsor.cta, lang)}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </span>
+      </div>
+    </a>
+    <div class="home-banner__deal">
+      <p class="home-banner__code-label" dir="auto">{localize(offer.codeLabel, lang)}</p>
+      <code class="home-banner__code" dir="ltr">{offer.code}</code>
+      <p class="home-banner__discount-label" dir="auto">{localize(offer.discountLabel, lang)}</p>
+      <ul class="home-banner__tiers">
+        {
+          offer.tiers.map((tier) => (
+            <li>
+              <bdi>{tier.plan}</bdi>
+              <bdi>{localize(tier.amount, lang)}</bdi>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .home-banner {
+    position: relative;
+    margin: 2px 0 8px;
+    padding: 20px 12px 8px;
+    border-radius: var(--radius);
+    color: #faf6f0;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(224, 125, 92, 0.32), transparent 42%),
+      linear-gradient(155deg, #3a312c 0%, #241f1c 55%, #171412 100%);
+    border: 1px solid #4a3d36;
+    box-shadow: var(--shadow-md);
+    overflow-wrap: break-word;
+  }
+  .home-banner__label {
+    position: absolute;
+    top: 5px;
+    inset-inline-start: 12px;
+    margin: 0;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250, 246, 240, 0.72);
+  }
+  .home-banner__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 280px);
+    gap: 12px;
+    align-items: center;
+  }
+  .home-banner__main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    color: #faf6f0;
+  }
+  .home-banner__main:hover {
+    text-decoration: none;
+  }
+  .home-banner__main:focus-visible {
+    outline: 2px solid #faf6f0;
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+  .home-banner__logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(250, 246, 240, 0.18);
+    object-fit: contain;
+    background: #171412;
+  }
+  .home-banner__copy {
+    min-width: 0;
+  }
+  .home-banner__lead,
+  .home-banner__text,
+  .home-banner__code-label,
+  .home-banner__discount-label {
+    margin: 0;
+  }
+  .home-banner__lead {
+    font-size: 0.92rem;
+    line-height: 1.3;
+    font-weight: 650;
+    color: #faf6f0;
+    line-break: strict;
+  }
+  .home-banner__lead strong {
+    font-weight: 800;
+    color: #fff;
+  }
+  .home-banner__text {
+    margin-top: 3px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: rgba(250, 246, 240, 0.86);
+    line-break: strict;
+  }
+  .home-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: #c2410c;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 750;
+  }
+  .home-banner__cta svg {
+    width: 12px;
+    height: 12px;
+  }
+  .home-banner__main:hover .home-banner__cta {
+    background: #9a3412;
+  }
+  .home-banner__deal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 6px 10px 7px;
+    border-radius: 12px;
+    background: #faf6f0;
+    color: #241f1c;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.18);
+  }
+  .home-banner__code-label,
+  .home-banner__discount-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #5c534c;
+  }
+  .home-banner__code {
+    display: inline-block;
+    align-self: center;
+    margin-top: 2px;
+    padding: 1px 8px 2px;
+    border: 1.5px dashed #e07d5c;
+    border-radius: 7px;
+    background: #fff;
+    color: #9a3412;
+    font-family: var(--mono);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    user-select: all;
+    cursor: text;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .home-banner__discount-label {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(154, 52, 18, 0.35);
+    color: #9a3412;
+    font-weight: 800;
+  }
+  .home-banner__tiers {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 8px;
+    text-align: start;
+  }
+  .home-banner__tiers li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .home-banner__tiers bdi:last-child {
+    color: #9a3412;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  @media (max-width: 720px) {
+    .home-banner {
+      padding: 18px 10px 8px;
+    }
+    .home-banner__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .home-banner__logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+    .home-banner__main {
+      align-items: start;
+    }
+    .home-banner__lead {
+      font-size: 0.88rem;
+    }
+    .home-banner__text {
+      font-size: 0.78rem;
+    }
+    .home-banner__code {
+      font-size: 1.05rem;
+    }
+  }
+</style>

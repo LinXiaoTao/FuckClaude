@@ -1,7 +1,8 @@
 /**
- * Sponsor list rendered by `src/components/Sponsors.astro` directly under
- * the homepage detector panel. To add a sponsor, drop its logo into
- * `public/sponsors/` and append an entry here.
+ * Sponsor list. Entries render as small cards in `Sponsors.astro` under the
+ * homepage detector. An entry with `homeSlot: 'banner'` is the full-width
+ * banner under that row (`HomeSponsorBanner.astro`), not a cell in it.
+ * To add a sponsor, drop its logo into `public/sponsors/` and append an entry.
  */
 
 import type { Lang } from '../i18n/locales';
@@ -37,6 +38,24 @@ export interface SponsorPerk {
   endsAt?: string;
 }
 
+/** First-order discount shown on the homepage banner coupon ticket. */
+export interface SponsorOfferTier {
+  /** Plan name, identical in every language (Pro, Max 5x, Ultra). */
+  plan: string;
+  amount: Localized;
+}
+
+/**
+ * Coupon block for a homepage banner. Terms for Claude妈妈: code VPG6,
+ * first order, Pro ¥20 / Max 5x ¥50 / Ultra ¥100.
+ */
+export interface SponsorHomeOffer {
+  codeLabel: Localized;
+  code: string;
+  discountLabel: Localized;
+  tiers: readonly SponsorOfferTier[];
+}
+
 export interface Sponsor {
   id: string;
   name: string;
@@ -53,6 +72,12 @@ export interface Sponsor {
   tagline: Localized;
   /** Per-sponsor CTA button label. */
   cta: Localized;
+  /**
+   * `cards` (default) is one cell in the homepage sponsor row.
+   * `banner` is the full-width slot under that row.
+   */
+  homeSlot?: 'cards' | 'banner';
+  offer?: SponsorHomeOffer;
   campaign?: SponsorCampaign;
   guides?: SponsorGuidePlacement;
   perks?: SponsorPerk[];
@@ -193,6 +218,46 @@ export const SPONSORS: Sponsor[] = [
       },
     ],
   },
+  {
+    id: 'claudema',
+    name: 'Claude妈妈',
+    url: {
+      zh: 'https://claudema.com/?aff=VPG6',
+      en: 'https://claudema.com/?aff=VPG6',
+    },
+    logo: '/sponsors/claudema-mark.svg',
+    logoWidth: 64,
+    logoHeight: 64,
+    headline: {
+      zh: '最懂国内用户的全套 Claude 解决方案。',
+      en: 'A complete Claude setup for users in China.',
+    },
+    tagline: {
+      zh: '支持单 Claude 号、国内 1v1 远程防封部署、越南独享物理 Mac mini 24h 托管；任意服务随单免费赠送 Keep Claude 防封检测。',
+      en: 'Dedicated Claude accounts, 1:1 remote anti-ban setup on your computer in China, or a dedicated physical Mac mini in Vietnam with 24/7 hosting. Every plan includes Keep Claude, their anti-ban checker, at no extra charge.',
+    },
+    cta: {
+      zh: '立即体验',
+      en: 'Try now',
+    },
+    homeSlot: 'banner',
+    offer: {
+      codeLabel: {
+        zh: '新客使用优惠码',
+        en: 'New customers use code',
+      },
+      code: 'VPG6',
+      discountLabel: {
+        zh: '首单立减',
+        en: 'First-order discount',
+      },
+      tiers: [
+        { plan: 'Pro', amount: { zh: '¥20', en: '¥20 off' } },
+        { plan: 'Max 5x', amount: { zh: '¥50', en: '¥50 off' } },
+        { plan: 'Ultra', amount: { zh: '¥100', en: '¥100 off' } },
+      ],
+    },
+  },
 ];
 
 const sponsorById = new Map(SPONSORS.map((s) => [s.id, s]));
@@ -203,6 +268,16 @@ export function getSponsor(id: string): Sponsor {
     throw new Error(`Unknown sponsor id: ${id}`);
   }
   return sponsor;
+}
+
+/** Small homepage cards. Banner entries stay out of this row. */
+export function homeCardSponsors(): Sponsor[] {
+  return SPONSORS.filter((sponsor) => sponsor.homeSlot !== 'banner');
+}
+
+/** Full-width homepage banner under the card row. */
+export function homeBannerSponsor(): Sponsor | undefined {
+  return SPONSORS.find((sponsor) => sponsor.homeSlot === 'banner');
 }
 
 export function activeCampaign(
