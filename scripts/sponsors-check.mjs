@@ -15,6 +15,8 @@ import {
   campaignState,
   getSponsor,
   guidePlacementFor,
+  homeBannerSponsor,
+  homeCardSponsors,
 } from '../src/config/sponsors.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -107,6 +109,37 @@ if (activeFeb28.join(',') !== 'discount-code') {
 }
 if (activeMar1.join(',') !== 'discount-code') {
   fail(`activePerks at 2027-03-01 expected discount-code only, got ${activeMar1.join(',')}`);
+}
+
+const cardIds = homeCardSponsors().map((s) => s.id);
+if (cardIds.includes('claudema')) {
+  fail('claudema must stay out of the homepage card row');
+}
+const banner = homeBannerSponsor();
+if (!banner || banner.id !== 'claudema' || banner.homeSlot !== 'banner') {
+  fail('expected claudema as the homepage banner');
+}
+if (banner?.campaign || banner?.guides) {
+  fail('claudema must not take the campaign rail or guide banners');
+}
+if (!banner?.offer || banner.offer.code !== 'VPG6' || banner.offer.tiers.length !== 3) {
+  fail('claudema banner offer must be code VPG6 and three first-order tiers');
+}
+for (const lang of ['en', 'zh']) {
+  const url = banner?.url?.[lang] ?? '';
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    fail(`claudema url.${lang} is not a URL`);
+    continue;
+  }
+  if (`${parsed.origin}${parsed.pathname}` !== 'https://claudema.com/') {
+    fail(`claudema url.${lang} must stay on https://claudema.com/`);
+  }
+  if (parsed.searchParams.get('aff') !== 'VPG6') {
+    fail(`claudema url.${lang} must include aff=VPG6`);
+  }
 }
 
 function countSponsorAnchors(html) {

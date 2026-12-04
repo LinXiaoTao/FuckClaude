@@ -2,7 +2,7 @@
 import { localize } from '../i18n/localize';
 import type { Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
-import { SPONSORS } from '../config/sponsors';
+import { homeCardSponsors } from '../config/sponsors';
 
 interface Props {
   lang: Lang;
@@ -19,7 +19,7 @@ const t = useTranslations(lang);
     </div>
     <ul class="sponsors__list">
       {
-        SPONSORS.map((sponsor) => (
+        homeCardSponsors().map((sponsor) => (
           <li>
             <a
               class="sponsor"
