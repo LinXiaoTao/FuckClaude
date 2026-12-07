@@ -1,6 +1,8 @@
 ---
 import TrustPageShell from '../../components/TrustPageShell.astro';
+import { ABOUT_DOCUMENT_TITLE } from '../../config/about-seo';
 import { resolveTrustPageBody } from '../../content/trust/resolve';
+import { localizeDetailed } from '../../i18n/localize';
 import { PREFIXED_LOCALES, isLang, localePath, type Lang } from '../../i18n/locales';
 import { useTranslations } from '../../i18n/ui';
 
@@ -12,12 +14,14 @@ const raw = Astro.params.lang ?? '';
 if (!isLang(raw)) throw new Error(`Invalid locale: ${raw}`);
 const lang = raw as Lang;
 const t = useTranslations(lang);
+const aboutDocument = localizeDetailed(ABOUT_DOCUMENT_TITLE, lang);
 ---
 
 <TrustPageShell
   lang={lang}
   path={localePath(lang, '/about/')}
   title={t('trust.about.title')}
+  documentTitle={aboutDocument.source === 'native' ? aboutDocument.text : undefined}
   description={t('trust.about.description')}
   body={resolveTrustPageBody('about', lang)}
 />

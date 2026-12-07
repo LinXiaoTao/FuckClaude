@@ -1,4 +1,5 @@
 ---
+import { SITE_ORIGIN } from '../config/site-origin';
 import { localePath, type Lang } from '../i18n/locales';
 import { localize } from '../i18n/localize';
 import { useTranslations } from '../i18n/ui';
@@ -37,7 +38,7 @@ const featuredGuides = FEATURED_GUIDE_SLUGS.map(getGuide).filter(
 );
 const reduceSteps = [t('reduce.s1'), t('reduce.s2'), t('reduce.s3'), t('reduce.s4'), t('reduce.s5')];
 
-const API_BASE = 'https://fuck-claude.vercel.app/api/check';
+const API_BASE = `${SITE_ORIGIN}/api/check`;
 const apiExamples = [
   { comment: t('api.ex1'), cmd: `curl ${API_BASE}` },
   { comment: t('api.ex2'), cmd: `curl -H "Accept-Language: zh" ${API_BASE}` },

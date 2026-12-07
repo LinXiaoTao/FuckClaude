@@ -446,7 +446,7 @@ export default {
     'تُعرض هذه الصفحة بترجمة آلية أو بالإنجليزية احتياطياً. النسخة الإنجليزية هي المرجع.',
   'i18n.noticeLink': 'عرض النسخة الإنجليزية',
   'lang.toggleLabel': 'لغة الموقع',
-  'share.cardFooter': 'قِس نتيجتك على fuck-claude.vercel.app',
+  'share.cardFooter': 'قِس نتيجتك على fuckclaude.tech',
   'memorial.card.banned': 'محظور {date}',
   'memorial.card.candle': 'أشعِل شمعة',
   'memorial.card.candleCount': '{n}',

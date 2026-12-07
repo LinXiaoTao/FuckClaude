@@ -10,5 +10,19 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "fuck-claude\\.vercel\\.app" }],
+      "destination": "https://fuckclaude.tech/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "www\\.fuckclaude\\.tech" }],
+      "destination": "https://fuckclaude.tech/:path",
+      "statusCode": 301
+    }
   ]
 }

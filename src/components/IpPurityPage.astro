@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import Footer from './Footer.astro';
 import IpPurityCard from './IpPurityCard.astro';
+import { canonicalSite } from '../config/site';
 import { localePath, type Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
 
@@ -15,7 +16,7 @@ const t = useTranslations(lang);
 const home = localePath(lang, '/');
 const path = localePath(lang, '/ip/');
 
-const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
+const site = canonicalSite(Astro.site);
 const currentUrl = new URL(path, site).href;
 const homeUrl = new URL(home, site).href;
 const breadcrumbJsonLd = {

@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import ClaudeNews from './ClaudeNews.astro';
 import CommunityPosts from './CommunityPosts.astro';
 import I18nNotice from './I18nNotice.astro';
+import { canonicalSite } from '../config/site';
 import { localePath, type Lang } from '../i18n/locales';
 import { translationNoticeApplies } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
@@ -19,7 +20,7 @@ const home = localePath(lang, '/');
 const newsHub = localePath(lang, '/news/');
 const showNotice = translationNoticeApplies(lang, 'fallback');
 
-const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
+const site = canonicalSite(Astro.site);
 const currentUrl = new URL(newsHub, site).href;
 const homeUrl = new URL(home, site).href;
 

@@ -26,7 +26,7 @@ const optional = [
   'https://*.claude.ai/*',
   'https://claude.com/*',
   'https://*.claude.com/*',
-  'https://fuck-claude.vercel.app/*',
+  'https://fuckclaude.tech/*',
   'https://*/*',
 ];
 const icons = {

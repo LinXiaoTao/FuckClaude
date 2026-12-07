@@ -449,7 +449,7 @@ export default {
     'Страница показана в машинном переводе или с английским fallback. Авторитетна английская версия.',
   'i18n.noticeLink': 'Английская версия',
   'lang.toggleLabel': 'Язык сайта',
-  'share.cardFooter': 'Проверьте себя на fuck-claude.vercel.app',
+  'share.cardFooter': 'Проверьте себя на fuckclaude.tech',
 
   'nav.detector': 'Проверка Claude',
   'nav.detector.desc': 'Скан отпечатка браузера на сигналы риска Claude.',

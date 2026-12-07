@@ -1,4 +1,7 @@
 import type { Localized } from '../i18n/types';
+import { SITE_ORIGIN } from './site-origin';
+
+export { SITE_ORIGIN };
 
 export interface SiteAuthor {
   id: 'linxiaotao';
@@ -25,3 +28,8 @@ export const SITE_AUTHOR: SiteAuthor = {
 
 export const ADSENSE_PUB_ID = 'ca-pub-1916766675410622';
 export const ADSENSE_PUBLISHER_NUMERIC = '1916766675410622';
+
+/** `Astro.site` when config sets it; otherwise the canonical origin. Never a vercel.app host. */
+export function canonicalSite(site: URL | undefined): URL {
+  return site ?? new URL(SITE_ORIGIN);
+}
