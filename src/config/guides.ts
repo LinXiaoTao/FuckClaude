@@ -155,12 +155,12 @@ export const GUIDES: GuideArticle[] = [
     slug: 'antiban-essentials',
     category: 'account',
     title: {
-      en: 'Claude Anti-Ban Essentials: Quick Safety Checklist',
-      zh: 'Claude 防封速查手册：账号、API 与频率控制要点',
+      en: 'Claude Ban Reasons, Appeals, and a Short Safety Checklist',
+      zh: 'Claude 封号原因、申诉路径和检查清单',
     },
     summary: {
-      en: 'Official ban reasons and appeal routes first, then a short checklist for staying within Anthropic’s policies: consistent account and payment details, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.',
-      zh: '先列出官方封禁原因与申诉渠道，再给出在 Anthropic 政策范围内使用的简明清单：账号与支付信息一致、环境卫生、API 速率限制与使用模式，附深度指南链接。',
+      en: 'Official Anthropic ban reasons and appeal routes, plus a short checklist for account and payment consistency, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.',
+      zh: '先列出官方封禁原因与申诉渠道，再给出简明检查清单：账号与支付信息一致、环境卫生、API 速率限制与使用模式，并链到深度指南。',
     },
     publishedAt: PUBLISHED,
     updatedAt: VERIFIED,

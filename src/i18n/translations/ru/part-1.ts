@@ -1,6 +1,6 @@
 export default {
-  "Claude Anti-Ban Essentials: Quick Safety Checklist": "Основы защиты от блокировок Claude: краткий чеклист безопасности",
-  "Official ban reasons and appeal routes first, then a short checklist for staying within Anthropic’s policies: consistent account and payment details, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.": "Сначала официальные причины блокировок и маршруты апелляций, затем короткий чеклист соответствия политикам Anthropic: согласованные данные аккаунта и оплаты, гигиена окружения, лимиты API и паттерны использования, со ссылками на подробные руководства.",
+  "Claude Ban Reasons, Appeals, and a Short Safety Checklist": "Основы защиты от блокировок Claude: краткий чеклист безопасности",
+  "Official Anthropic ban reasons and appeal routes, plus a short checklist for account and payment consistency, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.": "Сначала официальные причины блокировок и маршруты апелляций, затем короткий чеклист соответствия политикам Anthropic: согласованные данные аккаунта и оплаты, гигиена окружения, лимиты API и паттерны использования, со ссылками на подробные руководства.",
   "Anthropic: Supported Regions Policy": "Anthropic: политика поддерживаемых регионов",
   "Claude Help Center: Safeguards warnings and appeals": "Claude Help Center: предупреждения Safeguards и апелляции",
   "Anthropic: Usage Policy": "Anthropic: политика использования",

@@ -9,11 +9,13 @@ interface Props {
   lang: Lang;
   path: string;
   title: string;
+  /** Full document title. When omitted, `${title} | Fuck Claude`. The visible H1 stays `title`. */
+  documentTitle?: string;
   description: string;
   body: string;
 }
 
-const { lang, path, title, description, body } = Astro.props;
+const { lang, path, title, documentTitle, description, body } = Astro.props;
 const t = useTranslations(lang);
 const home = localePath(lang, '/');
 const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
@@ -29,7 +31,7 @@ const breadcrumbJsonLd = {
 };
 ---
 
-<BaseLayout lang={lang} {path} title={`${title} | Fuck Claude`} {description} omitFaq jsonLdExtra={breadcrumbJsonLd}>
+<BaseLayout lang={lang} {path} title={documentTitle ?? `${title} | Fuck Claude`} {description} omitFaq jsonLdExtra={breadcrumbJsonLd}>
   <SiteHeader lang={lang} />
 
   <main class="wrap trust-page">

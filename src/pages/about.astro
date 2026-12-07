@@ -1,16 +1,20 @@
 ---
 import TrustPageShell from '../components/TrustPageShell.astro';
+import { ABOUT_DOCUMENT_TITLE } from '../config/about-seo';
 import { resolveTrustPageBody } from '../content/trust/resolve';
+import { localizeDetailed } from '../i18n/localize';
 import { useTranslations } from '../i18n/ui';
 
 const lang = 'en';
 const t = useTranslations(lang);
+const aboutDocument = localizeDetailed(ABOUT_DOCUMENT_TITLE, lang);
 ---
 
 <TrustPageShell
   lang={lang}
   path="/about/"
   title={t('trust.about.title')}
+  documentTitle={aboutDocument.source === 'native' ? aboutDocument.text : undefined}
   description={t('trust.about.description')}
   body={resolveTrustPageBody('about', lang)}
 />

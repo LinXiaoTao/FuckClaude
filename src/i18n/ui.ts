@@ -305,7 +305,7 @@ export const ui = {
       'Terms and conditions governing the educational and technical use of Fuck Claude.',
     'trust.about.title': 'About',
     'trust.about.description':
-      'Who runs Fuck Claude, why it exists, editorial standards, and its relationship to Anthropic.',
+      'Who runs Fuck Claude, why it exists, editorial standards, and its relationship to Anthropic. This is an independent tool, not affiliated with Anthropic.',
     'trust.contact.title': 'Contact',
     'trust.navTitle': 'Trust & Policies',
     'trust.contact.description':
@@ -644,9 +644,9 @@ export const ui = {
   },
 
   zh: {
-    'meta.title': 'Fuck Claude ｜ 你是「Claude 中国用户」吗',
+    'meta.title': 'Fuck Claude｜检测你是不是 Claude 中国用户',
     'meta.description':
-      '检测浏览器时区、语言、中文字体与 locale，评估是否会被 Claude Code 视为中国用户。这项检测留在浏览器本地。单独的 IP 纯净度检查会把出口 IP 经 /api/ip 发给信誉接口。',
+      '检测浏览器时区、语言、中文字体与 locale，评估你是不是会被 Claude Code 视为中国用户。检测留在浏览器本地。IP 纯净度是单独检查，不会并入这项评分。',
 
     'nav.title': 'Fuck Claude',
     'nav.guides': '防封指南',
@@ -736,7 +736,7 @@ export const ui = {
 
     'community.relatedGuide': '相关指南',
 
-    'hero.title': '你是「Claude 中国用\u2060户」\u2060吗',
+    'hero.title': '你是「Claude 中国用户」吗',
     'hero.badge.local': '中国用户检测留在本地',
     'hero.badge.noUpload': '中国用户分不上传',
     'hero.badge.openSource': '开源代码',
@@ -918,7 +918,8 @@ export const ui = {
     'trust.terms.description':
       '使用 Fuck Claude 诊断工具与知识库的法律条款、用户责任与免责声明。',
     'trust.about.title': '关于本站',
-    'trust.about.description': 'Fuck Claude 的运营者、项目目的、编辑准则及其与 Anthropic 的关系。',
+    'trust.about.description':
+      'Fuck Claude 的运营者、项目目的、编辑准则，以及与 Anthropic 的关系。本站是独立检测工具，与 Anthropic 无关。',
     'trust.contact.title': '联系我们',
     'trust.navTitle': '政策与信任导航',
     'trust.contact.description': '通过电子邮件或 GitHub Issues 联系 LinXiaoTao：问题反馈、指南勘误、隐私请求与赞助合作。',
