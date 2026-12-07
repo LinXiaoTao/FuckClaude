@@ -2,7 +2,7 @@
 import { LOCALES, LOCALE_CODES, alternatePaths, defaultLang, type Lang } from '../i18n/locales';
 import { regionForLang, signalsFor } from '../config/signals';
 import { useTranslations } from '../i18n/ui';
-import { ADSENSE_PUB_ID, canonicalSite } from '../config/site';
+import { ADSENSE_PUB_ID } from '../config/site';
 import LocaleSuggestBanner from '../components/LocaleSuggestBanner.astro';
 
 interface Props {
@@ -34,7 +34,7 @@ const {
 } = Astro.props;
 const t = useTranslations(lang);
 
-const site = canonicalSite(Astro.site);
+const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/og.png', site).href;
 

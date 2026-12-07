@@ -60,12 +60,11 @@ import {
 import { localePath } from '../../i18n/locales';
 import { localize } from '../../i18n/localize';
 import { pickLangFromQueryOrHeader } from '../../i18n/pick-lang';
-import { SITE_ORIGIN } from '../../config/site-origin';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
 export const prerender = false;
 
-const SITE = SITE_ORIGIN;
+const SITE = 'https://fuck-claude.vercel.app';
 
 const CORS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',

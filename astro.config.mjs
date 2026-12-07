@@ -4,8 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
 export default defineConfig({
-  // Canonical origin, no trailing slash. Keep in sync with SITE_ORIGIN in src/config/site-origin.ts.
-  site: 'https://fuckclaude.tech',
+  site: 'https://fuck-claude.vercel.app',
   output: 'static',
   adapter: vercel(),
   i18n: {

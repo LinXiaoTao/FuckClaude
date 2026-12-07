@@ -566,7 +566,7 @@ export const ui = {
       'This page is shown in a machine translation or English fallback. The English version is authoritative.',
     'i18n.noticeLink': 'View English version',
     'lang.toggleLabel': 'Site language',
-    'share.cardFooter': 'Measure yours at fuckclaude.tech',
+    'share.cardFooter': 'Measure yours at fuck-claude.vercel.app',
 
     'nav.memorial': 'Claude memorial',
     'nav.memorial.desc': 'Self-reported wall of banned Claude accounts.',
@@ -1172,7 +1172,7 @@ export const ui = {
     'i18n.notice': '本页内容为机器翻译或英文后备展示，以英文版为准。',
     'i18n.noticeLink': '查看英文版',
     'lang.toggleLabel': '站点语言',
-    'share.cardFooter': '在 fuckclaude.tech 测测你的',
+    'share.cardFooter': '在 fuck-claude.vercel.app 测测你的',
 
     'nav.memorial': 'Claude 纪念碑',
     'nav.memorial.desc': '用户自报的 Claude 封号账户纪念墙。',

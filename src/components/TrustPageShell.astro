@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import Footer from './Footer.astro';
-import { canonicalSite } from '../config/site';
 import { localePath, type Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
 
@@ -19,7 +18,7 @@ interface Props {
 const { lang, path, title, documentTitle, description, body } = Astro.props;
 const t = useTranslations(lang);
 const home = localePath(lang, '/');
-const site = canonicalSite(Astro.site);
+const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
 const currentUrl = new URL(path, site).href;
 const homeUrl = new URL(home, site).href;
 

@@ -4,7 +4,6 @@
  * apps (Douyin / Xiaohongshu / TikTok). Everything is drawn on a canvas from
  * same-origin assets, so the result never leaves the browser.
  */
-import { SITE_ORIGIN } from '../config/site-origin';
 import type { Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui-client';
 import type { RiskBand } from '../config/signals';
@@ -133,7 +132,7 @@ export async function renderResultCard(d: CardData): Promise<Blob | null> {
   ctx.textAlign = 'right';
   ctx.font = `500 24px ${SANS}`;
   ctx.fillStyle = C.muted2;
-  ctx.fillText(new URL(SITE_ORIGIN).host, SIZE - 80, headY + 1);
+  ctx.fillText('fuck-claude.vercel.app', SIZE - 80, headY + 1);
 
   // Title.
   ctx.textAlign = 'center';

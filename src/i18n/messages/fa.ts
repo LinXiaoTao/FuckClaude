@@ -443,7 +443,7 @@ export default {
     'این صفحه به‌صورت ترجمهٔ ماشینی یا پشتیبان انگلیسی نمایش داده می‌شود. نسخهٔ انگلیسی معتبر است.',
   'i18n.noticeLink': 'مشاهدهٔ نسخهٔ انگلیسی',
   'lang.toggleLabel': 'زبان سایت',
-  'share.cardFooter': 'امتیاز خود را در fuckclaude.tech بسنجید',
+  'share.cardFooter': 'امتیاز خود را در fuck-claude.vercel.app بسنجید',
 
   'nav.detector': 'بررسی Claude',
   'nav.ip': 'خلوص IP',

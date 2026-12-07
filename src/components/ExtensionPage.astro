@@ -4,7 +4,6 @@ import { dirname, join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import Footer from './Footer.astro';
-import { canonicalSite } from '../config/site';
 import { localePath, type Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
 
@@ -57,7 +56,7 @@ const features = [1, 2, 3, 4, 5, 6].map((i) => t(`ext.f${i}`));
 const privacyNotes = [1, 2, 3, 4].map((i) => t(`ext.p${i}`));
 const faqs = [1, 2, 3, 4].map((i) => ({ q: t(`ext.q${i}`), a: t(`ext.a${i}`) }));
 
-const site = canonicalSite(Astro.site);
+const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
 const currentUrl = new URL(extensionPage, site).href;
 const homeUrl = new URL(home, site).href;
 const breadcrumbJsonLd = {

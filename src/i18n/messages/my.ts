@@ -440,7 +440,7 @@ export default {
     'ဤစာမျက်နှာကို စက်ဘာသာပြန် သို့မဟုတ် အင်္ဂလိပ်အစား ပြသထားသည်။ အင်္ဂလိပ်ဗားရှင်းသည် အာဏာရှိပါသည်။',
   'i18n.noticeLink': 'အင်္ဂလိပ်ဗားရှင်း ကြည့်ရန်',
   'lang.toggleLabel': 'site ဘာသာ',
-  'share.cardFooter': 'fuckclaude.tech တွင် သင့်ကိုယ်သင် တိုင်းတာပါ',
+  'share.cardFooter': 'fuck-claude.vercel.app တွင် သင့်ကိုယ်သင် တိုင်းတာပါ',
 
   'memorial.card.banned': 'ပိတ်ပင်ခံ {date}',
   'memorial.card.candle': 'ဖယောင်းတိုင် ထွန်း',

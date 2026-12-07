@@ -447,7 +447,7 @@ export default {
     'Esta página se muestra en traducción automática o en inglés de respaldo. La versión en inglés es la autoritativa.',
   'i18n.noticeLink': 'Ver versión en inglés',
   'lang.toggleLabel': 'Idioma del sitio',
-  'share.cardFooter': 'Mida el suyo en fuckclaude.tech',
+  'share.cardFooter': 'Mida el suyo en fuck-claude.vercel.app',
 
   'memorial.card.banned': 'Bloqueada {date}',
   'memorial.card.candle': 'Encender una vela',
