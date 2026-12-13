@@ -46,6 +46,160 @@ export const POST_TAGS: Record<CommunityPostTag, { en: string; zh: string }> = {
 
 export const COMMUNITY_POSTS: CommunityPost[] = [
   {
+    id: 'valkyrie-network-switch-direct-exit',
+    authorName: '有志出海',
+    handle: '0xValkyrie_ai',
+    profileUrl: 'https://x.com/0xValkyrie_ai',
+    postUrl: 'https://x.com/0xValkyrie_ai/status/2131697037758673157',
+    publishedAt: '2026-12-12',
+    title: {
+      en: 'After a network switch, traffic can go out directly until the VPN reconnects',
+      zh: '切换网络后、VPN 重新连上之前，流量会直连出去',
+    },
+    text: {
+      en: 'Quoting a report of a ban right after hotel Wi-Fi, the author argues the gap is any network switch, not the hotel network itself. While the VPN is up on the first network, the routing table sends traffic into the tunnel. After the machine joins a second network, the VPN drops and has to reconnect. Until that tunnel is back, the author says the routing table no longer has a VPN route, so traffic from an already-open Claude session leaves directly on the new network. The author also infers that a connection from a China network is banned outright, with no KYC. That last step is the author\'s inference.',
+      zh: '作者引用了一条连上酒店 Wi-Fi 后立刻被封的反馈，认为这和酒店 Wi-Fi 无关：只要在 Claude 还开着的时候切换网络，就会出现下面这段空隙。VPN 还连在前一个网络上时，路由表会把流量送进隧道。机器改连另一个网络后，VPN 断开并需要重连。作者说，在隧道重新建立之前，路由表里已经没有 VPN 路由，仍开着的 Claude 会从新网络直连出去。作者还推断，来自中国网络的连接会被直接封掉，不必再做 KYC。最后这一步是作者的推断。',
+    },
+    takeaway: {
+      en: 'The author\'s concrete point is the reconnect gap: after a network change, and before the VPN is back, traffic can leave directly on the new network. The claim that a China-network connection is banned with no KYC is the author\'s inference.',
+      zh: '作者写明的具体情况是重连空隙：换网之后、VPN 重新连上之前，流量会从新网络直连出去。来自中国网络的连接会被直接封掉、不必 KYC，这是作者的推断。',
+    },
+    tags: ['infrastructure'],
+    relatedGuideSlug: 'vpn-and-proxy-selection',
+  },
+  {
+    id: 'uzioyo-kyc-passport-unsupported-region',
+    authorName: 'uzioyo',
+    handle: 'uzioyo',
+    profileUrl: 'https://x.com/uzioyo',
+    postUrl: 'https://x.com/uzioyo/status/2131270158849339445',
+    publishedAt: '2026-12-11',
+    title: {
+      en: 'Author says a Chinese-passport KYC was followed at once by a ban for an unsupported region',
+      zh: '作者称用中国护照做完 KYC 后立刻被封，理由是不支持的国家或地区',
+    },
+    text: {
+      en: 'The author\'s account of one morning: the account was banned; before that, Google warned of unusual activity and clients including Claude Code were forced offline. After a password change and a new login, the author says they had Claude Code continue a backup script, and KYC appeared within a few minutes. The author says completing that check with a Chinese passport led to an immediate ban, with the reason that the account was used in an unsupported country or region. The appeal email attached to the post names a violation of the Supported Countries Policy. The author also says this was a three-year-old account with about 70 days of Pro. This is the author\'s report and the material they posted. This site has not checked the account, the document, or the location.',
+      zh: '作者自述当天早上的经过：账号被封；封号前谷歌账户提示异常活动，Claude Code 等客户端被强制下线。作者称改密码并重新登录后，继续让 Claude Code 处理备份脚本，大约几分钟后出现 KYC；用中国护照完成验证后立刻被封，给出的理由是账户在不支持的国家或地区使用。原帖附图的申诉结果邮件写的是违反 Supported Countries Policy。作者还称这是使用了三年的老号，Pro 大约 70 天。以上是作者的讲述和作者贴出的材料，本站没有核实该账号、证件或所在地。',
+    },
+    takeaway: {
+      en: 'In the author\'s telling, KYC with a Chinese passport was followed immediately by a ban for an unsupported country or region. That is one person\'s account, not a site finding about documents or regional policy.',
+      zh: '按作者的讲述，用中国护照做完 KYC 之后，账号立刻因不支持的国家或地区被封。这是一位作者的经历，不是本站对证件或地区政策的结论。',
+    },
+    tags: ['registration', 'appeal'],
+    relatedGuideSlug: 'ban-case-studies',
+  },
+  {
+    id: 'nikdotai-three-paid-accounts-banned',
+    authorName: 'Nik.ai',
+    handle: 'nikdotai',
+    profileUrl: 'https://x.com/nikdotai',
+    postUrl: 'https://x.com/nikdotai/status/2130716802992775316',
+    publishedAt: '2026-12-09',
+    title: {
+      en: 'Three paid accounts rotated for quota, then all permanently banned',
+      zh: '三个付费号轮换用量之后，全部被永久封禁',
+    },
+    text: {
+      en: 'A counterexample of rotating accounts, not a setup to copy. The author says they bought three paid subscriptions for work on their own language-learning app and switched by hand whenever one hit its usage limit. They say the subscriptions were used for their own development, debugging, and analytics, and were not offered to the app\'s users. All three accounts were permanently suspended overnight, with no warning, no specific explanation, a rejected appeal, and no refund. The author guesses that switching between paid accounts may violate the terms. This site has not checked that guess against the terms.',
+      zh: '这是多账号轮换的反例，不是可以照搬的配置。作者称自己为开发语言学习应用买了三个付费订阅，一个号用量到顶就手动换到另一个。作者称这些订阅用于自己的开发、调试和分析，没有提供给应用的用户。三个号在一夜之间都被永久封禁，没有事先警告，没有具体说明，申诉被拒，也没有退款。作者推测，在付费账号之间切换可能违反服务条款。本站没有把这句推测核对成条款原文。',
+    },
+    takeaway: {
+      en: 'The author\'s outcome after rotating three paid accounts for quota was a permanent ban on all three. Recorded here as a counterexample.',
+      zh: '作者在三个付费号之间轮换用量之后，三个号都被永久封禁。这里作为反例记录。',
+    },
+    tags: ['multi-account', 'usage'],
+    relatedGuideSlug: 'multi-account-management',
+  },
+  {
+    id: 'breakinfogap-three-bans-one-appeal',
+    authorName: '冲破信息差',
+    handle: 'breakinfogap',
+    profileUrl: 'https://x.com/breakinfogap',
+    postUrl: 'https://x.com/breakinfogap/status/2130206582654779490',
+    publishedAt: '2026-12-08',
+    title: {
+      en: 'Author logs three bans and one restored appeal, and says a new account should not start at full intensity',
+      zh: '作者记录三次封号和一次申诉恢复，并说新号不要一开始就高强度使用',
+    },
+    text: {
+      en: 'The author describes three bans. In their telling, the first appeal was rejected and the second ban was not appealed. The third followed heavy Claude Code tasks. The post includes a hold page dated 2026-12-07 that cites unusual activity, and a later notice saying the platform believed the earlier action was a mistake and had restored access. The author says that appeal was written from what actually happened and came back in about two hours, and adds that a new account should not be put on heavy work right away. Network, payment, and identity details in the post are the author\'s own account and are not restated here as steps.',
+      zh: '作者自述一共遇到三次封号。按作者的说法，第一次申诉被拒，第二次没有申诉，第三次发生在让 Claude Code 做高强度任务之后。原帖附图里有一张日期为 2026-12-07 的暂停页，写明因 unusual activity 被暂停，以及一封稍后的通知，称平台认为先前的处理是个错误并已恢复访问。作者说这次申诉按实际情况撰写，大约两小时后恢复，并提醒新号不要一上来就高强度使用。帖子里的网络、支付和证件细节是作者自述，这里不展开成步骤。',
+    },
+    takeaway: {
+      en: 'The author\'s log is three bans, one of which was restored after an appeal, plus their caution that a new account should not start with heavy use.',
+      zh: '作者记录了三次封号，其中一次在申诉后恢复，并提醒新号不要一开始就高强度使用。',
+    },
+    tags: ['appeal', 'usage'],
+    relatedGuideSlug: 'account-appeal-and-recovery-sop',
+  },
+  {
+    id: 'tiagerbao-auth-telemetry-other-exit',
+    authorName: '旺旺',
+    handle: 'TiagerBao',
+    profileUrl: 'https://x.com/TiagerBao',
+    postUrl: 'https://x.com/TiagerBao/status/2127322190790131801',
+    publishedAt: '2026-11-30',
+    title: {
+      en: 'Main requests on the proxy, while auth, telemetry, and CDN may use another exit',
+      zh: '主请求走代理时，认证、遥测和 CDN 可能走另一个出口',
+    },
+    text: {
+      en: 'The author warns that a dedicated IP on the main request does not mean authentication, telemetry, and CDN stay on that same exit. Those requests can still leave through another address. The post points at a community Surge rule file aimed at Claude domains, the CDN, authentication, and telemetry hosts such as Sentry, Statsig, and Datadog. The author also writes that some shared domains can be routed by mistake, and that the file is not a guarantee against bans. This site does not endorse that third-party rule file.',
+      zh: '作者提醒，主请求配了独享 IP，并不等于认证、遥测和 CDN 也走同一个出口，这些请求仍可能从另一个地址出去。原帖指向一份社区整理的 Surge 规则，目标是覆盖 Claude 域名、CDN、认证，以及 Sentry、Statsig、Datadog 等遥测主机。作者同时写明，部分共享域名可能被误分流，这套规则也不是防封保证。本站不背书该第三方规则。',
+    },
+    takeaway: {
+      en: 'In the author\'s account, a proxy on the main request can still leave auth, telemetry, and CDN on another exit. The shared rule file is a community post, and the author does not present it as protection that holds.',
+      zh: '按作者的说法，主请求走代理时，认证、遥测和 CDN 仍可能从另一个出口出去。那份分享出来的规则是社区文件，作者也没有把它写成站得住的防护。',
+    },
+    tags: ['infrastructure', 'claude-code'],
+    relatedGuideSlug: 'environment-cleanup-and-ip-setup',
+  },
+  {
+    id: 'pj-marcum-banned-without-a-stated-act',
+    authorName: 'John Marcum',
+    handle: 'PJ_Marcum',
+    profileUrl: 'https://x.com/PJ_Marcum',
+    postUrl: 'https://x.com/PJ_Marcum/status/2127186011746652398',
+    publishedAt: '2026-11-29',
+    title: {
+      en: 'Banned with no specific act named; appeal denied; author says sign-in will not allow an export',
+      zh: '被封后没有写出具体行为，申诉被拒，作者称无法登录导出内容',
+    },
+    text: {
+      en: 'A ban report, not an anti-ban guide. John Marcum says Claude banned the account and would not say what he had done. He does not believe he broke the rules. The email in the post says the appeal was denied, access would not be restored, the stated ground is a Usage Policy violation with no specific act, and the decision is final. In the post itself he says he does not think he can even sign in to export the content he paid for.',
+      zh: '这是封号经历，不是防封教程。John Marcum 称 Claude 封了账号，却不说明自己做了什么。作者认为自己没有违规。原帖附图的邮件写明申诉被拒、访问不予恢复，理由是违反 Usage Policy，但没有指出具体行为，并写明决定是最终的。作者在正文里说，自己甚至觉得无法登录去导出已经付费的内容。',
+    },
+    takeaway: {
+      en: 'What the author reports is a ban that names no specific act, a denied appeal, and no sign-in path he could find for exporting paid content. Kept as a case, not as a method.',
+      zh: '作者报告的是一次没有写出具体行为的封号、被拒的申诉，以及他找不到登录后导出已付费内容的办法。这里只作案例，不作方法。',
+    },
+    tags: ['appeal'],
+    relatedGuideSlug: 'ban-case-studies',
+  },
+  {
+    id: 'mulight-community-lore-vs-evidence',
+    authorName: 'Mulight 沐光',
+    handle: 'Mulight',
+    profileUrl: 'https://x.com/Mulight',
+    postUrl: 'https://x.com/Mulight/status/2126901981495382331',
+    publishedAt: '2026-11-29',
+    title: {
+      en: 'Author separates community stories from official rules, and says aged Gmail, warming, and timezone changes lack reliable evidence',
+      zh: '作者把社区经验和官方规则分开，并指出老 Gmail、养号、改时区缺少可靠证据',
+    },
+    text: {
+      en: 'The author gathered ban stories from GitHub, Reddit, LINUX DO, and V2EX, set them next to Anthropic\'s documentation, and labels those stories as community experience whose causes Anthropic has not necessarily confirmed. In the same post the author writes that practices circulating online — an aged Gmail, seven days of account warming, a fingerprint browser, and changing the system timezone or language — do not currently have reliable evidence that they prevent bans. That is the author\'s judgment. This card does not adopt it as a site conclusion, and it does not repost the tool list or third-party links from the thread.',
+      zh: '作者整理了 GitHub、Reddit、LINUX DO 和 V2EX 上的封号见闻，并对照 Anthropic 的文档，把这些见闻标成社区经验，具体原因不一定已经得到官方确认。同一篇帖子里，作者写道：网上流传的老 Gmail、养号 7 天、指纹浏览器，以及修改系统时区或语言，目前都没有可靠证据证明可以防封。这是作者的判断。本卡片不把它写成站方结论，也不转载原帖里的工具清单和第三方链接。',
+    },
+    takeaway: {
+      en: 'The post\'s point, in the author\'s words, is to keep community stories apart from official rules, and to treat aged Gmail, account warming, and timezone changes as practices that still lack reliable evidence.',
+      zh: '这篇帖子里，作者要把社区经验和官方规则分开，并把老 Gmail、养号和改时区看成仍然缺少可靠证据的做法。',
+    },
+    tags: ['registration', 'usage', 'infrastructure'],
+    relatedGuideSlug: 'antiban-essentials',
+  },
+  {
     id: 'ayi-ainotes-national-day-antiban-guide',
     authorName: 'AYi',
     handle: 'AYi_AInotes',
