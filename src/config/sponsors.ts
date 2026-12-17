@@ -155,12 +155,12 @@ export const SPONSORS: Sponsor[] = [
     logoWidth: 723,
     logoHeight: 112,
     headline: {
-      zh: '多个账号共用一个浏览器？',
-      en: 'Several accounts in one browser?',
+      zh: '想稳用 Claude，没有干净环境怎么行？',
+      en: 'Want to use Claude smoothly? Start with a clean browser environment.',
     },
     tagline: {
-      zh: 'AdsPower 为每个账号提供独立的浏览器配置文件，Cookie、指纹参数与代理互相隔离',
-      en: 'AdsPower gives each account its own browser profile, with cookies, fingerprint settings and proxy kept separate',
+      zh: '用 AdsPower 给每个 Claude 账号配独立浏览器环境，隔离 Cookie、浏览器指纹与代理 IP，远离环境污染和串号风险',
+      en: 'Give each Claude account an isolated AdsPower profile — separate cookies, browser fingerprints, and proxy IPs to avoid cross-account contamination',
     },
     cta: {
       zh: '免费使用',
@@ -186,12 +186,12 @@ export const SPONSORS: Sponsor[] = [
     guides: {
       slugs: GUIDE_SPONSOR_SLUGS,
       headline: {
-        en: 'Separate browser profiles for work accounts',
-        zh: '为工作账号准备独立的浏览器环境',
+        en: 'Set up a clean, isolated browser profile for every Claude account',
+        zh: '给每个 Claude 账号配一套干净独立的浏览器环境',
       },
       tagline: {
-        en: 'AdsPower keeps cookies, fingerprint settings and proxy separate for each profile',
-        zh: 'AdsPower 让每个 Profile 的 Cookie、指纹参数和代理相互独立',
+        en: 'AdsPower separates cookies, fingerprint settings, and proxies per profile for cleaner Claude sign-ups and daily use',
+        zh: 'AdsPower 隔离每个环境的 Cookie、指纹参数与代理，注册、登录和日常使用 Claude 更省心',
       },
       cta: {
         en: 'Start free',
