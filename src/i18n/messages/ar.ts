@@ -1,9 +1,9 @@
 export default {
   'meta.title': 'Fuck Claude | هل أنت «مستخدم من سوريا» لـ Claude؟',
   'meta.description':
-    'افحص منطقة وقت النظام ولغة المتصفح والإعداد الإقليمي لـ Intl وإزاحة UTC+3 وتسريبات WebRTC وأسلوب emoji لمعرفة ما إذا كان Claude Code سيصنّفك «مستخدم من سوريا». يبقى هذا الفحص داخل متصفحك. فحص نقاء IP المنفصل يرسل IP الخروج عبر /api/ip. يُبحث عنه أيضاً باسم fuck darioamodei وfuck dario amodei.',
+    'افحص منطقة وقت النظام ولغة المتصفح والإعداد الإقليمي لـ Intl وإزاحة UTC+3 وتسريبات WebRTC وأسلوب emoji لمعرفة ما إذا كان Claude Code سيصنّفك «مستخدم من سوريا». يبقى هذا الفحص داخل متصفحك. فحص نقاء IP المنفصل يرسل IP الخروج عبر /api/ip.',
   'meta.keywords':
-    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, claude china user',
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'أدلة تجنّب الحظر',
@@ -277,9 +277,7 @@ export default {
     'الشروط التي تحكم الاستخدام التعليمي والتقني لـ Fuck Claude.',
   'trust.about.title': 'حول',
   'trust.about.description':
-    'من يدير Fuck Claude ولماذا يوجد ومعايير التحرير وعلاقته بـ Anthropic. يُبحث عنه أيضاً باسم fuck darioamodei وfuck dario amodei.',
-  'trust.about.aka':
-    'اسم هذا الموقع Fuck Claude. ويبحث عنه الزوار أيضاً بعبارتي fuck darioamodei وfuck dario amodei.',
+    'من يدير Fuck Claude ولماذا يوجد ومعايير التحرير وعلاقته بـ Anthropic.',
   'trust.contact.title': 'اتصل',
   'trust.navTitle': 'الثقة والسياسات',
   'trust.contact.description':

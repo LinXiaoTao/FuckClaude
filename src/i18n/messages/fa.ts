@@ -1,9 +1,9 @@
 export default {
   'meta.title': 'Fuck Claude | آیا شما یک «کاربر ایران» Claude هستید؟',
   'meta.description':
-    'هفت سیگنال مرورگر — منطقهٔ زمانی، زبان، فونت‌های فارسی، locale بین‌المللی، اختلاف UTC+۳:۳۰، نشت WebRTC و سبک ایموجی — را می‌سنجد تا ببینید پروفایل شما چقدر شبیه «کاربر ایران» Claude است. اسکن در مرورگر می‌ماند. بررسی جداگانهٔ خلوص IP، IP خروجی را از مسیر /api/ip می‌فرستد. همچنین با fuck darioamodei و fuck dario amodei جستجو می‌شود.',
+    'هفت سیگنال مرورگر — منطقهٔ زمانی، زبان، فونت‌های فارسی، locale بین‌المللی، اختلاف UTC+۳:۳۰، نشت WebRTC و سبک ایموجی — را می‌سنجد تا ببینید پروفایل شما چقدر شبیه «کاربر ایران» Claude است. اسکن در مرورگر می‌ماند. بررسی جداگانهٔ خلوص IP، IP خروجی را از مسیر /api/ip می‌فرستد.',
   'meta.keywords':
-    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, claude china user',
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'راهنماهای ضد‌مسدودیت',
@@ -274,9 +274,7 @@ export default {
   'trust.terms.description': 'شرایط حاکم بر استفادهٔ آموزشی و فنی از Fuck Claude.',
   'trust.about.title': 'درباره',
   'trust.about.description':
-    'چه کسی Fuck Claude را اداره می‌کند، چرا وجود دارد، استانداردهای تحریریه و رابطه با Anthropic. همچنین با fuck darioamodei و fuck dario amodei جستجو می‌شود.',
-  'trust.about.aka':
-    'نام این سایت Fuck Claude است. کاربران همچنین آن را با عبارت‌های fuck darioamodei و fuck dario amodei جستجو می‌کنند.',
+    'چه کسی Fuck Claude را اداره می‌کند، چرا وجود دارد، استانداردهای تحریریه و رابطه با Anthropic.',
   'trust.contact.title': 'تماس',
   'trust.navTitle': 'اعتماد و سیاست‌ها',
   'trust.contact.description':

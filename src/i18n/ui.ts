@@ -25,9 +25,9 @@ export const ui = {
   en: {
     'meta.title': 'Fuck Claude | Are You a Claude "China User"?',
     'meta.description':
-      'Check browser timezone, language, Chinese fonts and locale to see if Claude Code would flag you as a China user. That scan stays in your browser. The separate IP purity check sends your egress IP through /api/ip. Also searched as fuck darioamodei and fuck dario amodei.',
+      'Check browser timezone, language, Chinese fonts and locale to see if Claude Code would flag you as a China user. That scan stays in your browser. The separate IP purity check sends your egress IP through /api/ip.',
     'meta.keywords':
-      'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, claude china user',
+      'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
     'nav.title': 'Fuck Claude',
     'nav.guides': 'Anti-Ban Guides',
@@ -309,9 +309,7 @@ export const ui = {
       'Terms and conditions governing the educational and technical use of Fuck Claude.',
     'trust.about.title': 'About',
     'trust.about.description':
-      'Who runs Fuck Claude, why it exists, editorial standards, and its relationship to Anthropic. This is an independent tool, not affiliated with Anthropic. Also searched as fuck darioamodei and fuck dario amodei.',
-    'trust.about.aka':
-      'This site is Fuck Claude. People also look it up as fuck darioamodei or fuck dario amodei.',
+      'Who runs Fuck Claude, why it exists, editorial standards, and its relationship to Anthropic. This is an independent tool, not affiliated with Anthropic.',
     'trust.contact.title': 'Contact',
     'trust.navTitle': 'Trust & Policies',
     'trust.contact.description':
@@ -679,9 +677,9 @@ export const ui = {
   zh: {
     'meta.title': 'Fuck Claude｜检测你是不是 Claude 中国用户',
     'meta.description':
-      '检测浏览器时区、语言、中文字体与 locale，评估你是不是会被 Claude Code 视为中国用户。检测留在浏览器本地。IP 纯净度是单独检查，不会并入这项评分。检索词也包括 fuck darioamodei 与 fuck dario amodei。',
+      '检测浏览器时区、语言、中文字体与 locale，评估你是不是会被 Claude Code 视为中国用户。检测留在浏览器本地。IP 纯净度是单独检查，不会并入这项评分。',
     'meta.keywords':
-      'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, claude china user',
+      'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
     'nav.title': 'Fuck Claude',
     'nav.guides': '防封指南',
@@ -956,9 +954,7 @@ export const ui = {
       '使用 Fuck Claude 诊断工具与知识库的法律条款、用户责任与免责声明。',
     'trust.about.title': '关于本站',
     'trust.about.description':
-      'Fuck Claude 的运营者、项目目的、编辑准则，以及与 Anthropic 的关系。本站是独立检测工具，与 Anthropic 无关。检索词也包括 fuck darioamodei 与 fuck dario amodei。',
-    'trust.about.aka':
-      '本站即 Fuck Claude，检索时也写作 fuck darioamodei 或 fuck dario amodei。',
+      'Fuck Claude 的运营者、项目目的、编辑准则，以及与 Anthropic 的关系。本站是独立检测工具，与 Anthropic 无关。',
     'trust.contact.title': '联系我们',
     'trust.navTitle': '政策与信任导航',
     'trust.contact.description': '通过电子邮件或 GitHub Issues 联系 LinXiaoTao：问题反馈、指南勘误、隐私请求与赞助合作。',
