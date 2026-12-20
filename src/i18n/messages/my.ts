@@ -1,7 +1,9 @@
 export default {
   'meta.title': 'Fuck Claude | Claude ရဲ့ "မြန်မာ အသုံးပြုသူ" လား?',
   'meta.description':
-    'Claude Code က သင့်ကို မြန်မာ အသုံးပြုသူအဖြစ် မှတ်သားမလား ဆိုတာ အမြင်ရစေရန် OS timezone (Asia/Yangon / Asia/Rangoon)၊ ဘာသာစကား (my-MM / my)၊ မြန်မာ font များ၊ Intl locale၊ UTC+6:30 offset၊ WebRTC leak နှင့် emoji ပုံစံ တို့ကို browser တွင် စစ်ဆေးပါ။ ထို စကင်သည် browser အတွင်းမှာပဲ ရှိသည်။ IP purity စစ်ဆေးခြင်းက သင့် egress IP ကို /api/ip မှတဆင့် ပို့သည်။',
+    'Claude Code က သင့်ကို မြန်မာ အသုံးပြုသူအဖြစ် မှတ်သားမလား ဆိုတာ အမြင်ရစေရန် OS timezone (Asia/Yangon / Asia/Rangoon)၊ ဘာသာစကား (my-MM / my)၊ မြန်မာ font များ၊ Intl locale၊ UTC+6:30 offset၊ WebRTC leak နှင့် emoji ပုံစံ တို့ကို browser တွင် စစ်ဆေးပါ။ ထို စကင်သည် browser အတွင်းမှာပဲ ရှိသည်။ IP purity စစ်ဆေးခြင်းက သင့် egress IP ကို /api/ip မှတဆင့် ပို့သည်။ ဤဆိုက်ကို fuck darioamodei နှင့် fuck dario amodei ဟူသော စကားလုံးများဖြင့်လည်း ရှာဖွေကြသည်။',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'ပိတ်ပင်မှု ရှောင်ရှား လမ်းညွှန်များ',
@@ -271,7 +273,9 @@ export default {
   'trust.terms.description': 'Fuck Claude ကို ပညာပေးနှင့် နည်းပညာဆိုင်ရာ သုံးစွဲမှုအတွက် စည်းမျဉ်းများ။',
   'trust.about.title': 'အကြောင်း',
   'trust.about.description':
-    'Fuck Claude ကို ဘယ်သူစီမံ၊ မည်သည့်အကြောင်းကြောင့် ရှိ၊ တည်းဖြတ်မှု စံနှုန်းနှင့် Anthropic နှင့် ဆက်စပ်ပုံ။',
+    'Fuck Claude ကို ဘယ်သူစီမံ၊ မည်သည့်အကြောင်းကြောင့် ရှိ၊ တည်းဖြတ်မှု စံနှုန်းနှင့် Anthropic နှင့် ဆက်စပ်ပုံ။ fuck darioamodei နှင့် fuck dario amodei ဟုလည်း ရှာကြသည်။',
+  'trust.about.aka':
+    'ဤဆိုက်၏ အမည်မှာ Fuck Claude ဖြစ်သည်။ အသုံးပြုသူများသည် fuck darioamodei နှင့် fuck dario amodei ဟူသော စကားလုံးများဖြင့်လည်း ရှာဖွေကြသည်။',
   'trust.contact.title': 'ဆက်သွယ်ရန်',
   'trust.navTitle': 'ယုံကြည်မှု နှင့် မူဝါဒ',
   'trust.contact.description':

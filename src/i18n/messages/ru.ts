@@ -1,7 +1,9 @@
 export default {
   'meta.title': 'Fuck Claude | Вы «пользователь Claude из России»?',
   'meta.description':
-    'Проверьте часовой пояс, язык (ru-RU, ru), шрифты вендоров, Yandex Browser, Intl locale, утечки WebRTC и стиль emoji — сочтёт ли Claude Code вас пользователем из России. Сканирование локально в браузере. Отдельная проверка чистоты IP отправляет исходящий IP через /api/ip.',
+    'Проверьте часовой пояс, язык (ru-RU, ru), шрифты вендоров, Yandex Browser, Intl locale, утечки WebRTC и стиль emoji — сочтёт ли Claude Code вас пользователем из России. Сканирование локально в браузере. Отдельная проверка чистоты IP отправляет исходящий IP через /api/ip. Также ищут как fuck darioamodei и fuck dario amodei.',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'Гайды по антибану',
@@ -277,7 +279,9 @@ export default {
   'trust.terms.description': 'Условия образовательного и технического использования Fuck Claude.',
   'trust.about.title': 'О проекте',
   'trust.about.description':
-    'Кто ведёт Fuck Claude, зачем он существует, редакционные стандарты и отношение к Anthropic.',
+    'Кто ведёт Fuck Claude, зачем он существует, редакционные стандарты и отношение к Anthropic. Также ищут как fuck darioamodei и fuck dario amodei.',
+  'trust.about.aka':
+    'Этот сайт называется Fuck Claude. Пользователи также находят его по запросам fuck darioamodei и fuck dario amodei.',
   'trust.contact.title': 'Контакты',
   'trust.navTitle': 'Доверие и политики',
   'trust.contact.description':

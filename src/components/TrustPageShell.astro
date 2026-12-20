@@ -17,6 +17,7 @@ interface Props {
 
 const { lang, path, title, documentTitle, description, body } = Astro.props;
 const t = useTranslations(lang);
+const isAboutPage = /\/about\/?$/.test(path);
 const home = localePath(lang, '/');
 const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
 const currentUrl = new URL(path, site).href;
@@ -37,6 +38,7 @@ const breadcrumbJsonLd = {
   <main class="wrap trust-page">
     <article class="trust-article">
       <h1>{title}</h1>
+      {isAboutPage ? <p class="trust-aka">{t('trust.about.aka')}</p> : null}
       <div class="trust-body" set:html={body} />
     </article>
 
@@ -73,6 +75,12 @@ const breadcrumbJsonLd = {
     font-family: var(--serif);
     font-size: clamp(1.9rem, 3.6vw, 2.4rem);
     margin: 0 0 16px;
+  }
+  .trust-aka {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
   }
   .trust-body :global(h2) {
     font-size: 1.12rem;
