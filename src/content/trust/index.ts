@@ -110,7 +110,7 @@ export const TRUST_CONTENT: Record<TrustPageId, { en: string; zh: string }> = {
 <ul>
   <li><strong>Empirical Reverse-Engineering:</strong> Our guides and scoring weights are grounded in reproducible reverse-engineering analyses of publicly distributed binaries, prompt injection diagnostics, and open-source network captures.</li>
   <li><strong>Continuous Validation:</strong> When Anthropic publishes updates, modifies model deprecation schedules, adjusts API rate limits, or updates terms of service, our team verifies and updates the corresponding <a href="/guides/">Anti-Ban Guides</a> and <a href="/news/">Claude News</a> archive.</li>
-  <li><strong>Peer Review & Open Source Transparency:</strong> The entire website, detection algorithms, and guide repositories are open source under the MIT License on <a href="${SITE_AUTHOR.githubUrl}/FuckClaude" target="_blank" rel="noopener noreferrer">GitHub</a>. Community feedback and pull requests undergo technical review before merging.</li>
+  <li><strong>Peer Review & Open Source Transparency:</strong> The entire website, detection algorithms, and guide repositories are available under the MIT-FC 1.0 License on <a href="${SITE_AUTHOR.githubUrl}/FuckClaude" target="_blank" rel="noopener noreferrer">GitHub</a>. Community feedback and pull requests undergo technical review before merging.</li>
 </ul>
 
 <h2>Technical Capabilities & Scope Limitations</h2>
@@ -140,7 +140,7 @@ export const TRUST_CONTENT: Record<TrustPageId, { en: string; zh: string }> = {
 <ul>
   <li><strong>实证逆向分析：</strong>所有防封指南与指纹权重均基于公开可复现的二进制逆向分析、Prompt 注入测试及抓包协议分析，杜绝道听途说与虚假信息。</li>
   <li><strong>持续跟踪与校验：</strong>每当 Anthropic 调整地区政策、上线新模型架构（如 Claude 3.7 Sonnet 混合推理）、推行文本水印或更新 API 速率限制，团队均会第一时间在 <a href="/zh/guides/">防封指南</a> 与 <a href="/zh/news/">最新动态</a> 中同步实测结论与应对策略。</li>
-  <li><strong>开源透明与同行评审：</strong>本站的全部代码、评分算法及指南文稿均在 <a href="${SITE_AUTHOR.githubUrl}/FuckClaude" target="_blank" rel="noopener noreferrer">GitHub</a> 上基于 MIT 协议完全开源，接受全球开发者的共同审查与改进。</li>
+  <li><strong>开源透明与同行评审：</strong>本站的全部代码、评分算法及指南文稿均在 <a href="${SITE_AUTHOR.githubUrl}/FuckClaude" target="_blank" rel="noopener noreferrer">GitHub</a> 上基于 MIT-FC 1.0 协议发布，接受全球开发者的共同审查与改进。</li>
 </ul>
 
 <h2>技术范围与能力边界说明</h2>
@@ -249,7 +249,7 @@ export const TRUST_CONTENT: Record<TrustPageId, { en: string; zh: string }> = {
 <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHORS, MAINTAINERS, OR CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF DATA, LOSS OF PROFITS, ACCOUNT SUSPENSION, OR SERVICE DISRUPTION, ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THE SERVICE OR GUIDES.</p>
 
 <h2>6. Intellectual Property & Open Source Licensing</h2>
-<p>The source code of Fuck Claude is licensed under the <strong>MIT License</strong>. You may inspect, modify, and distribute the code in accordance with the MIT License terms, provided that original copyright notices and permission notices are retained.</p>
+<p>The source code of Fuck Claude is licensed under the <strong>MIT-FC 1.0 License</strong>. You may inspect, modify, and distribute the code in accordance with the MIT-FC 1.0 terms, provided that original copyright notices and permission notices are retained.</p>
 
 <h2>7. Third-Party Trademarks & External Links</h2>
 <p>All third-party trademarks, service marks, product names, and company names mentioned on this Website (including "Claude", "Anthropic", "Google", "Cloudflare") are the property of their respective owners. Mention of third-party products or services does not imply endorsement, affiliation, or sponsorship. We are not responsible for the content, privacy practices, or availability of external third-party websites linked from our pages.</p>
@@ -285,7 +285,7 @@ export const TRUST_CONTENT: Record<TrustPageId, { en: string; zh: string }> = {
 <p>在适用法律允许的最大范围内，本站作者、维护者或贡献者在任何情况下均不对因使用或无法使用本站服务、工具或指南而引起的任何间接、附带、特殊、后果性或惩罚性损害（包括但不限于数据丢失、利润损失、账号封禁或业务中断）承担赔偿责任。</p>
 
 <h2>6. 知识产权与开源授权</h2>
-<p>Fuck Claude 项目源代码基于 <strong>MIT 开源协议</strong> 发布。你可以在保留原作者版权声明和许可声明的前提下，自由查阅、修改、分发与使用本项目的代码。</p>
+<p>Fuck Claude 项目源代码基于 <strong>MIT-FC 1.0 协议</strong> 发布。你可以在保留原作者版权声明和许可声明的前提下，自由查阅、修改、分发与使用本项目的代码。</p>
 
 <h2>7. 第三方商标与外部链接</h2>
 <p>本站提及的所有第三方商标、服务标志、产品名称和公司名称（包括但不限于 "Claude"、"Anthropic"、"Google"、"Cloudflare" 等）均为其各自所有者的财产。提及这些商标仅用于描述与技术指代，不代表任何隶属、认可、赞助或官方合作关系。对于本站链接的第三方外部网站内容与隐私实践，本站概不负责。</p>

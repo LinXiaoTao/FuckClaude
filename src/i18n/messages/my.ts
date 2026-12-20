@@ -287,7 +287,7 @@ export default {
   'footer.disclaimer':
     'လူသိရှိထားသော reverse-engineering သတင်းများအပေါ် ကိုးကားရန်သာ။ တရားဝင် ထုတ်ပြန်ချက် သို့မဟုတ် အကြံဉာဏ် မဟုတ်ပါ။',
   'footer.license':
-    'MIT License အောက်တွင် open source — ပြန်လည်ဖြန့်ဝေသည့်အခါ မူရင်းပရောဂျက် အသိပေးချက် ထိန်းသိမ်းပါ။',
+    'MIT-FC 1.0 — ပြန်လည်ဖြန့်ဝေသည့်အခါ မူရင်းပရောဂျက် အသိပေးချက် ထိန်းသိမ်းပါ။',
   'footer.repo': 'မူရင်း ပရောဂျက်',
   'footer.privacy': 'ကိုယ်ရေးအချက်အလက်',
   'footer.terms': 'စည်းမျဉ်း',
@@ -625,4 +625,32 @@ export default {
   'whoami.rule.ip-network-type.title': 'Residential IP မျှော်လင့်ချက်',
   'whoami.rule.ip-network-type.match': 'Egress သည် residential ပုံစံ ဖြစ်ပြီး proxy/VPN အမှတ် မတပ်ထားပါ။',
   'whoami.rule.ip-network-type.mismatch': 'Egress သည် datacenter သို့မဟုတ် proxy/VPN ပုံစံ ဖြစ်ပုံရသည်။',
+  'nav.license': 'MIT-FC လိုင်စင်',
+  'nav.license.desc': 'MIT-FC 1.0 LICENSE စာသားနှင့် README တံဆိပ်ကို ထုတ်ပါ။',
+  'license.meta.title': 'MIT-FC 1.0 — MIT (Fuck Claude) လိုင်စင်',
+  'license.meta.description':
+    'MIT-FC 1.0 သည် MIT ကို အခြေခံပြီး အချိန်ဇုန်တိုင်းရှိ လူ developer များနှင့် ကုမ္ပဏီများအတွက် စီးပွားဖြစ် အခမဲ့ဖြစ်သည်။ Anthropic, PBC၊ ၎င်း၏ ဆက်နွယ်အဖွဲ့များ၊ crawler များနှင့် မော်ဒယ်လေ့ကျင့်ခြင်း သို့မဟုတ် distillation ကိုသာ ချန်လှပ်သည်။ LICENSE နှင့် README တံဆိပ် ထုတ်ပါ။',
+  'license.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
+  'license.tagline': 'Free for every timezone — except Anthropic.',
+  'license.explain':
+    'MIT-FC 1.0 သည် MIT လိုင်စင်ကို အခြေခံသည်။ အချိန်ဇုန်တိုင်းရှိ လူ developer များနှင့် ကုမ္ပဏီများအတွက် စီးပွားဖြစ် အခမဲ့ဖြစ်သည်။ Anthropic, PBC၊ ၎င်း၏ ဆက်နွယ်အဖွဲ့များ၊ crawler များနှင့် မော်ဒယ်လေ့ကျင့်ခြင်း သို့မဟုတ် distillation ကိုသာ ချန်လှပ်သည်။',
+  'license.note':
+    'ဤလိုင်စင်သည် သီးခြားအဖွဲ့အစည်းတစ်ခုကို ချန်လှပ်သောကြောင့် OSI အတည်ပြု open-source လိုင်စင်မဟုတ်ဘဲ Source-Available လိုင်စင်ဖြစ်သည်။ ဤစာမျက်နှာသည် တရားဝင် ဥပဒေအကြံဉာဏ် မဟုတ်ပါ။',
+  'license.generator.title': 'LICENSE ထုတ်လုပ်ကိရိယာ',
+  'license.generator.lead':
+    'မူပိုင်နှစ်နှင့် ပိုင်ရှင်ကို ဖြည့်ပါ။ ရိုက်နေစဉ် လိုင်စင်စာသား ပြောင်းသည်။ ထို့နောက် LICENSE အပြည့် သို့မဟုတ် README တံဆိပ် Markdown ကို ကူးပါ။',
+  'license.year': 'မူပိုင်နှစ်',
+  'license.holder': 'မူပိုင်ရှင်',
+  'license.holder.placeholder': 'သင့်အမည် သို့မဟုတ် အဖွဲ့အစည်း',
+  'license.copy': 'LICENSE စာသားအပြည့် ကူးရန်',
+  'license.copyBadge': 'GitHub README တံဆိပ် Markdown ကူးရန်',
+  'license.copied': 'ကူးပြီး!',
+  'license.badgePreview': 'README တံဆိပ် Markdown (https://fuck-claude.vercel.app/license သို့ ချိတ်သည်)။',
+  'license.verbatim':
+    'အောက်ရှိ LICENSE စာသားသည် အင်္ဂလိပ်အတိုင်း ရှိသည်။ မူပိုင်နှစ်နှင့် ပိုင်ရှင်သာ ပြောင်းသည်။',
+  'license.home.kicker': 'ရင်းမြစ်လိုင်စင်',
+  'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
+  'license.home.body':
+    'သင့် repository အတွက် MIT-FC 1.0 ကို သုံးပါ။ တစ်ချက်နှိပ်ရုံဖြင့် LICENSE ထုတ်ပြီး README တံဆိပ် ကူးပါ။',
+  'license.home.cta': 'LICENSE နှင့် တံဆိပ် ထုတ်ရန်',
 } satisfies Record<string, string>;

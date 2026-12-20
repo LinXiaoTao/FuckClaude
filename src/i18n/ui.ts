@@ -44,6 +44,8 @@ export const ui = {
     'nav.group.explore': 'Explore',
     'nav.menu': 'Menu',
     'nav.menu.close': 'Close menu',
+    'nav.license': 'MIT-FC License',
+    'nav.license.desc': 'Generate the MIT-FC 1.0 LICENSE text and README badge.',
 
     'news.title': 'Claude Latest News',
     'news.sub':
@@ -321,7 +323,7 @@ export const ui = {
     'footer.disclaimer':
       'For reference only, based on public reverse-engineering reports. Not an official statement or advice.',
     'footer.license':
-      'Open sourced under the MIT License — redistributions must keep the original project notice.',
+      'MIT-FC 1.0 — redistributions must keep the original project notice.',
     'footer.repo': 'Original project',
     'footer.privacy': 'Privacy',
     'footer.terms': 'Terms',
@@ -641,6 +643,33 @@ export const ui = {
     'memorial.err.rate_limited': 'Too many requests. Try again later.',
     'memorial.err.forbidden': 'Edit code is wrong or missing.',
     'memorial.err.unavailable': 'Service temporarily unavailable.',
+
+    'license.meta.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
+    'license.meta.description':
+      'MIT-FC 1.0 is based on MIT and is free for commercial use by human developers and companies across every timezone, excluding only Anthropic, PBC, its affiliates, crawlers, and model training or distillation. Generate a LICENSE and README badge.',
+    'license.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
+    'license.tagline': 'Free for every timezone — except Anthropic.',
+    'license.explain':
+      'MIT-FC 1.0 is based on the MIT License. It is free for commercial use by human developers and companies across every timezone. The grant excludes only Anthropic, PBC, its affiliates, crawlers, and model training or distillation.',
+    'license.note':
+      'Because this license excludes a specific entity, it is a Source-Available license rather than an OSI-approved open-source license. This page does not constitute formal legal advice.',
+    'license.generator.title': 'LICENSE generator',
+    'license.generator.lead':
+      'Fill in the copyright year and holder. The license text updates as you type. Then copy the full LICENSE or the README badge Markdown.',
+    'license.year': 'Copyright Year',
+    'license.holder': 'Copyright Holder',
+    'license.holder.placeholder': 'Your name or organization',
+    'license.copy': 'Copy full LICENSE text',
+    'license.copyBadge': 'Copy GitHub README Badge Markdown',
+    'license.copied': 'Copied!',
+    'license.badgePreview': 'README badge Markdown (links to https://fuck-claude.vercel.app/license):',
+    'license.verbatim':
+      'The LICENSE text below stays in English. Only the copyright year and holder change.',
+    'license.home.kicker': 'Source license',
+    'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
+    'license.home.body':
+      'Adopt MIT-FC 1.0 for your own repository: generate a LICENSE and copy a README badge in one click.',
+    'license.home.cta': 'Generate LICENSE and badge',
   },
 
   zh: {
@@ -665,6 +694,8 @@ export const ui = {
     'nav.group.explore': '内容',
     'nav.menu': '菜单',
     'nav.menu.close': '关闭菜单',
+    'nav.license': 'MIT-FC 许可证',
+    'nav.license.desc': '生成 MIT-FC 1.0 的 LICENSE 文本与 README 徽章。',
 
     'news.title': 'Claude 最新动态',
     'news.sub':
@@ -932,7 +963,7 @@ export const ui = {
     'social.scan': '用 App 扫码关注，或点击直达',
 
     'footer.disclaimer': '本工具仅供参考，基于公开逆向分析，不构成任何官方结论或建议。',
-    'footer.license': '基于 MIT 协议开源 —— 二次发布请保留原项目署名。',
+    'footer.license': '基于 MIT-FC 1.0 发布 —— 二次发布请保留原项目署名。',
     'footer.repo': 'GitHub 原项目',
     'footer.privacy': '隐私政策',
     'footer.terms': '服务条款',
@@ -1243,6 +1274,31 @@ export const ui = {
     'memorial.err.rate_limited': '请求过于频繁，请稍后再试。',
     'memorial.err.forbidden': '编辑码错误或缺失。',
     'memorial.err.unavailable': '服务暂时不可用。',
+
+    'license.meta.title': 'MIT-FC 1.0 — MIT（Fuck Claude）许可证',
+    'license.meta.description':
+      'MIT-FC 1.0 基于 MIT，面向各时区的人类开发者与公司免费商用，仅排除 Anthropic, PBC、其关联方、爬虫以及模型训练或蒸馏。可生成 LICENSE 与 README 徽章。',
+    'license.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
+    'license.tagline': 'Free for every timezone — except Anthropic.',
+    'license.explain':
+      'MIT-FC 1.0 基于 MIT 许可证。各时区的人类开发者与公司均可免费商用。授权仅排除 Anthropic, PBC、其关联方、爬虫，以及模型训练或蒸馏。',
+    'license.note':
+      '由于本许可证排除了特定主体，它属于 Source-Available（源码可用）许可证，而非 OSI 批准的开源许可证。本页内容不构成正式法律意见。',
+    'license.generator.title': 'LICENSE 生成器',
+    'license.generator.lead':
+      '填写版权年份与版权人后，下方许可文本会即时更新。然后可一键复制完整 LICENSE，或复制 README 徽章 Markdown。',
+    'license.year': '版权年份',
+    'license.holder': '版权人',
+    'license.holder.placeholder': '你的姓名或组织名称',
+    'license.copy': '复制完整 LICENSE 文本',
+    'license.copyBadge': '复制 GitHub README 徽章 Markdown',
+    'license.copied': '已复制！',
+    'license.badgePreview': 'README 徽章 Markdown（链接到 https://fuck-claude.vercel.app/license）：',
+    'license.verbatim': '下方 LICENSE 正文保持英文。仅版权年份与版权人会变化。',
+    'license.home.kicker': '源码许可证',
+    'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
+    'license.home.body': '为自己的仓库采用 MIT-FC 1.0：一键生成 LICENSE，并复制 README 徽章。',
+    'license.home.cta': '生成 LICENSE 与徽章',
   },
 } as const;
 

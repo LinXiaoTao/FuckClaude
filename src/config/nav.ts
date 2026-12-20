@@ -68,6 +68,14 @@ export const NAV_ITEMS = [
     descKey: 'nav.memorial.desc',
     footer: false,
   },
+  {
+    id: 'license',
+    path: '/license/',
+    group: 'explore',
+    labelKey: 'nav.license',
+    descKey: 'nav.license.desc',
+    footer: true,
+  },
 ] as const satisfies readonly NavItemShape[];
 
 export type NavItem = (typeof NAV_ITEMS)[number];
