@@ -12,51 +12,45 @@ const href = localePath(lang, '/license/');
 ---
 
 <aside class="lic-home" aria-labelledby="lic-home-title">
-  <div class="lic-home__copy">
-    <p class="lic-home__kicker">{t('license.home.kicker')}</p>
-    <h2 id="lic-home-title">{t('license.home.title')}</h2>
-    <p class="lic-home__body">{t('license.home.body')}</p>
-  </div>
+  <p class="lic-home__kicker">{t('license.home.kicker')}</p>
+  <p class="lic-home__title" id="lic-home-title">{t('license.home.title')}</p>
   <a class="lic-home__cta" href={href}>{t('license.home.cta')}</a>
 </aside>
 
 <style>
   .lic-home {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px 20px;
-    margin: 18px 0 8px;
-    padding: 18px 20px;
+    gap: 8px 10px;
+    min-height: 44px;
+    margin: 12px 0 4px;
+    padding: 6px 10px;
     border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-    border-radius: var(--radius);
+    border-radius: 999px;
     background: var(--surface);
     box-shadow: var(--shadow-sm);
   }
-  .lic-home__copy {
-    min-width: 0;
-    flex: 1 1 240px;
-  }
   .lic-home__kicker {
-    margin: 0 0 4px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-  }
-  .lic-home h2 {
-    margin: 0 0 6px;
-    font-family: var(--serif);
-    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-    line-height: 1.3;
-  }
-  .lic-home__body {
+    flex: none;
     margin: 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.55;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .lic-home__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.3;
     overflow-wrap: anywhere;
   }
   .lic-home__cta {
@@ -64,20 +58,37 @@ const href = localePath(lang, '/license/');
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 11px 18px;
+    min-height: 32px;
+    padding: 4px 12px;
     border-radius: 999px;
     background: var(--accent);
     color: #fff;
     font-weight: 650;
-    font-size: 0.92rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
   .lic-home__cta:hover {
     background: var(--accent-strong);
     text-decoration: none;
   }
-  @media (max-width: 560px) {
+  @media (max-width: 720px) {
+    .lic-home {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      border-radius: var(--radius-sm);
+      min-height: 0;
+      padding: 8px 10px;
+    }
+    .lic-home__kicker {
+      display: none;
+    }
+    .lic-home__title {
+      flex: 1 1 100%;
+    }
     .lic-home__cta {
-      width: 100%;
+      margin-inline-start: 0;
     }
   }
 </style>

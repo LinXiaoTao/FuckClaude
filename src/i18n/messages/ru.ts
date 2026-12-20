@@ -673,5 +673,5 @@ export default {
   'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
   'license.home.body':
     'Примите MIT-FC 1.0 для своего репозитория: сгенерируйте LICENSE и скопируйте бейдж README одним нажатием.',
-  'license.home.cta': 'Сгенерировать LICENSE и бейдж',
+  'license.home.cta': 'Сгенерировать LICENSE →',
 } satisfies Record<string, string>;

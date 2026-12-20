@@ -681,5 +681,5 @@ export default {
   'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
   'license.home.body':
     'Adopte MIT-FC 1.0 en su repositorio: genere un LICENSE y copie una insignia README con un clic.',
-  'license.home.cta': 'Generar LICENSE e insignia',
+  'license.home.cta': 'Generar LICENSE →',
 } satisfies Record<string, string>;

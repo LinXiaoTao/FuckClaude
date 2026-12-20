@@ -659,5 +659,5 @@ export default {
   'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
   'license.home.body':
     'MIT-FC 1.0 را برای مخزن خود برگزینید: با یک کلیک LICENSE بسازید و نشان README را کپی کنید.',
-  'license.home.cta': 'ساخت LICENSE و نشان',
+  'license.home.cta': 'ساخت LICENSE ←',
 } satisfies Record<string, string>;

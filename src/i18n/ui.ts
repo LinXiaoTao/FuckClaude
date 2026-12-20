@@ -669,7 +669,7 @@ export const ui = {
     'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
     'license.home.body':
       'Adopt MIT-FC 1.0 for your own repository: generate a LICENSE and copy a README badge in one click.',
-    'license.home.cta': 'Generate LICENSE and badge',
+    'license.home.cta': 'Generate LICENSE →',
   },
 
   zh: {
@@ -1298,7 +1298,7 @@ export const ui = {
     'license.home.kicker': '源码许可证',
     'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
     'license.home.body': '为自己的仓库采用 MIT-FC 1.0：一键生成 LICENSE，并复制 README 徽章。',
-    'license.home.cta': '生成 LICENSE 与徽章',
+    'license.home.cta': '生成 LICENSE →',
   },
 } as const;
 

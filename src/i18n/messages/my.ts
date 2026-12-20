@@ -652,5 +652,5 @@ export default {
   'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
   'license.home.body':
     'သင့် repository အတွက် MIT-FC 1.0 ကို သုံးပါ။ တစ်ချက်နှိပ်ရုံဖြင့် LICENSE ထုတ်ပြီး README တံဆိပ် ကူးပါ။',
-  'license.home.cta': 'LICENSE နှင့် တံဆိပ် ထုတ်ရန်',
+  'license.home.cta': 'LICENSE ထုတ်ရန် →',
 } satisfies Record<string, string>;

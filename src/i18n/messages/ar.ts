@@ -643,5 +643,5 @@ export default {
   'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
   'license.home.body':
     'اعتمد MIT-FC 1.0 لمستودعك: أنشئ LICENSE وانسخ شارة README بنقرة واحدة.',
-  'license.home.cta': 'إنشاء LICENSE والشارة',
+  'license.home.cta': 'إنشاء LICENSE ←',
 } satisfies Record<string, string>;
