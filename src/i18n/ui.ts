@@ -26,6 +26,8 @@ export const ui = {
     'meta.title': 'Fuck Claude | Are You a Claude "China User"?',
     'meta.description':
       'Check browser timezone, language, Chinese fonts and locale to see if Claude Code would flag you as a China user. That scan stays in your browser. The separate IP purity check sends your egress IP through /api/ip.',
+    'meta.keywords':
+      'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
     'nav.title': 'Fuck Claude',
     'nav.guides': 'Anti-Ban Guides',
@@ -676,6 +678,8 @@ export const ui = {
     'meta.title': 'Fuck Claude｜检测你是不是 Claude 中国用户',
     'meta.description':
       '检测浏览器时区、语言、中文字体与 locale，评估你是不是会被 Claude Code 视为中国用户。检测留在浏览器本地。IP 纯净度是单独检查，不会并入这项评分。',
+    'meta.keywords':
+      'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
     'nav.title': 'Fuck Claude',
     'nav.guides': '防封指南',

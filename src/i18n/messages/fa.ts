@@ -2,6 +2,8 @@ export default {
   'meta.title': 'Fuck Claude | آیا شما یک «کاربر ایران» Claude هستید؟',
   'meta.description':
     'هفت سیگنال مرورگر — منطقهٔ زمانی، زبان، فونت‌های فارسی، locale بین‌المللی، اختلاف UTC+۳:۳۰، نشت WebRTC و سبک ایموجی — را می‌سنجد تا ببینید پروفایل شما چقدر شبیه «کاربر ایران» Claude است. اسکن در مرورگر می‌ماند. بررسی جداگانهٔ خلوص IP، IP خروجی را از مسیر /api/ip می‌فرستد.',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'راهنماهای ضد‌مسدودیت',

@@ -2,6 +2,8 @@ export default {
   'meta.title': 'Fuck Claude | ¿Es un «usuario de Cuba» de Claude?',
   'meta.description':
     'Compruebe la zona horaria, el idioma (es-CU), la configuración regional Intl, las fugas de WebRTC y el estilo de emoji para ver si Claude Code le marcaría como usuario de Cuba. El escaneo permanece en el navegador. La comprobación separada de pureza de IP envía la IP de salida por /api/ip.',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'Guías anti-bloqueo',

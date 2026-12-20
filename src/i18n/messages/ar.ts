@@ -2,6 +2,8 @@ export default {
   'meta.title': 'Fuck Claude | هل أنت «مستخدم من سوريا» لـ Claude؟',
   'meta.description':
     'افحص منطقة وقت النظام ولغة المتصفح والإعداد الإقليمي لـ Intl وإزاحة UTC+3 وتسريبات WebRTC وأسلوب emoji لمعرفة ما إذا كان Claude Code سيصنّفك «مستخدم من سوريا». يبقى هذا الفحص داخل متصفحك. فحص نقاء IP المنفصل يرسل IP الخروج عبر /api/ip.',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'أدلة تجنّب الحظر',

@@ -2,6 +2,8 @@ export default {
   'meta.title': 'Fuck Claude | Вы «пользователь Claude из России»?',
   'meta.description':
     'Проверьте часовой пояс, язык (ru-RU, ru), шрифты вендоров, Yandex Browser, Intl locale, утечки WebRTC и стиль emoji — сочтёт ли Claude Code вас пользователем из России. Сканирование локально в браузере. Отдельная проверка чистоты IP отправляет исходящий IP через /api/ip.',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'Гайды по антибану',

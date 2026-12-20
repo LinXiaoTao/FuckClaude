@@ -2,6 +2,8 @@ export default {
   'meta.title': 'Fuck Claude | Claude ရဲ့ "မြန်မာ အသုံးပြုသူ" လား?',
   'meta.description':
     'Claude Code က သင့်ကို မြန်မာ အသုံးပြုသူအဖြစ် မှတ်သားမလား ဆိုတာ အမြင်ရစေရန် OS timezone (Asia/Yangon / Asia/Rangoon)၊ ဘာသာစကား (my-MM / my)၊ မြန်မာ font များ၊ Intl locale၊ UTC+6:30 offset၊ WebRTC leak နှင့် emoji ပုံစံ တို့ကို browser တွင် စစ်ဆေးပါ။ ထို စကင်သည် browser အတွင်းမှာပဲ ရှိသည်။ IP purity စစ်ဆေးခြင်းက သင့် egress IP ကို /api/ip မှတဆင့် ပို့သည်။',
+  'meta.keywords':
+    'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
   'nav.title': 'Fuck Claude',
   'nav.guides': 'ပိတ်ပင်မှု ရှောင်ရှား လမ်းညွှန်များ',

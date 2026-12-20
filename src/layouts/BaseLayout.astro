@@ -56,6 +56,17 @@ const robotsContent = robotsNoindex
 
 const title = titleProp ?? t('meta.title');
 const description = descriptionProp ?? t('meta.description');
+const keywords = t('meta.keywords');
+const searchAliases = [
+  'fuck darioamodei',
+  'fuck dario amodei',
+  'darioamodei',
+  'dario amodei',
+  'fuck anthropic',
+  'fuckanthropic',
+  'boycott anthropic',
+  'declaude',
+];
 
 const GA_ID = 'G-S19V74WZZJ';
 
@@ -76,6 +87,13 @@ const jsonLd = {
           name: title,
           url: canonical,
           description,
+          keywords,
+          alternateName: searchAliases,
+          about: {
+            '@type': 'Thing',
+            name: t('nav.title'),
+            alternateName: searchAliases,
+          },
           inLanguage: htmlLang,
           image: ogImage,
           isPartOf: { '@type': 'WebSite', name: t('nav.title'), url: new URL('/', site).href },
@@ -83,8 +101,15 @@ const jsonLd = {
       : {
           '@type': 'WebApplication',
           name: t('nav.title'),
+          alternateName: searchAliases,
           url: canonical,
           description,
+          keywords,
+          about: {
+            '@type': 'Thing',
+            name: t('nav.title'),
+            alternateName: searchAliases,
+          },
           applicationCategory: 'SecurityApplication',
           operatingSystem: 'All',
           inLanguage: htmlLang,
@@ -118,6 +143,7 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
     <link rel="canonical" href={canonical} />
 
     {
