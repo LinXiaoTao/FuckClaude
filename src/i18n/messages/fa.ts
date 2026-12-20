@@ -288,7 +288,7 @@ export default {
   'footer.disclaimer':
     'فقط برای مرجع، بر اساس گزارش‌های عمومی مهندسی معکوس. بیانیه یا توصیهٔ رسمی نیست.',
   'footer.license':
-    'متن‌باز تحت مجوز MIT — توزیع‌های مجدد باید اعلان اصلی پروژه را حفظ کنند.',
+    'MIT-FC 1.0 — توزیع‌های مجدد باید اعلان اصلی پروژه را حفظ کنند.',
   'footer.repo': 'پروژهٔ اصلی',
   'footer.privacy': 'حریم خصوصی',
   'footer.terms': 'شرایط',
@@ -632,4 +632,32 @@ export default {
   'memorial.err.rate_limited': 'درخواست‌های زیاد. بعداً دوباره امتحان کنید.',
   'memorial.err.forbidden': 'کد ویرایش اشتباه است یا وجود ندارد.',
   'memorial.err.unavailable': 'سرویس موقتاً در دسترس نیست.',
+  'nav.license': 'مجوز MIT-FC',
+  'nav.license.desc': 'متن LICENSE مربوط به MIT-FC 1.0 و نشان README را بسازید.',
+  'license.meta.title': 'MIT-FC 1.0 — مجوز MIT (Fuck Claude)',
+  'license.meta.description':
+    'MIT-FC 1.0 بر پایه MIT است و برای استفاده تجاری توسعه‌دهندگان انسانی و شرکت‌ها در همه منطقه‌های زمانی رایگان است و فقط Anthropic, PBC، وابسته‌ها، خزنده‌ها و آموزش یا تقطیر مدل را کنار می‌گذارد. LICENSE و نشان README بسازید.',
+  'license.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
+  'license.tagline': 'Free for every timezone — except Anthropic.',
+  'license.explain':
+    'MIT-FC 1.0 بر پایه مجوز MIT است. استفاده تجاری برای توسعه‌دهندگان انسانی و شرکت‌ها در همه منطقه‌های زمانی رایگان است. فقط Anthropic, PBC، وابسته‌های آن، خزنده‌ها و آموزش یا تقطیر مدل کنار گذاشته شده‌اند.',
+  'license.note':
+    'چون این مجوز یک نهاد مشخص را کنار می‌گذارد، مجوز Source-Available است نه مجوز متن‌باز تأییدشده OSI. این صفحه مشاوره حقوقی رسمی نیست.',
+  'license.generator.title': 'سازنده LICENSE',
+  'license.generator.lead':
+    'سال حق نشر و دارنده را وارد کنید. متن مجوز هنگام تایپ به‌روز می‌شود. سپس LICENSE کامل یا Markdown نشان README را کپی کنید.',
+  'license.year': 'سال حق نشر',
+  'license.holder': 'دارنده حق نشر',
+  'license.holder.placeholder': 'نام یا سازمان شما',
+  'license.copy': 'کپی متن کامل LICENSE',
+  'license.copyBadge': 'کپی Markdown نشان README گیت‌هاب',
+  'license.copied': 'کپی شد!',
+  'license.badgePreview': 'Markdown نشان README (پیوند به https://fuck-claude.vercel.app/license):',
+  'license.verbatim':
+    'متن LICENSE در پایین به انگلیسی می‌ماند. فقط سال و دارنده حق نشر تغییر می‌کند.',
+  'license.home.kicker': 'مجوز کد منبع',
+  'license.home.title': 'MIT-FC 1.0 — Free for every timezone, except Anthropic.',
+  'license.home.body':
+    'MIT-FC 1.0 را برای مخزن خود برگزینید: با یک کلیک LICENSE بسازید و نشان README را کپی کنید.',
+  'license.home.cta': 'ساخت LICENSE ←',
 } satisfies Record<string, string>;

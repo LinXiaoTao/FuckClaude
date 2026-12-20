@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import Footer from './Footer.astro';
+import I18nNotice from './I18nNotice.astro';
+import {
+  MIT_FC_BADGE_MARKDOWN,
+  MIT_FC_DEFAULT_HOLDER,
+  MIT_FC_DEFAULT_YEAR,
+  renderMitFcLicense,
+} from '../config/mit-fc-license';
+import { localePath, type Lang } from '../i18n/locales';
+import { translationNoticeApplies, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = localePath(lang, '/');
+const path = localePath(lang, '/license/');
+const showNotice = translationNoticeApplies(lang, 'fallback');
+const initialLicense = renderMitFcLicense(MIT_FC_DEFAULT_YEAR, MIT_FC_DEFAULT_HOLDER);
+
+const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
+const currentUrl = new URL(path, site).href;
+const homeUrl = new URL(home, site).href;
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: t('license.title'), item: currentUrl },
+  ],
+};
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${t('license.meta.title')} | Fuck Claude`}
+  description={t('license.meta.description')}
+  omitFaq
+  jsonLdExtra={breadcrumbJsonLd}
+>
+  <SiteHeader lang={lang} current="license" />
+
+  <main class="wrap lic">
+    <section class="lic-hero">
+      {showNotice && <I18nNotice lang={lang} />}
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={home}>{t('nav.home')}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{t('nav.license')}</li>
+        </ol>
+      </nav>
+      <p class="lic-kicker">MIT-FC 1.0</p>
+      <h1>{t('license.title')}</h1>
+      <p class="lic-tagline">{t('license.tagline')}</p>
+      <p class="lic-explain">{t('license.explain')}</p>
+      <p class="lic-note">{t('license.note')}</p>
+    </section>
+
+    <section class="lic-gen" aria-labelledby="lic-gen-title">
+      <h2 id="lic-gen-title">{t('license.generator.title')}</h2>
+      <p class="lic-gen__lead">{t('license.generator.lead')}</p>
+      <div class="lic-fields">
+        <label class="lic-field">
+          <span>{t('license.year')}</span>
+          <input
+            id="license-year"
+            name="copyright-year"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            value={MIT_FC_DEFAULT_YEAR}
+          />
+        </label>
+        <label class="lic-field lic-field--holder">
+          <span>{t('license.holder')}</span>
+          <input
+            id="license-holder"
+            name="copyright-holder"
+            type="text"
+            autocomplete="organization"
+            placeholder={t('license.holder.placeholder')}
+            value={MIT_FC_DEFAULT_HOLDER}
+          />
+        </label>
+      </div>
+      <div class="lic-actions">
+        <button class="lic-btn lic-btn--primary" id="license-copy" type="button">
+          {t('license.copy')}
+        </button>
+        <button class="lic-btn" id="license-copy-badge" type="button">
+          {t('license.copyBadge')}
+        </button>
+      </div>
+      <p class="lic-badge-preview">
+        <span>{t('license.badgePreview')}</span>
+        <code>{MIT_FC_BADGE_MARKDOWN}</code>
+      </p>
+      <p class="lic-verbatim">{t('license.verbatim')}</p>
+      <pre id="license-text" class="lic-text" tabindex="0">{initialLicense}</pre>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<script>
+  import '../scripts/license-ui';
+</script>
+
+<style>
+  .lic {
+    padding: 36px 20px 20px;
+  }
+  .breadcrumb {
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+  }
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+  }
+  .lic-kicker {
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+  .lic-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+    margin: 0 0 10px;
+    line-height: 1.2;
+  }
+  .lic-tagline {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--accent-strong);
+  }
+  .lic-explain,
+  .lic-note,
+  .lic-gen__lead,
+  .lic-verbatim {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 76ch;
+  }
+  .lic-note {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+  }
+  .lic-gen {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .lic-gen h2 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    margin: 0 0 8px;
+  }
+  .lic-fields {
+    display: grid;
+    grid-template-columns: minmax(min(140px, 100%), 180px) minmax(0, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .lic-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.84rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .lic-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 500;
+  }
+  .lic-field input:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  .lic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .lic-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .lic-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .lic-btn:hover {
+    border-color: var(--accent);
+  }
+  .lic-btn.is-copied {
+    background: var(--low);
+    border-color: var(--low);
+    color: #fff;
+  }
+  .lic-badge-preview {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  .lic-badge-preview code {
+    display: block;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+    color: var(--text);
+  }
+  .lic-text {
+    margin: 0;
+    padding: 16px;
+    max-height: min(70vh, 720px);
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+  }
+  @media (max-width: 640px) {
+    .lic-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lic-btn {
+      width: 100%;
+    }
+  }
+</style>

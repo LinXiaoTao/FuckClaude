@@ -1,5 +1,7 @@
 # Fuck Claude — Are You a Claude "China User"?
 
+[![MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](https://fuck-claude.vercel.app/license)
+
 English | [中文](#中文)
 
 A lightweight, SEO-friendly tool (English at `/`, plus `zh`, `ru`, `fa`, `es`, `ar`, `my` under path prefixes) that scans your
@@ -163,19 +165,34 @@ former proxy-fingerprinting behaviour. Not an official statement or advice.
 
 ## License
 
-Released under the [MIT License](LICENSE), © LinXiaoTao.
+[![MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](https://fuck-claude.vercel.app/license)
 
-You are free to use, modify and redistribute this project, **but any copy or
-substantial portion must keep the original copyright and license notice** (i.e.
-credit the original project [`LinXiaoTao/FuckClaude`](https://github.com/LinXiaoTao/FuckClaude)).
+Released under the [MIT-FC 1.0 License](https://fuck-claude.vercel.app/license) ([LICENSE](LICENSE)), © LinXiaoTao.
+
+MIT-FC 1.0 is based on MIT and is free for commercial use by human developers and companies across every timezone. It excludes only Anthropic, PBC, its affiliates, crawlers, and model training or distillation. Because it excludes a specific entity, it is a Source-Available license rather than an OSI-approved open-source license.
+
+You are free to use, modify and redistribute this project under MIT-FC 1.0, **but any copy or substantial portion must keep the original copyright and license notice** (i.e. credit the original project [`LinXiaoTao/FuckClaude`](https://github.com/LinXiaoTao/FuckClaude)).
 If you redeploy it, please keep the footer credit / repo link so visitors can
 find the original project.
+
+## How to Use MIT-FC 1.0
+
+Other open-source authors can adopt MIT-FC 1.0 as follows:
+
+1. Open [`https://fuck-claude.vercel.app/license`](https://fuck-claude.vercel.app/license), fill in your Copyright Year and Copyright Holder, and one-click copy the full `LICENSE` text into your repository.
+2. Copy the ready-to-paste README Badge Markdown snippet into your repo's `README.md`. The badge links back to [`https://fuck-claude.vercel.app/license`](https://fuck-claude.vercel.app/license):
+
+```md
+[![MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](https://fuck-claude.vercel.app/license)
+```
 
 ---
 
 <a id="中文"></a>
 
 # Fuck Claude — 你是「Claude 中国用户」吗
+
+[![MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](https://fuck-claude.vercel.app/license)
 
 [English](#fuck-claude--are-you-a-claude-china-user) | 中文
 
@@ -331,8 +348,23 @@ pnpm preview
 
 ## 开源协议
 
-基于 [MIT 协议](LICENSE) 开源,© LinXiaoTao。
+[![MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](https://fuck-claude.vercel.app/license)
 
-你可以自由使用、修改与再分发本项目,**但任何副本或实质性部分都必须保留原始的版权与许可
-声明**(即注明来自原项目 [`LinXiaoTao/FuckClaude`](https://github.com/LinXiaoTao/FuckClaude))。
-若你重新部署,请保留页脚署名 / 仓库链接,方便访问者找到原项目。
+基于 [MIT-FC 1.0 协议](https://fuck-claude.vercel.app/license)（见 [LICENSE](LICENSE)）发布，© LinXiaoTao。
+
+MIT-FC 1.0 基于 MIT，面向各时区的人类开发者与公司免费商用，仅排除 Anthropic, PBC、其关联方、爬虫以及模型训练或蒸馏。由于排除了特定主体，它属于 Source-Available 许可证，而非 OSI 批准的开源许可证。
+
+你可以在 MIT-FC 1.0 下自由使用、修改与再分发本项目，**但任何副本或实质性部分都必须保留原始的版权与许可
+声明**（即注明来自原项目 [`LinXiaoTao/FuckClaude`](https://github.com/LinXiaoTao/FuckClaude)）。
+若你重新部署，请保留页脚署名 / 仓库链接，方便访问者找到原项目。
+
+## 如何采用 MIT-FC 1.0
+
+其他开源作者可以按下面两步采用 MIT-FC 1.0：
+
+1. 打开 [`https://fuck-claude.vercel.app/license`](https://fuck-claude.vercel.app/license)，填写版权年份与版权人，一键复制完整 `LICENSE` 文本并放入仓库。
+2. 把现成的 README 徽章 Markdown 粘贴到仓库的 `README.md`。徽章回链到 [`https://fuck-claude.vercel.app/license`](https://fuck-claude.vercel.app/license)：
+
+```md
+[![MIT-FC 1.0](https://img.shields.io/badge/license-MIT--FC%201.0-C05F3C)](https://fuck-claude.vercel.app/license)
+```

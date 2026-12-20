@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Check which parts of your browser environment could get you flagged as a China user by Claude Code.",
-  "license": "MIT",
+  "license": "LicenseRef-MIT-FC-1.0",
   "author": "LinXiaoTao",
   "homepage": "https://github.com/LinXiaoTao/FuckClaude",
   "repository": {

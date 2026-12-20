@@ -17,6 +17,7 @@ import CnModels from './CnModels.astro';
 import Footer from './Footer.astro';
 import ClaudeNews from './ClaudeNews.astro';
 import CommunityPosts from './CommunityPosts.astro';
+import LicenseHomeBanner from './LicenseHomeBanner.astro';
 
 interface Props {
   lang: Lang;
@@ -48,6 +49,8 @@ const apiExamples = [
 <SiteHeader lang={lang} current="home" />
 
 <main class="wrap">
+  <LicenseHomeBanner lang={lang} />
+
   <section class="hero">
     <div class="credit">
       <span class="credit__spark" aria-hidden="true"></span>
