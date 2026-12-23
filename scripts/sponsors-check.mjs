@@ -179,6 +179,9 @@ if (!fs.existsSync(path.join(publicDir, 'sponsors/ailinker-sidebar.svg'))) {
 if (SPONSORS.filter((sponsor) => sponsor.sidebar).length !== 1) {
   fail('exactly one sponsor may use the homepage sidebar');
 }
+if (ailinker?.name !== '灵客 AI 加速器') {
+  fail('ailinker name must be 灵客 AI 加速器');
+}
 if (ailinker?.cta?.zh !== '下载客户端' || ailinker?.cta?.en !== 'Download client') {
   fail('ailinker CTA must be 下载客户端 / Download client');
 }
