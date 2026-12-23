@@ -125,6 +125,22 @@ if (banner?.campaign || banner?.guides) {
 if (!banner?.offer || banner.offer.code !== 'VPG6' || banner.offer.tiers.length !== 3) {
   fail('claudema banner offer must be code VPG6 and three first-order tiers');
 }
+if (banner?.offer?.codeLabel?.zh !== '新客首单优惠码') {
+  fail('claudema banner code label must be 新客首单优惠码');
+}
+if (banner?.headline?.zh !== 'Pro / Max / Ultra 独享账号，1v1 远程部署') {
+  fail('claudema banner headline must keep the Pro / Max / Ultra selling point');
+}
+if (banner?.tagline?.zh !== '遇到 KYC 验证，专人协助完成') {
+  fail('claudema banner tagline must keep the KYC selling point');
+}
+if (banner?.cta?.zh !== '选购 Pro / Max / Ultra') {
+  fail('claudema banner CTA must be 选购 Pro / Max / Ultra');
+}
+const tierByPlan = Object.fromEntries((banner?.offer?.tiers ?? []).map((tier) => [tier.plan, tier.amount?.zh]));
+if (tierByPlan.Ultra !== '¥100' || tierByPlan['Max 5x'] !== '¥50' || tierByPlan.Pro !== '¥20') {
+  fail('claudema banner tiers must be Ultra ¥100, Max 5x ¥50, Pro ¥20');
+}
 for (const lang of ['en', 'zh']) {
   const url = banner?.url?.[lang] ?? '';
   let parsed;
