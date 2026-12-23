@@ -29,13 +29,15 @@ const t = useTranslations(lang);
               data-ga-event="sponsor_click"
               data-ga-id={sponsor.id}
             >
-              <img
-                class="sponsor__logo"
-                src={sponsor.logo}
-                width={sponsor.logoWidth}
-                height={sponsor.logoHeight}
-                alt={sponsor.name}
-              />
+              <span class="sponsor__logo-plate">
+                <img
+                  class="sponsor__logo"
+                  src={sponsor.logo}
+                  width={sponsor.logoWidth}
+                  height={sponsor.logoHeight}
+                  alt={sponsor.name}
+                />
+              </span>
               <p class="sponsor__text">
                 <strong>{localize(sponsor.headline, lang)}</strong>
                 {localize(sponsor.tagline, lang)}

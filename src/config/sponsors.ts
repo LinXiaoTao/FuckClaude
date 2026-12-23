@@ -167,12 +167,12 @@ export const SPONSORS: Sponsor[] = [
     logoWidth: 723,
     logoHeight: 112,
     headline: {
-      zh: '想稳用 Claude，没有干净环境怎么行？',
-      en: 'Want to use Claude smoothly? Start with a clean browser environment.',
+      zh: '每个 Claude 账号，一套干净独立浏览器。',
+      en: 'A clean, isolated browser for every Claude account.',
     },
     tagline: {
-      zh: '用 AdsPower 给每个 Claude 账号配独立浏览器环境，隔离 Cookie、浏览器指纹与代理 IP，远离环境污染和串号风险',
-      en: 'Give each Claude account an isolated AdsPower profile — separate cookies, browser fingerprints, and proxy IPs to avoid cross-account contamination',
+      zh: '隔离 Cookie、指纹与代理 IP，降低串号风险。',
+      en: 'Separate cookies, fingerprints, and proxy IPs to cut contamination risk.',
     },
     cta: {
       zh: '免费使用',
