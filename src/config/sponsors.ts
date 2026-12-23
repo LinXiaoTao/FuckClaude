@@ -1,7 +1,8 @@
 /**
  * Sponsor list. Entries render as small cards in `Sponsors.astro` under the
- * homepage detector. An entry with `homeSlot: 'banner'` is the full-width
- * banner under that row (`HomeSponsorBanner.astro`), not a cell in it.
+ * homepage detector. An entry with `homeSlot: 'banner'` is a full-width
+ * banner under that row (`HomeSponsorBanner.astro` for Claude妈妈,
+ * `HomeAilinkerBanner.astro` for 灵客), not a cell in it.
  * To add a sponsor, drop its logo into `public/sponsors/` and append an entry.
  */
 
@@ -85,11 +86,13 @@ export interface Sponsor {
   cta: Localized;
   /**
    * `cards` (default) is one cell in the homepage sponsor row.
-   * `banner` is the full-width slot under that row.
+   * `banner` is a full-width slot under that row.
    */
   homeSlot?: 'cards' | 'banner';
   pitch?: SponsorBannerPitch;
   offer?: SponsorHomeOffer;
+  /** Lime-outline selling-point pills on the 灵客 homepage banner. */
+  tags?: readonly Localized[];
   campaign?: SponsorCampaign;
   guides?: SponsorGuidePlacement;
   perks?: SponsorPerk[];
@@ -292,6 +295,37 @@ export const SPONSORS: Sponsor[] = [
       ],
     },
   },
+  {
+    id: 'ailinker',
+    name: '灵客 AI 编程加速器',
+    // Pending leo's referral link; official site until then.
+    url: {
+      zh: 'https://ailinker.vip/',
+      en: 'https://ailinker.vip/',
+    },
+    logo: '/sponsors/ailinker-mark.svg',
+    logoWidth: 30,
+    logoHeight: 40,
+    headline: {
+      zh: '一键连接 Claude，使用 AI 专用住宅 IP',
+      en: 'One-click connect to Claude with an AI residential IP',
+    },
+    tagline: {
+      zh: 'Windows 客户端，为 Claude、ChatGPT、Gemini 等受支持的 AI 应用配置住宅 IP 连接',
+      en: 'Windows client that configures residential IP connections for supported AI apps such as Claude, ChatGPT, and Gemini',
+    },
+    cta: {
+      zh: '下载客户端',
+      en: 'Download client',
+    },
+    homeSlot: 'banner',
+    tags: [
+      { zh: 'AI 专用住宅 IP', en: 'AI residential IP' },
+      { zh: '一键连接', en: 'One-click connect' },
+      { zh: '美英日专线', en: 'US, UK, and Japan lines' },
+      { zh: '不限流量与设备', en: 'Unlimited data and devices' },
+    ],
+  },
 ];
 
 const sponsorById = new Map(SPONSORS.map((s) => [s.id, s]));
@@ -309,9 +343,14 @@ export function homeCardSponsors(): Sponsor[] {
   return SPONSORS.filter((sponsor) => sponsor.homeSlot !== 'banner');
 }
 
-/** Full-width homepage banner under the card row. */
+/** Claude妈妈 full-width homepage banner under the card row. */
 export function homeBannerSponsor(): Sponsor | undefined {
-  return SPONSORS.find((sponsor) => sponsor.homeSlot === 'banner');
+  return SPONSORS.find((sponsor) => sponsor.id === 'claudema' && sponsor.homeSlot === 'banner');
+}
+
+/** 灵客 AI 编程加速器 full-width homepage banner under Claude妈妈. */
+export function homeAilinkerSponsor(): Sponsor | undefined {
+  return SPONSORS.find((sponsor) => sponsor.id === 'ailinker' && sponsor.homeSlot === 'banner');
 }
 
 export function activeCampaign(

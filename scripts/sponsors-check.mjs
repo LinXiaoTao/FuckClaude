@@ -15,6 +15,7 @@ import {
   campaignState,
   getSponsor,
   guidePlacementFor,
+  homeAilinkerSponsor,
   homeBannerSponsor,
   homeCardSponsors,
 } from '../src/config/sponsors.ts';
@@ -115,6 +116,9 @@ const cardIds = homeCardSponsors().map((s) => s.id);
 if (cardIds.includes('claudema')) {
   fail('claudema must stay out of the homepage card row');
 }
+if (cardIds.includes('ailinker')) {
+  fail('ailinker must stay out of the homepage card row');
+}
 const banner = homeBannerSponsor();
 if (!banner || banner.id !== 'claudema' || banner.homeSlot !== 'banner') {
   fail('expected claudema as the homepage banner');
@@ -155,6 +159,29 @@ for (const lang of ['en', 'zh']) {
   }
   if (parsed.searchParams.get('aff') !== 'VPG6') {
     fail(`claudema url.${lang} must include aff=VPG6`);
+  }
+}
+
+const ailinker = homeAilinkerSponsor();
+if (!ailinker || ailinker.id !== 'ailinker' || ailinker.homeSlot !== 'banner') {
+  fail('expected ailinker as a homepage banner');
+}
+if (ailinker?.campaign || ailinker?.guides) {
+  fail('ailinker must not take the campaign rail or guide banners');
+}
+if (ailinker?.cta?.zh !== '下载客户端' || ailinker?.cta?.en !== 'Download client') {
+  fail('ailinker CTA must be 下载客户端 / Download client');
+}
+if ((ailinker?.tags ?? []).length !== 4) {
+  fail('ailinker banner must keep four selling-point tags');
+}
+if (ailinker?.headline?.zh !== '一键连接 Claude，使用 AI 专用住宅 IP') {
+  fail('ailinker banner headline must keep the Claude + residential IP selling point');
+}
+for (const lang of ['en', 'zh']) {
+  const url = ailinker?.url?.[lang] ?? '';
+  if (url !== 'https://ailinker.vip/') {
+    fail(`ailinker url.${lang} must stay on https://ailinker.vip/ until a referral link is set`);
   }
 }
 
