@@ -29,6 +29,15 @@ const brandName = lang === 'zh' ? sponsor.name : 'AI LINKER';
     data-ga-event="sponsor_click"
     data-ga-id="ailinker-sidebar"
   >
+    <img
+      class="ailinker-side__thumb"
+      src="/sponsors/ailinker-sidebar.svg"
+      width="320"
+      height="180"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
     <span class="ailinker-side__brand">
       <img
         class="ailinker-side__mark"
@@ -71,6 +80,14 @@ const brandName = lang === 'zh' ? sponsor.name : 'AI LINKER';
   .ailinker-side__link:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .ailinker-side__thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     border-radius: 6px;
   }
   .ailinker-side__brand {

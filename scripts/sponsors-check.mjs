@@ -173,6 +173,9 @@ if (ailinker?.campaign || ailinker?.guides) {
 if (!ailinker?.sidebar || homeSidebarSponsor()?.id !== 'ailinker') {
   fail('ailinker must be the homepage sidebar sponsor');
 }
+if (!fs.existsSync(path.join(publicDir, 'sponsors/ailinker-sidebar.svg'))) {
+  fail('Missing ailinker sidebar image: /sponsors/ailinker-sidebar.svg');
+}
 if (SPONSORS.filter((sponsor) => sponsor.sidebar).length !== 1) {
   fail('exactly one sponsor may use the homepage sidebar');
 }
