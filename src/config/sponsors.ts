@@ -1,8 +1,8 @@
 /**
  * Sponsor list. Entries render as small cards in `Sponsors.astro` under the
- * homepage detector. An entry with `homeSlot: 'banner'` is a full-width
- * banner under that row (`HomeSponsorBanner.astro` for Claude妈妈,
- * `HomeAilinkerBanner.astro` for 灵客), not a cell in it.
+ * homepage detector. An entry with `homeSlot: 'banner'` sits in the
+ * two-column row under those cards (`HomeSponsorBanner.astro` for Claude妈妈,
+ * `HomeAilinkerBanner.astro` for 灵客), not in the card list.
  * To add a sponsor, drop its logo into `public/sponsors/` and append an entry.
  */
 
@@ -343,12 +343,12 @@ export function homeCardSponsors(): Sponsor[] {
   return SPONSORS.filter((sponsor) => sponsor.homeSlot !== 'banner');
 }
 
-/** Claude妈妈 full-width homepage banner under the card row. */
+/** Claude妈妈 homepage banner in the two-column row under the cards. */
 export function homeBannerSponsor(): Sponsor | undefined {
   return SPONSORS.find((sponsor) => sponsor.id === 'claudema' && sponsor.homeSlot === 'banner');
 }
 
-/** 灵客 AI 编程加速器 full-width homepage banner under Claude妈妈. */
+/** 灵客 AI 编程加速器 homepage banner beside Claude妈妈. */
 export function homeAilinkerSponsor(): Sponsor | undefined {
   return SPONSORS.find((sponsor) => sponsor.id === 'ailinker' && sponsor.homeSlot === 'banner');
 }
