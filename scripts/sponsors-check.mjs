@@ -15,8 +15,10 @@ import {
   campaignState,
   getSponsor,
   guidePlacementFor,
+  homeAilinkerSponsor,
   homeBannerSponsor,
   homeCardSponsors,
+  homeSidebarSponsor,
 } from '../src/config/sponsors.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -115,6 +117,9 @@ const cardIds = homeCardSponsors().map((s) => s.id);
 if (cardIds.includes('claudema')) {
   fail('claudema must stay out of the homepage card row');
 }
+if (cardIds.includes('ailinker')) {
+  fail('ailinker must stay out of the homepage card row');
+}
 const banner = homeBannerSponsor();
 if (!banner || banner.id !== 'claudema' || banner.homeSlot !== 'banner') {
   fail('expected claudema as the homepage banner');
@@ -125,8 +130,8 @@ if (banner?.campaign || banner?.guides) {
 if (!banner?.offer || banner.offer.code !== 'VPG6' || banner.offer.tiers.length !== 3) {
   fail('claudema banner offer must be code VPG6 and three first-order tiers');
 }
-if (banner?.offer?.codeLabel?.zh !== '新客首单优惠码') {
-  fail('claudema banner code label must be 新客首单优惠码');
+if (banner?.offer?.stripLabel?.zh !== '新客码' || banner?.offer?.stripLabel?.en !== 'New-customer code') {
+  fail('claudema banner coupon strip must be 新客码 / New-customer code');
 }
 if (banner?.headline?.zh !== 'Pro / Max / Ultra 独享账号，1v1 远程部署') {
   fail('claudema banner headline must keep the Pro / Max / Ultra selling point');
@@ -155,6 +160,41 @@ for (const lang of ['en', 'zh']) {
   }
   if (parsed.searchParams.get('aff') !== 'VPG6') {
     fail(`claudema url.${lang} must include aff=VPG6`);
+  }
+}
+
+const ailinker = homeAilinkerSponsor();
+if (!ailinker || ailinker.id !== 'ailinker' || ailinker.homeSlot !== 'banner') {
+  fail('expected ailinker as a homepage banner');
+}
+if (ailinker?.campaign || ailinker?.guides) {
+  fail('ailinker must not take the campaign rail or guide banners');
+}
+if (!ailinker?.sidebar || homeSidebarSponsor()?.id !== 'ailinker') {
+  fail('ailinker must be the homepage sidebar sponsor');
+}
+if (!fs.existsSync(path.join(publicDir, 'sponsors/ailinker-sidebar.svg'))) {
+  fail('Missing ailinker sidebar image: /sponsors/ailinker-sidebar.svg');
+}
+if (SPONSORS.filter((sponsor) => sponsor.sidebar).length !== 1) {
+  fail('exactly one sponsor may use the homepage sidebar');
+}
+if (ailinker?.cta?.zh !== '下载客户端' || ailinker?.cta?.en !== 'Download client') {
+  fail('ailinker CTA must be 下载客户端 / Download client');
+}
+if ((ailinker?.tags ?? []).length !== 4) {
+  fail('ailinker banner must keep four selling-point tags');
+}
+if (ailinker?.headline?.zh !== '一键连接 Claude，使用 AI 专用住宅 IP') {
+  fail('ailinker banner headline must keep the Claude + residential IP selling point');
+}
+if (ailinker?.info) {
+  fail('ailinker banner must not add an extra info panel');
+}
+for (const lang of ['en', 'zh']) {
+  const url = ailinker?.url?.[lang] ?? '';
+  if (url !== 'https://ailinker.vip/') {
+    fail(`ailinker url.${lang} must stay on https://ailinker.vip/ until a referral link is set`);
   }
 }
 

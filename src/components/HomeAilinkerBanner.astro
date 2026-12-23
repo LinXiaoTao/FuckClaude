@@ -1,0 +1,245 @@
+---
+import { homeAilinkerSponsor } from '../config/sponsors';
+import { localize } from '../i18n/localize';
+import type { Lang } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const sponsor = homeAilinkerSponsor();
+const tags = sponsor?.tags;
+if (!sponsor || !tags?.length) {
+  return null;
+}
+
+const t = useTranslations(lang);
+const href = localize(sponsor.url, lang);
+const wordmark = lang === 'zh' ? '/sponsors/ailinker-wordmark-zh-white.svg' : '/sponsors/ailinker-wordmark-white.svg';
+const wordmarkWidth = lang === 'zh' ? 175 : 126;
+const wordmarkHeight = 32;
+const brandName = lang === 'zh' ? sponsor.name : 'AI LINKER';
+---
+
+<aside class="ailinker-banner" aria-label={t('sponsors.label')}>
+  <span class="ailinker-banner__label">{t('sponsors.label')}</span>
+  <a
+    class="ailinker-banner__link"
+    href={href}
+    target="_blank"
+    rel="sponsored nofollow noopener noreferrer"
+    data-ga-event="sponsor_click"
+    data-ga-id={sponsor.id}
+  >
+    <span class="ailinker-banner__watermark" aria-hidden="true">
+      <img src={sponsor.logo} width={sponsor.logoWidth} height={sponsor.logoHeight} alt="" />
+    </span>
+    <div class="ailinker-banner__top">
+      <div class="ailinker-banner__brand">
+        <img
+          class="ailinker-banner__wordmark"
+          src={wordmark}
+          width={wordmarkWidth}
+          height={wordmarkHeight}
+          alt={brandName}
+        />
+      </div>
+      <span class="ailinker-banner__cta">
+        <svg class="ailinker-banner__win" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M2 5.2 10.4 4v7H2V5.2Zm10-1.4L22 2v9h-10V3.8ZM2 13h8.4v7L2 18.8V13Zm10 0h10v9l-10-1.8V13Z"
+          ></path>
+        </svg>
+        {localize(sponsor.cta, lang)}
+      </span>
+    </div>
+    <p class="ailinker-banner__headline" dir="auto">{localize(sponsor.headline, lang)}</p>
+    <ul class="ailinker-banner__tags">
+      {
+        tags.map((tag) => (
+          <li class="ailinker-banner__tag">
+            <svg class="ailinker-banner__check" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3.2 8.2 6.4 11.3 12.8 4.6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+            <span dir="auto">{localize(tag, lang)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </a>
+</aside>
+
+<style>
+  .ailinker-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 16px 13px 12px;
+    border-radius: 16px;
+    color: #fff;
+    background:
+      radial-gradient(70% 140% at 100% 0%, rgba(8, 123, 255, 0.16), transparent 48%),
+      radial-gradient(80% 140% at 0% 100%, rgba(198, 240, 77, 0.08), transparent 46%),
+      linear-gradient(135deg, #1c1c1f 0%, #161618 52%, #121214 100%);
+    border: 1px solid #2e2e33;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .ailinker-banner__label {
+    position: absolute;
+    top: 5px;
+    inset-inline-start: 13px;
+    z-index: 1;
+    margin: 0;
+    font-size: 0.58rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(253, 251, 242, 0.55);
+  }
+  .ailinker-banner__link {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ailinker-banner__link:hover {
+    text-decoration: none;
+  }
+  .ailinker-banner__link:focus-visible {
+    outline: 2px solid #c6f04d;
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  .ailinker-banner__watermark {
+    position: absolute;
+    inset-inline-end: 8px;
+    top: 50%;
+    z-index: 0;
+    width: 72px;
+    height: 96px;
+    transform: translateY(-50%);
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .ailinker-banner__watermark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .ailinker-banner__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ailinker-banner__brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .ailinker-banner__wordmark {
+    display: block;
+    height: 22px;
+    width: auto;
+    max-width: min(175px, 100%);
+    object-fit: contain;
+  }
+  .ailinker-banner__headline {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 750;
+    line-height: 1.42;
+    color: #fff;
+    line-break: strict;
+  }
+  .ailinker-banner__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin: 0;
+    margin-top: auto;
+    padding: 0;
+    list-style: none;
+  }
+  .ailinker-banner__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 1px 4px 1px 3px;
+    border-radius: 999px;
+    border: 1px solid #c6f04d;
+    color: #e8f8b0;
+    font-size: 0.52rem;
+    font-weight: 700;
+    line-height: 1.2;
+    background: rgba(198, 240, 77, 0.06);
+    white-space: nowrap;
+  }
+  .ailinker-banner__check {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    color: #c6f04d;
+  }
+  .ailinker-banner__cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: #161618;
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ailinker-banner__link:hover .ailinker-banner__cta {
+    background: #f4f4f5;
+  }
+  .ailinker-banner__win {
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+  @media (max-width: 699px) {
+    .ailinker-banner {
+      padding: 16px 12px 11px;
+    }
+  }
+  @media (max-width: 520px) {
+    .ailinker-banner__top {
+      flex-wrap: wrap;
+    }
+    .ailinker-banner__cta {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+    }
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import { homeSidebarSponsor } from '../config/sponsors';
+import { localize } from '../i18n/localize';
+import type { Lang } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const sponsor = homeSidebarSponsor();
+if (!sponsor) {
+  return null;
+}
+
+const t = useTranslations(lang);
+const href = localize(sponsor.url, lang);
+const brandName = lang === 'zh' ? sponsor.name : 'AI LINKER';
+---
+
+<aside class="ailinker-side" aria-label={t('sponsors.label')}>
+  <span class="ailinker-side__label">{t('sponsors.label')}</span>
+  <a
+    class="ailinker-side__link"
+    href={href}
+    target="_blank"
+    rel="sponsored nofollow noopener noreferrer"
+    data-ga-event="sponsor_click"
+    data-ga-id="ailinker-sidebar"
+  >
+    <img
+      class="ailinker-side__thumb"
+      src="/sponsors/ailinker-sidebar.svg"
+      width="320"
+      height="180"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="ailinker-side__brand">
+      <img
+        class="ailinker-side__mark"
+        src={sponsor.logo}
+        width={sponsor.logoWidth}
+        height={sponsor.logoHeight}
+        alt=""
+      />
+      <span class="ailinker-side__name">{brandName}</span>
+    </span>
+    <span class="ailinker-side__copy" dir="auto">{localize(sponsor.headline, lang)}</span>
+    <span class="ailinker-side__cta">{localize(sponsor.cta, lang)}</span>
+  </a>
+</aside>
+
+<style>
+  .ailinker-side {
+    display: none;
+  }
+  .ailinker-side__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .ailinker-side__link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ailinker-side__link:hover {
+    text-decoration: none;
+  }
+  .ailinker-side__link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .ailinker-side__thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .ailinker-side__brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ailinker-side__mark {
+    display: block;
+    width: 14px;
+    height: 18px;
+    object-fit: contain;
+  }
+  .ailinker-side__name {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--muted);
+  }
+  .ailinker-side__copy {
+    font-size: 0.68rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .ailinker-side__cta {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (min-width: 1440px) {
+    .ailinker-side {
+      display: block;
+      padding: 8px 8px 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
+
+<style is:global>
+  .home-rail-stack {
+    display: contents;
+  }
+  @media (min-width: 1440px) {
+    .home-rail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: fixed;
+      /* Same slot as the AdsPower campaign rail: header 61px + locale banner 53px. */
+      top: 128px;
+      inset-inline-end: max(12px, calc((100vw - 1040px) / 2 - 172px));
+      width: 160px;
+      z-index: 15;
+    }
+    .home-rail-stack .campaign-rail {
+      position: relative;
+      top: auto;
+      inset-inline-end: auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+  }
+</style>

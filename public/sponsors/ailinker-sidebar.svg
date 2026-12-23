@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="ailinker-side-bg" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1c1c1f"/>
+      <stop offset="0.52" stop-color="#161618"/>
+      <stop offset="1" stop-color="#121214"/>
+    </linearGradient>
+    <radialGradient id="ailinker-side-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(214 78) rotate(90) scale(92 118)">
+      <stop stop-color="#087BFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#087BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ailinker-side-mark" x1="160" y1="38" x2="160" y2="142" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087BFF"/>
+      <stop offset="1" stop-color="#68B7FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#ailinker-side-bg)"/>
+  <rect width="320" height="180" rx="18" fill="url(#ailinker-side-glow)"/>
+  <g stroke="#68B7FD" stroke-opacity="0.38" stroke-width="1.4">
+    <path d="M46 58h52"/>
+    <path d="M46 122h52"/>
+    <path d="M222 90h52"/>
+    <path d="M98 58c18 0 28 14 42 22"/>
+    <path d="M98 122c18 0 28-14 42-22"/>
+  </g>
+  <g fill="#68B7FD">
+    <circle cx="46" cy="58" r="4.2" fill-opacity="0.9"/>
+    <circle cx="46" cy="122" r="4.2" fill-opacity="0.55"/>
+    <circle cx="274" cy="90" r="4.2" fill-opacity="0.9"/>
+    <circle cx="98" cy="58" r="2.6" fill-opacity="0.7"/>
+    <circle cx="98" cy="122" r="2.6" fill-opacity="0.45"/>
+  </g>
+  <circle cx="274" cy="90" r="9" stroke="#C6F04D" stroke-opacity="0.55" stroke-width="1.2"/>
+  <g transform="translate(118 28) scale(2.8)">
+    <path d="M14.9991 25.7883C16.24 25.7883 17.2464 26.7938 17.2465 28.0347C17.2465 29.2756 14.9991 34.6575 14.9991 34.6575C14.9869 34.6283 12.7527 29.2723 12.7527 28.0347C12.7528 26.7939 13.7584 25.7885 14.9991 25.7883ZM12.3901 6.98541C13.3732 4.79839 16.626 4.79841 17.6091 6.98541L24.8458 23.0864C25.6481 24.8718 24.2735 26.8584 22.2358 26.8587H21.227C20.0176 24.6639 17.6821 23.1765 14.9991 23.1763C12.3162 23.1765 9.98165 24.664 8.77219 26.8587H7.76337C5.72552 26.8585 4.35189 24.8719 5.15433 23.0864L12.3901 6.98541ZM14.9991 12.8399C13.2154 12.8402 11.7694 14.2859 11.7693 16.0697C11.7694 17.8534 13.2154 19.3001 14.9991 19.3004C16.7829 19.3002 18.2298 17.8534 18.2299 16.0697C18.2298 14.2858 16.7829 12.8401 14.9991 12.8399Z" fill="url(#ailinker-side-mark)"/>
+  </g>
+</svg>

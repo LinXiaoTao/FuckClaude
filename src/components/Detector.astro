@@ -9,7 +9,9 @@ import SiteHeader from './SiteHeader.astro';
 import ScoreRing from './ScoreRing.astro';
 import Mascot from './Mascot.astro';
 import HomeSponsorBanner from './HomeSponsorBanner.astro';
+import HomeAilinkerBanner from './HomeAilinkerBanner.astro';
 import SponsorCampaign from './SponsorCampaign.astro';
+import AilinkerSidebar from './AilinkerSidebar.astro';
 import Sponsors from './Sponsors.astro';
 import ResultSponsor from './ResultSponsor.astro';
 import IpPurityCard from './IpPurityCard.astro';
@@ -145,8 +147,14 @@ const apiExamples = [
   </section>
 
   <Sponsors lang={lang} />
-  <HomeSponsorBanner lang={lang} />
-  <SponsorCampaign lang={lang} />
+  <div class="home-banners">
+    <HomeSponsorBanner lang={lang} />
+    <HomeAilinkerBanner lang={lang} />
+  </div>
+  <div class="home-rail-stack">
+    <SponsorCampaign lang={lang} />
+    <AilinkerSidebar lang={lang} />
+  </div>
 
   <section id="scan-sec" aria-labelledby="scan-title">
     <div class="section-head">

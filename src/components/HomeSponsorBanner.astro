@@ -18,17 +18,11 @@ if (!sponsor || !offer || !pitch) {
 
 const t = useTranslations(lang);
 const href = localize(sponsor.url, lang);
-const featuredTiers = offer.tiers.filter((tier) => tier.emphasis !== 'muted');
-const mutedTiers = offer.tiers.filter((tier) => tier.emphasis === 'muted');
-const discountWord = localize(offer.discountWord, lang);
-const discountIsPrefix = lang === 'zh';
-
-function tierPhrase(plan: string, amount: string): { before: string; amount: string; after: string } {
-  if (discountIsPrefix) {
-    return { before: `${plan} ${discountWord} `, amount, after: '' };
-  }
-  return { before: `${plan} `, amount, after: ` ${discountWord}` };
-}
+const stripOrder = ['Ultra', 'Max 5x', 'Pro'] as const;
+const stripTiers = stripOrder
+  .map((plan) => offer.tiers.find((tier) => tier.plan === plan))
+  .filter((tier): tier is NonNullable<typeof tier> => Boolean(tier));
+const stripColon = lang === 'zh' ? '：' : ': ';
 ---
 
 <aside class="home-banner" aria-label={t('sponsors.label')}>
@@ -41,12 +35,18 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
     data-ga-event="sponsor_click"
     data-ga-id={sponsor.id}
   >
-    <div class="home-banner__brand">
-      <span class="home-banner__mark" aria-hidden="true">
-        <span class="home-banner__c">C</span>
-        <span class="home-banner__star">*</span>
+    <div class="home-banner__top">
+      <div class="home-banner__brand">
+        <span class="home-banner__mark" aria-hidden="true">
+          <span class="home-banner__c">C</span>
+          <span class="home-banner__star">*</span>
+        </span>
+        <span class="home-banner__name">Claude 妈妈</span>
+      </div>
+      <span class="home-banner__cta">
+        {localize(sponsor.cta, lang)}
+        <span class="home-banner__cta-arrow" aria-hidden="true">→</span>
       </span>
-      <span class="home-banner__name">Claude 妈妈</span>
     </div>
     <div class="home-banner__pitch">
       <p class="home-banner__line" dir="auto">
@@ -55,52 +55,36 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
       <p class="home-banner__line" dir="auto">
         <span>{localize(pitch.line2Lead, lang)}</span><span class="home-banner__accent">{localize(pitch.line2Accent, lang)}</span><span>{localize(pitch.line2Tail, lang)}</span>
       </p>
-      <span class="home-banner__cta">
-        {localize(sponsor.cta, lang)}
-        <span class="home-banner__cta-arrow" aria-hidden="true">→</span>
-      </span>
     </div>
-    <div class="home-banner__deal">
-      <p class="home-banner__code-line" dir="auto">
-        <span>{localize(offer.codeLabel, lang)}</span>
-        {' '}
-        <code class="home-banner__code" dir="ltr">{offer.code}</code>
-      </p>
-      <p class="home-banner__featured" dir="auto">
+    <p class="home-banner__deal" dir="auto">
+      <span>{localize(offer.stripLabel, lang)}</span>
+      {' '}
+      <bdi class="home-banner__deal-ltr" dir="ltr">
+        <code class="home-banner__code">{offer.code}</code>{stripColon}
         {
-          featuredTiers.map((tier, index) => {
-            const phrase = tierPhrase(tier.plan, localize(tier.amount, lang));
-            return (
-              <>
-                {index > 0 && <span class="home-banner__sep" aria-hidden="true">|</span>}
-                <span class="home-banner__tier">
-                  {phrase.before}<bdi class="home-banner__amount">{phrase.amount}</bdi>{phrase.after}
-                </span>
-              </>
-            );
-          })
+          stripTiers.map((tier, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true"> / </span>}
+              <span class="home-banner__tier">
+                {tier.plan} <span class="home-banner__amount">-{localize(tier.amount, lang)}</span>
+              </span>
+            </>
+          ))
         }
-      </p>
-      {
-        mutedTiers.map((tier) => {
-          const phrase = tierPhrase(tier.plan, localize(tier.amount, lang));
-          return (
-            <p class="home-banner__muted" dir="auto">
-              {phrase.before}<bdi>{phrase.amount}</bdi>{phrase.after}
-            </p>
-          );
-        })
-      }
-    </div>
+      </bdi>
+    </p>
   </a>
 </aside>
 
 <style>
   .home-banner {
     position: relative;
-    margin: 2px 0 8px;
-    padding: 18px 16px 14px;
-    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 16px 13px 12px;
+    border-radius: 16px;
     color: #fff;
     background:
       radial-gradient(80% 140% at 0% 0%, rgba(249, 115, 22, 0.16), transparent 46%),
@@ -111,8 +95,8 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
   }
   .home-banner__label {
     position: absolute;
-    top: 6px;
-    inset-inline-start: 14px;
+    top: 5px;
+    inset-inline-start: 13px;
     margin: 0;
     font-size: 0.58rem;
     font-weight: 700;
@@ -122,11 +106,13 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
     color: rgba(253, 251, 242, 0.55);
   }
   .home-banner__link {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(230px, 280px);
-    gap: 16px 18px;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    flex: 1;
     min-width: 0;
+    min-height: 0;
     color: inherit;
     text-decoration: none;
   }
@@ -135,18 +121,22 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
   }
   .home-banner__link:focus-visible {
     outline: 2px solid #f97316;
-    outline-offset: 4px;
+    outline-offset: 3px;
     border-radius: 12px;
+  }
+  .home-banner__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
   }
   .home-banner__brand {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding-inline-end: 16px;
-    border-inline-end: 1px solid rgba(253, 251, 242, 0.16);
-    min-width: 88px;
+    gap: 6px;
+    min-width: 0;
   }
   .home-banner__mark {
     position: relative;
@@ -158,15 +148,15 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
     font-family: var(--serif);
     font-style: italic;
     font-weight: 700;
-    font-size: 2.35rem;
+    font-size: 1.35rem;
     color: #fff;
     letter-spacing: -0.04em;
   }
   .home-banner__star {
     margin-inline-start: 1px;
-    margin-top: 0.12em;
+    margin-top: 0.08em;
     color: #f97316;
-    font-size: 1.05rem;
+    font-size: 0.72rem;
     font-weight: 800;
     line-height: 1;
   }
@@ -181,30 +171,30 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
     min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    gap: 1px;
   }
   .home-banner__line {
     margin: 0;
-    font-size: 1.02rem;
-    font-weight: 750;
+    font-size: 0.8rem;
+    font-weight: 650;
     line-height: 1.35;
     color: #fff;
     line-break: strict;
   }
   .home-banner__accent {
     color: #f97316;
+    font-weight: 750;
   }
   .home-banner__cta {
+    flex: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 6px;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 999px;
     background: #ea580c;
     color: #fff;
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     font-weight: 800;
     line-height: 1;
     white-space: nowrap;
@@ -218,102 +208,59 @@ function tierPhrase(plan: string, amount: string): { before: string; amount: str
   }
   .home-banner__deal {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.35em;
+    margin: 0;
+    margin-top: auto;
     min-width: 0;
-    padding: 12px 14px 11px;
-    border-radius: 14px;
+    padding: 4px 8px;
+    border-radius: 999px;
     background: #fdfbf2;
     color: #2b1608;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.35;
     box-shadow: inset 0 0 0 1px rgba(43, 22, 8, 0.06);
   }
-  .home-banner__code-line,
-  .home-banner__featured,
-  .home-banner__muted {
-    margin: 0;
-  }
-  .home-banner__code-line {
-    font-size: 0.82rem;
-    font-weight: 800;
-    line-height: 1.3;
-    color: #2b1608;
+  .home-banner__deal-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    min-width: 0;
+    max-width: 100%;
   }
   .home-banner__code {
     font-family: var(--mono);
-    font-size: 0.92rem;
+    font-size: 0.74rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     color: #2b1608;
-    direction: ltr;
+  }
+  .home-banner__tier {
+    white-space: nowrap;
     unicode-bidi: isolate;
-  }
-  .home-banner__featured {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 8px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: #2b1608;
-  }
-  .home-banner__sep {
-    color: #a8a29e;
-    font-weight: 600;
   }
   .home-banner__amount {
     color: #e02424;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
-    direction: ltr;
-    unicode-bidi: isolate;
   }
-  .home-banner__muted {
-    font-size: 0.74rem;
-    font-weight: 650;
-    line-height: 1.3;
-    color: #78716c;
-  }
-  @media (max-width: 860px) {
+  @media (max-width: 699px) {
     .home-banner {
-      padding: 18px 12px 12px;
-    }
-    .home-banner__link {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 12px;
-    }
-    .home-banner__deal {
-      grid-column: 1 / -1;
-    }
-    .home-banner__line {
-      font-size: 0.94rem;
+      padding: 16px 12px 11px;
     }
   }
   @media (max-width: 520px) {
-    .home-banner__link {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: stretch;
-    }
-    .home-banner__brand {
-      flex-direction: row;
-      justify-content: flex-start;
-      gap: 10px;
-      padding-inline-end: 0;
-      padding-bottom: 8px;
-      border-inline-end: 0;
-      border-bottom: 1px solid rgba(253, 251, 242, 0.16);
-      min-width: 0;
-    }
-    .home-banner__c {
-      font-size: 1.9rem;
+    .home-banner__top {
+      flex-wrap: wrap;
     }
     .home-banner__cta {
-      font-size: 0.8rem;
-      padding: 7px 12px;
+      font-size: 0.78rem;
+      padding: 6px 10px;
     }
-    .home-banner__featured {
-      font-size: 0.76rem;
+    .home-banner__deal {
+      border-radius: 12px;
     }
   }
 </style>

@@ -445,6 +445,24 @@ const jsonLd = {
         }
       }
 
+      /* Claude妈妈 + 灵客: same two-column track as the card row above. */
+      .home-banners {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        align-items: stretch;
+        margin: 2px 0 8px;
+      }
+      .home-banners > * {
+        min-width: 0;
+        height: 100%;
+      }
+      @media (min-width: 700px) {
+        .home-banners {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
       /* ---------- hero ---------- */
       .hero {
         text-align: center;

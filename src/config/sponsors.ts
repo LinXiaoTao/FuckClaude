@@ -1,7 +1,10 @@
 /**
  * Sponsor list. Entries render as small cards in `Sponsors.astro` under the
- * homepage detector. An entry with `homeSlot: 'banner'` is the full-width
- * banner under that row (`HomeSponsorBanner.astro`), not a cell in it.
+ * homepage detector. An entry with `homeSlot: 'banner'` sits in the
+ * two-column row under those cards (`HomeSponsorBanner.astro` for Claude妈妈,
+ * `HomeAilinkerBanner.astro` for 灵客), not in the card list. An entry with
+ * `sidebar: true` also renders a low-key card in the homepage side rail
+ * (`AilinkerSidebar.astro`) from 1440px.
  * To add a sponsor, drop its logo into `public/sponsors/` and append an entry.
  */
 
@@ -52,9 +55,9 @@ export interface SponsorOfferTier {
  * first order, Ultra ¥100 / Max 5x ¥50 / Pro ¥20.
  */
 export interface SponsorHomeOffer {
-  codeLabel: Localized;
+  /** Compact coupon strip label, e.g. 新客码 / New-customer code. */
+  stripLabel: Localized;
   code: string;
-  discountWord: Localized;
   tiers: readonly SponsorOfferTier[];
 }
 
@@ -85,11 +88,15 @@ export interface Sponsor {
   cta: Localized;
   /**
    * `cards` (default) is one cell in the homepage sponsor row.
-   * `banner` is the full-width slot under that row.
+   * `banner` is a full-width slot under that row.
    */
   homeSlot?: 'cards' | 'banner';
   pitch?: SponsorBannerPitch;
   offer?: SponsorHomeOffer;
+  /** Lime-outline selling-point pills on the 灵客 homepage banner. */
+  tags?: readonly Localized[];
+  /** Low-key homepage side-rail card, shown from 1440px beside the content column. */
+  sidebar?: boolean;
   campaign?: SponsorCampaign;
   guides?: SponsorGuidePlacement;
   perks?: SponsorPerk[];
@@ -276,21 +283,49 @@ export const SPONSORS: Sponsor[] = [
       },
     },
     offer: {
-      codeLabel: {
-        zh: '新客首单优惠码',
-        en: 'New-customer first-order code',
+      stripLabel: {
+        zh: '新客码',
+        en: 'New-customer code',
       },
       code: 'VPG6',
-      discountWord: {
-        zh: '立减',
-        en: 'off',
-      },
       tiers: [
         { plan: 'Max 5x', amount: { zh: '¥50', en: '¥50' }, emphasis: 'featured' },
         { plan: 'Ultra', amount: { zh: '¥100', en: '¥100' }, emphasis: 'featured' },
         { plan: 'Pro', amount: { zh: '¥20', en: '¥20' }, emphasis: 'muted' },
       ],
     },
+  },
+  {
+    id: 'ailinker',
+    name: '灵客 AI 编程加速器',
+    // Pending leo's referral link; official site until then.
+    url: {
+      zh: 'https://ailinker.vip/',
+      en: 'https://ailinker.vip/',
+    },
+    logo: '/sponsors/ailinker-mark.svg',
+    logoWidth: 30,
+    logoHeight: 40,
+    headline: {
+      zh: '一键连接 Claude，使用 AI 专用住宅 IP',
+      en: 'One-click connect to Claude with an AI residential IP',
+    },
+    tagline: {
+      zh: 'Windows 客户端，为 Claude、ChatGPT、Gemini 等受支持的 AI 应用配置住宅 IP 连接',
+      en: 'Windows client that configures residential IP connections for supported AI apps such as Claude, ChatGPT, and Gemini',
+    },
+    cta: {
+      zh: '下载客户端',
+      en: 'Download client',
+    },
+    homeSlot: 'banner',
+    sidebar: true,
+    tags: [
+      { zh: 'AI 专用住宅 IP', en: 'AI residential IP' },
+      { zh: '一键连接', en: 'One-click connect' },
+      { zh: '美英日专线', en: 'US, UK, and Japan lines' },
+      { zh: '不限流量与设备', en: 'Unlimited data and devices' },
+    ],
   },
 ];
 
@@ -309,9 +344,19 @@ export function homeCardSponsors(): Sponsor[] {
   return SPONSORS.filter((sponsor) => sponsor.homeSlot !== 'banner');
 }
 
-/** Full-width homepage banner under the card row. */
+/** Claude妈妈 homepage banner in the two-column row under the cards. */
 export function homeBannerSponsor(): Sponsor | undefined {
-  return SPONSORS.find((sponsor) => sponsor.homeSlot === 'banner');
+  return SPONSORS.find((sponsor) => sponsor.id === 'claudema' && sponsor.homeSlot === 'banner');
+}
+
+/** 灵客 AI 编程加速器 homepage banner beside Claude妈妈. */
+export function homeAilinkerSponsor(): Sponsor | undefined {
+  return SPONSORS.find((sponsor) => sponsor.id === 'ailinker' && sponsor.homeSlot === 'banner');
+}
+
+/** Low-key 灵客 card in the homepage side rail, under the AdsPower campaign when that rail is present. */
+export function homeSidebarSponsor(): Sponsor | undefined {
+  return SPONSORS.find((sponsor) => sponsor.sidebar);
 }
 
 export function activeCampaign(
