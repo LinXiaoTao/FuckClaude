@@ -43,17 +43,28 @@ export interface SponsorOfferTier {
   /** Plan name, identical in every language (Pro, Max 5x, Ultra). */
   plan: string;
   amount: Localized;
+  /** Featured tiers sit on the cream card's middle line; muted tiers sit below. */
+  emphasis?: 'featured' | 'muted';
 }
 
 /**
  * Coupon block for a homepage banner. Terms for Claude妈妈: code VPG6,
- * first order, Pro ¥20 / Max 5x ¥50 / Ultra ¥100.
+ * first order, Ultra ¥100 / Max 5x ¥50 / Pro ¥20.
  */
 export interface SponsorHomeOffer {
   codeLabel: Localized;
   code: string;
-  discountLabel: Localized;
+  discountWord: Localized;
   tiers: readonly SponsorOfferTier[];
+}
+
+/** Two selling-point lines on the homepage banner, with the accent spans marked. */
+export interface SponsorBannerPitch {
+  line1Lead: Localized;
+  line1Accent: Localized;
+  line2Lead: Localized;
+  line2Accent: Localized;
+  line2Tail: Localized;
 }
 
 export interface Sponsor {
@@ -77,6 +88,7 @@ export interface Sponsor {
    * `banner` is the full-width slot under that row.
    */
   homeSlot?: 'cards' | 'banner';
+  pitch?: SponsorBannerPitch;
   offer?: SponsorHomeOffer;
   campaign?: SponsorCampaign;
   guides?: SponsorGuidePlacement;
@@ -229,32 +241,54 @@ export const SPONSORS: Sponsor[] = [
     logoWidth: 64,
     logoHeight: 64,
     headline: {
-      zh: '最懂国内用户的全套 Claude 解决方案。',
-      en: 'A complete Claude setup for users in China.',
+      zh: 'Pro / Max / Ultra 独享账号，1v1 远程部署',
+      en: 'Dedicated Pro / Max / Ultra accounts, 1v1 remote setup',
     },
     tagline: {
-      zh: '支持单 Claude 号、国内 1v1 远程防封部署、越南独享物理 Mac mini 24h 托管；任意服务随单免费赠送 Keep Claude 防封检测。',
-      en: 'Dedicated Claude accounts, 1:1 remote anti-ban setup on your computer in China, or a dedicated physical Mac mini in Vietnam with 24/7 hosting. Every plan includes Keep Claude, their anti-ban checker, at no extra charge.',
+      zh: '遇到 KYC 验证，专人协助完成',
+      en: 'If KYC verification comes up, a specialist helps you finish',
     },
     cta: {
-      zh: '立即体验',
-      en: 'Try now',
+      zh: '选购 Pro / Max / Ultra',
+      en: 'Shop Pro / Max / Ultra',
     },
     homeSlot: 'banner',
+    pitch: {
+      line1Lead: {
+        zh: 'Pro / Max / Ultra 独享账号，',
+        en: 'Dedicated Pro / Max / Ultra accounts, ',
+      },
+      line1Accent: {
+        zh: '1v1 远程部署',
+        en: '1v1 remote setup',
+      },
+      line2Lead: {
+        zh: '遇到 ',
+        en: 'If ',
+      },
+      line2Accent: {
+        zh: 'KYC 验证，',
+        en: 'KYC verification',
+      },
+      line2Tail: {
+        zh: '专人协助完成',
+        en: ' comes up, a specialist helps you finish',
+      },
+    },
     offer: {
       codeLabel: {
-        zh: '新客使用优惠码',
-        en: 'New customers use code',
+        zh: '新客首单优惠码',
+        en: 'New-customer first-order code',
       },
       code: 'VPG6',
-      discountLabel: {
-        zh: '首单立减',
-        en: 'First-order discount',
+      discountWord: {
+        zh: '立减',
+        en: 'off',
       },
       tiers: [
-        { plan: 'Pro', amount: { zh: '¥20', en: '¥20 off' } },
-        { plan: 'Max 5x', amount: { zh: '¥50', en: '¥50 off' } },
-        { plan: 'Ultra', amount: { zh: '¥100', en: '¥100 off' } },
+        { plan: 'Max 5x', amount: { zh: '¥50', en: '¥50' }, emphasis: 'featured' },
+        { plan: 'Ultra', amount: { zh: '¥100', en: '¥100' }, emphasis: 'featured' },
+        { plan: 'Pro', amount: { zh: '¥20', en: '¥20' }, emphasis: 'muted' },
       ],
     },
   },
