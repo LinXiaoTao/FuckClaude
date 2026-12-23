@@ -297,7 +297,7 @@ export const SPONSORS: Sponsor[] = [
   },
   {
     id: 'ailinker',
-    name: '灵客 AI 编程加速器',
+    name: '灵客 AI 加速器',
     // Pending leo's referral link; official site until then.
     url: {
       zh: 'https://ailinker.vip/',
@@ -349,7 +349,7 @@ export function homeBannerSponsor(): Sponsor | undefined {
   return SPONSORS.find((sponsor) => sponsor.id === 'claudema' && sponsor.homeSlot === 'banner');
 }
 
-/** 灵客 AI 编程加速器 homepage banner beside Claude妈妈. */
+/** 灵客 AI 加速器 homepage banner beside Claude妈妈. */
 export function homeAilinkerSponsor(): Sponsor | undefined {
   return SPONSORS.find((sponsor) => sponsor.id === 'ailinker' && sponsor.homeSlot === 'banner');
 }
