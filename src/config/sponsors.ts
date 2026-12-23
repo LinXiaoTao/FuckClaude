@@ -2,7 +2,9 @@
  * Sponsor list. Entries render as small cards in `Sponsors.astro` under the
  * homepage detector. An entry with `homeSlot: 'banner'` sits in the
  * two-column row under those cards (`HomeSponsorBanner.astro` for Claude妈妈,
- * `HomeAilinkerBanner.astro` for 灵客), not in the card list.
+ * `HomeAilinkerBanner.astro` for 灵客), not in the card list. An entry with
+ * `sidebar: true` also renders a low-key card in the homepage side rail
+ * (`AilinkerSidebar.astro`) from 1440px.
  * To add a sponsor, drop its logo into `public/sponsors/` and append an entry.
  */
 
@@ -93,6 +95,8 @@ export interface Sponsor {
   offer?: SponsorHomeOffer;
   /** Lime-outline selling-point pills on the 灵客 homepage banner. */
   tags?: readonly Localized[];
+  /** Low-key homepage side-rail card, shown from 1440px beside the content column. */
+  sidebar?: boolean;
   campaign?: SponsorCampaign;
   guides?: SponsorGuidePlacement;
   perks?: SponsorPerk[];
@@ -315,6 +319,7 @@ export const SPONSORS: Sponsor[] = [
       en: 'Download client',
     },
     homeSlot: 'banner',
+    sidebar: true,
     tags: [
       { zh: 'AI 专用住宅 IP', en: 'AI residential IP' },
       { zh: '一键连接', en: 'One-click connect' },
@@ -347,6 +352,11 @@ export function homeBannerSponsor(): Sponsor | undefined {
 /** 灵客 AI 编程加速器 homepage banner beside Claude妈妈. */
 export function homeAilinkerSponsor(): Sponsor | undefined {
   return SPONSORS.find((sponsor) => sponsor.id === 'ailinker' && sponsor.homeSlot === 'banner');
+}
+
+/** Low-key 灵客 card in the homepage side rail, under the AdsPower campaign when that rail is present. */
+export function homeSidebarSponsor(): Sponsor | undefined {
+  return SPONSORS.find((sponsor) => sponsor.sidebar);
 }
 
 export function activeCampaign(

@@ -18,6 +18,7 @@ import {
   homeAilinkerSponsor,
   homeBannerSponsor,
   homeCardSponsors,
+  homeSidebarSponsor,
 } from '../src/config/sponsors.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -168,6 +169,12 @@ if (!ailinker || ailinker.id !== 'ailinker' || ailinker.homeSlot !== 'banner') {
 }
 if (ailinker?.campaign || ailinker?.guides) {
   fail('ailinker must not take the campaign rail or guide banners');
+}
+if (!ailinker?.sidebar || homeSidebarSponsor()?.id !== 'ailinker') {
+  fail('ailinker must be the homepage sidebar sponsor');
+}
+if (SPONSORS.filter((sponsor) => sponsor.sidebar).length !== 1) {
+  fail('exactly one sponsor may use the homepage sidebar');
 }
 if (ailinker?.cta?.zh !== '下载客户端' || ailinker?.cta?.en !== 'Download client') {
   fail('ailinker CTA must be 下载客户端 / Download client');
