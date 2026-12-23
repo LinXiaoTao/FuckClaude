@@ -53,9 +53,9 @@ export interface SponsorOfferTier {
  * first order, Ultra ¥100 / Max 5x ¥50 / Pro ¥20.
  */
 export interface SponsorHomeOffer {
-  codeLabel: Localized;
+  /** Compact coupon strip label, e.g. 新客码 / New-customer code. */
+  stripLabel: Localized;
   code: string;
-  discountWord: Localized;
   tiers: readonly SponsorOfferTier[];
 }
 
@@ -279,15 +279,11 @@ export const SPONSORS: Sponsor[] = [
       },
     },
     offer: {
-      codeLabel: {
-        zh: '新客首单优惠码',
-        en: 'New-customer first-order code',
+      stripLabel: {
+        zh: '新客码',
+        en: 'New-customer code',
       },
       code: 'VPG6',
-      discountWord: {
-        zh: '立减',
-        en: 'off',
-      },
       tiers: [
         { plan: 'Max 5x', amount: { zh: '¥50', en: '¥50' }, emphasis: 'featured' },
         { plan: 'Ultra', amount: { zh: '¥100', en: '¥100' }, emphasis: 'featured' },

@@ -129,8 +129,8 @@ if (banner?.campaign || banner?.guides) {
 if (!banner?.offer || banner.offer.code !== 'VPG6' || banner.offer.tiers.length !== 3) {
   fail('claudema banner offer must be code VPG6 and three first-order tiers');
 }
-if (banner?.offer?.codeLabel?.zh !== '新客首单优惠码') {
-  fail('claudema banner code label must be 新客首单优惠码');
+if (banner?.offer?.stripLabel?.zh !== '新客码' || banner?.offer?.stripLabel?.en !== 'New-customer code') {
+  fail('claudema banner coupon strip must be 新客码 / New-customer code');
 }
 if (banner?.headline?.zh !== 'Pro / Max / Ultra 独享账号，1v1 远程部署') {
   fail('claudema banner headline must keep the Pro / Max / Ultra selling point');
@@ -177,6 +177,9 @@ if ((ailinker?.tags ?? []).length !== 4) {
 }
 if (ailinker?.headline?.zh !== '一键连接 Claude，使用 AI 专用住宅 IP') {
   fail('ailinker banner headline must keep the Claude + residential IP selling point');
+}
+if (ailinker?.info) {
+  fail('ailinker banner must not add an extra info panel');
 }
 for (const lang of ['en', 'zh']) {
   const url = ailinker?.url?.[lang] ?? '';
