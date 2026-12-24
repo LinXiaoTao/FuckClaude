@@ -1,5 +1,5 @@
 ---
-import { LOCALES, LOCALE_CODES, alternatePaths, defaultLang, type Lang } from '../i18n/locales';
+import { LOCALES, LOCALE_CODES, alternatePaths, defaultLang, localePath, type Lang } from '../i18n/locales';
 import { regionForLang, signalsFor } from '../config/signals';
 import { useTranslations } from '../i18n/ui';
 import { ADSENSE_PUB_ID } from '../config/site';
@@ -12,6 +12,8 @@ interface Props {
   title?: string;
   /** Optional meta description override. */
   description?: string;
+  /** Optional page-level keywords. Homepages keep `meta.keywords` when omitted. */
+  keywords?: string;
   /** When true, skip homepage FAQ JSON-LD (guide pages). */
   omitFaq?: boolean;
   /** Extra JSON-LD nodes merged into @graph (e.g. Article on guide pages). */
@@ -27,6 +29,7 @@ const {
   path,
   title: titleProp,
   description: descriptionProp,
+  keywords: keywordsProp,
   omitFaq = false,
   jsonLdExtra,
   omitHreflangFor,
@@ -56,7 +59,9 @@ const robotsContent = robotsNoindex
 
 const title = titleProp ?? t('meta.title');
 const description = descriptionProp ?? t('meta.description');
-const keywords = t('meta.keywords');
+const isHome = path === localePath(lang, '/');
+const pageKeywords = title.replace(/\s*[|｜]\s*Fuck Claude\s*$/u, '').trim();
+const keywords = keywordsProp ?? (isHome ? t('meta.keywords') : pageKeywords);
 const searchAliases = [
   'fuck darioamodei',
   'fuck dario amodei',
@@ -67,6 +72,7 @@ const searchAliases = [
   'boycott anthropic',
   'declaude',
 ];
+const aliasFields = isHome ? { alternateName: searchAliases } : {};
 
 const GA_ID = 'G-S19V74WZZJ';
 
@@ -88,11 +94,11 @@ const jsonLd = {
           url: canonical,
           description,
           keywords,
-          alternateName: searchAliases,
+          ...aliasFields,
           about: {
             '@type': 'Thing',
             name: t('nav.title'),
-            alternateName: searchAliases,
+            ...aliasFields,
           },
           inLanguage: htmlLang,
           image: ogImage,
@@ -101,14 +107,14 @@ const jsonLd = {
       : {
           '@type': 'WebApplication',
           name: t('nav.title'),
-          alternateName: searchAliases,
+          ...aliasFields,
           url: canonical,
           description,
           keywords,
           about: {
             '@type': 'Thing',
             name: t('nav.title'),
-            alternateName: searchAliases,
+            ...aliasFields,
           },
           applicationCategory: 'SecurityApplication',
           operatingSystem: 'All',

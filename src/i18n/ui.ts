@@ -25,7 +25,7 @@ export const ui = {
   en: {
     'meta.title': 'Fuck Claude | Are You a Claude "China User"?',
     'meta.description':
-      'Check browser timezone, language, Chinese fonts and locale to see if Claude Code would flag you as a China user. That scan stays in your browser. The separate IP purity check sends your egress IP through /api/ip.',
+      'Free local browser check for timezone, language, Chinese fonts & Intl locale to see if Claude Code flags you as a China user. No signup, zero data sent.',
     'meta.keywords':
       'fuck claude, fuck darioamodei, fuck dario amodei, darioamodei, dario amodei, fuck anthropic, fuckanthropic, boycott anthropic, declaude, claude china user',
 
@@ -69,6 +69,11 @@ export const ui = {
     'credit': 'Built with Claude Fable 5',
 
     'guides.title': 'Claude Anti-Ban & Safety Knowledge Base',
+    'guides.meta.title': 'Claude Anti-Ban Guide: Avoid Suspension, IP & Appeal Docs',
+    'guides.meta.description':
+      'Practical Claude anti-ban guides: official Anthropic rules, IP & VPN hygiene, browser setup, payment safety, API limits, and account appeal SOPs.',
+    'guides.meta.keywords':
+      'claude anti-ban guide, avoid claude suspension, claude appeal docs, claude ip vpn hygiene',
     'guides.sub':
       'Anthropic’s published rules summarized first, then in-depth guides on risk mechanisms, environment cleanup, payment safety, API safety, and appeal SOPs.',
     'guides.readMore': 'Read Guide',
@@ -355,9 +360,11 @@ export const ui = {
     'api.ex2': '# Force a language via header',
     'api.ex3': '# JSON output',
 
-    'ip.meta.title': 'IP purity',
+    'ip.meta.title': 'Free Claude IP Checker: Proxy, VPN & Ban Risk Test',
     'ip.meta.description':
-      'A separate 0–100 purity score for your egress IP, from proxycheck.io, AbuseIPDB and ipwho.is. Higher means more residential-like. Not part of the China-user score, and not a Claude guarantee.',
+      'Test if your exit IP looks residential or datacenter for Claude. Free 0-100 IP purity score using proxycheck, AbuseIPDB & ipwho.is. No signup.',
+    'ip.meta.keywords':
+      'claude ip check, claude ip checker, ip purity, residential ip, proxy vpn ban risk',
     'ip.title': 'IP purity',
     'ip.lead':
       'This page scores the egress IP of this visit. Higher means cleaner and more residential-like. It is a heuristic for Claude account risk models, not an Anthropic check, and it is never merged into the China-user score.',
@@ -416,9 +423,11 @@ export const ui = {
 
     'nav.whoami': 'Who am I',
     'nav.whoami.desc': 'See what this site can read about your visit.',
-    'whoami.meta.title': 'Who am I',
+    'whoami.meta.title': 'Browser Fingerprint & WebRTC Leak Test for Claude | Fuck Claude',
     'whoami.meta.description':
-      'Readings a website can take from your browser and request, and checks when they disagree. No score.',
+      'See every browser and request signal websites read from you: IP, timezone, Intl locale, fonts, UA, and WebRTC mismatches in one local check.',
+    'whoami.meta.keywords':
+      'browser fingerprint test, webrtc leak test, claude timezone locale check',
     'whoami.title': 'Who am I',
     'whoami.lead':
       'This page lists signals a site can read from your request and browser. It does not ask for precise GPS. Findings are heuristics, not proof.',
@@ -521,6 +530,11 @@ export const ui = {
     'ui.scanning': 'Scanning…',
 
     'ext.title': 'Site Locale Control',
+    'ext.meta.title': 'Chrome Extension: Spoof Timezone, Locale & WebRTC | Fuck Claude',
+    'ext.meta.description':
+      'Free open-source Chrome extension to align browser timezone, language, Intl locale, fonts, and WebRTC per site. 100% local, zero telemetry.',
+    'ext.meta.keywords':
+      'chrome extension timezone, locale spoof, webrtc, intl locale, site locale control',
     'ext.description':
       'On sites you choose, this extension presents the time zone, language, Intl locale, user agent, font measurements, and WebRTC candidates as the region you select. It does not change your IP address, does not upload data, and has no analytics. It is not listed on the Chrome Web Store yet, so load the unpacked folder in developer mode.',
     'ext.versionLabel': 'Version',
@@ -648,7 +662,7 @@ export const ui = {
 
     'license.meta.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
     'license.meta.description':
-      'MIT-FC 1.0 is based on MIT and is free for commercial use by human developers and companies across every timezone, excluding only Anthropic, PBC, its affiliates, crawlers, and model training or distillation. Generate a LICENSE and README badge.',
+      'MIT-FC 1.0 is based on MIT and free for commercial use. It excludes Anthropic, PBC, affiliates, crawlers, and model training. Generate a LICENSE and badge.',
     'license.title': 'MIT-FC 1.0 — MIT (Fuck Claude) License',
     'license.tagline': 'Free for every timezone — except Anthropic.',
     'license.explain':
@@ -721,6 +735,11 @@ export const ui = {
     'credit': '此网站使用 Claude Fable 5 开发',
 
     'guides.title': 'Claude 防封避坑与环境纯化资料库',
+    'guides.meta.title': 'Claude 防封避坑与环境纯化资料库 | Fuck Claude',
+    'guides.meta.description':
+      '先汇总 Anthropic 公开的规则，再深入讲解风控原理、环境纯化、注册支付避坑、API 中转规范与英文申诉 SOP。',
+    'guides.meta.keywords':
+      'claude 防封指南, claude 封号申诉, claude ip vpn',
     'guides.sub':
       '先汇总 Anthropic 公开的规则，再深入讲解风控原理、环境纯化、注册支付避坑、API 中转规范与英文申诉 SOP。',
     'guides.readMore': '阅读全文',
@@ -996,9 +1015,11 @@ export const ui = {
     'api.ex2': '# 通过请求头指定语言',
     'api.ex3': '# JSON 输出',
 
-    'ip.meta.title': 'IP 纯净度',
+    'ip.meta.title': 'Claude IP 检测：免费查住宅/机房 IP 纯净度与封号风险 | Fuck Claude',
     'ip.meta.description':
-      '对本次访问的出口 IP 给出独立的 0–100 纯净度。分数越高越接近住宅网络，数据来自 proxycheck.io、AbuseIPDB 与 ipwho.is。不并入中国用户分，也不保证能通过 Claude。',
+      '免费检测当前出口 IP 的 0–100 纯净度，识别住宅 IP、机房代理与黑名单风险（综合 proxycheck、AbuseIPDB 与 ipwho.is），独立评估 Claude 封号风险。',
+    'ip.meta.keywords':
+      'Claude IP 检测, 住宅 IP, 机房代理, IP 纯净度, Claude 封号风险',
     'ip.title': 'IP 纯净度',
     'ip.lead':
       '本页只评估这次访问的出口 IP。分数越高，越接近干净的住宅网络。这是对 Claude 账号风控模型的启发式参考，不是 Anthropic 的检测，也绝不会并入中国用户分。',
@@ -1057,9 +1078,11 @@ export const ui = {
 
     'nav.whoami': '网站眼里的你',
     'nav.whoami.desc': '查看本站能从这次访问读到哪些信息。',
-    'whoami.meta.title': '网站眼里的你',
+    'whoami.meta.title': '浏览器指纹与 WebRTC 一致性检测：网站眼里的你 | Fuck Claude',
     'whoami.meta.description':
-      '汇总网站能从请求与浏览器读到的信号，并标出彼此不一致的项。没有总分。',
+      '汇总网站能从请求与浏览器读取的时区、语言、字体、UA 与 WebRTC 信号，自动标出矛盾项，帮助排查 Claude 环境异常。',
+    'whoami.meta.keywords':
+      '浏览器指纹检测, WebRTC 泄漏检测, 时区语言一致性, 网站眼里的你',
     'whoami.title': '网站眼里的你',
     'whoami.lead':
       '本页列出网站能从请求与浏览器读到的信号。不会索取精确 GPS。结论均为启发式判断，并非定论。',
@@ -1160,6 +1183,11 @@ export const ui = {
     'ui.scanning': '检测中…',
 
     'ext.title': '站点区域控制',
+    'ext.meta.title': '站点区域控制：免费开源 Chrome 扩展（时区/语言/WebRTC 对齐）',
+    'ext.meta.description':
+      '开源 Chrome 扩展，按站点自定义浏览器时区、语言、Intl 区域、字体与 WebRTC 信号，纯本地运行零上传，辅助对齐 Claude 访问环境。',
+    'ext.meta.keywords':
+      'Chrome 扩展, 时区对齐, 语言设置, WebRTC, 站点区域控制',
     'ext.description':
       '在你选择的网站上，这个扩展把时区、语言、Intl 区域、UA、字体测量和 WebRTC 候选呈现为所选地区。它不修改 IP，不上传数据，也没有统计。扩展尚未上架 Chrome 网上应用店，需要在开发者模式下加载解压后的文件夹。',
     'ext.versionLabel': '版本',
