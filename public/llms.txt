@@ -1,0 +1,74 @@
+# Fuck Claude
+
+> Fuck Claude is an independent, open-source checker and knowledge base for Claude environment signals. The homepage scan estimates whether a browser looks like a Claude "China user" from timezone, language, fonts, and locale. Separate tools score egress IP purity and list request/browser fingerprint mismatches. This site is not affiliated with Anthropic.
+
+Base URL: https://fuck-claude.vercel.app/
+
+Canonical site: https://fuck-claude.vercel.app
+License: MIT-FC 1.0
+
+The China-user scan runs in the browser and is not uploaded. The IP purity score is a separate 0–100 heuristic and is never merged into the China-user score. Guides summarize public reverse-engineering reports, community observations, and official Anthropic pages; they are not Anthropic documentation and do not guarantee that any setup avoids a ban.
+
+## Tools
+
+- [Claude China-user detector](https://fuck-claude.vercel.app/): Free local browser check for timezone, language, Chinese fonts, and Intl locale.
+- [Chinese detector](https://fuck-claude.vercel.app/zh/): Same homepage scan in Simplified Chinese.
+- [Claude IP checker](https://fuck-claude.vercel.app/ip/): Free 0–100 egress IP purity score using proxycheck, AbuseIPDB, and ipwho.is.
+- [Chinese IP checker](https://fuck-claude.vercel.app/zh/ip/): IP purity check in Simplified Chinese.
+- [Browser fingerprint and WebRTC test](https://fuck-claude.vercel.app/who-am-i/): Request and browser signals a site can read, with consistency checks and no total score.
+- [Chinese Who am I](https://fuck-claude.vercel.app/zh/who-am-i/): Fingerprint and WebRTC consistency page in Simplified Chinese.
+- [Site Locale Control extension](https://fuck-claude.vercel.app/extension/): Open-source Chrome extension that aligns timezone, language, Intl locale, fonts, and WebRTC per site. Local only, zero telemetry.
+- [Chinese extension page](https://fuck-claude.vercel.app/zh/extension/): Extension documentation in Simplified Chinese.
+- [MIT-FC 1.0 license](https://fuck-claude.vercel.app/license/): License text generator and README badge for MIT-FC 1.0.
+
+## Guides
+
+English anti-ban and safety guides.
+
+- [Anti-ban essentials](https://fuck-claude.vercel.app/guides/antiban-essentials/): Official Anthropic ban reasons, appeal routes, and a short safety checklist.
+- [Claude Code steganography and risk model](https://fuck-claude.vercel.app/guides/claude-steganography-and-risk-model/): Hidden Unicode markers and Anthropic's multi-layer account risk model.
+- [Environment cleanup and IP setup](https://fuck-claude.vercel.app/guides/environment-cleanup-and-ip-setup/): Align OS and browser timezone, language, and fonts; reduce WebRTC and DNS leaks.
+- [Account registration and payment](https://fuck-claude.vercel.app/guides/account-registration-and-payment-antiban/): Phone verification, virtual-card BIN declines, billing address match, and failed renewals.
+- [Claude Code and API safety](https://fuck-claude.vercel.app/guides/claude-code-and-api-safety/): Custom ANTHROPIC_BASE_URL, TZ overrides, API gateways, and prompt caching.
+- [Account appeal and recovery SOP](https://fuck-claude.vercel.app/guides/account-appeal-and-recovery-sop/): Diagnose 403, refunded, disabled, and organization-hold states, plus an English appeal outline.
+- [Domestic and open-source alternatives](https://fuck-claude.vercel.app/guides/domestic-and-open-source-alternatives/): DeepSeek, GLM, Kimi, Ollama, and One-API as Claude-compatible fallbacks.
+- [Browser configuration guide](https://fuck-claude.vercel.app/guides/browser-configuration-guide/): Chrome, Firefox, and Edge timezone, language, WebRTC, and privacy settings.
+- [VPN and proxy selection](https://fuck-claude.vercel.app/guides/vpn-and-proxy-selection/): Residential versus datacenter IP risk, protocol choice, and DNS leak checks.
+- [Ban case studies](https://fuck-claude.vercel.app/guides/ban-case-studies/): Unverified community ban write-ups and prevention checklists.
+- [Multi-account management](https://fuck-claude.vercel.app/guides/multi-account-management/): Keep browser profiles, billing, and sign-ins separate when more than one account is legitimate.
+- [Advanced API optimization](https://fuck-claude.vercel.app/guides/api-advanced-optimization/): Prompt Cache, token billing, long context, and retry logic.
+- [Troubleshooting guide](https://fuck-claude.vercel.app/guides/troubleshooting-guide/): Login failures, API errors, and payment binding issues.
+- [Device setup guide](https://fuck-claude.vercel.app/guides/device-setup-guide/): macOS, Windows, Linux, iOS, and Android timezone and environment settings.
+- [Payment methods comparison](https://fuck-claude.vercel.app/guides/payment-methods-comparison/): Accepted payment methods, card risk, billing address, and decline troubleshooting.
+- [Regional access strategy](https://fuck-claude.vercel.app/guides/regional-access-strategy/): Supported and unsupported regions, registration notes, and travel considerations.
+- [Automation safety practices](https://fuck-claude.vercel.app/guides/automation-safety-practices/): Rate limits, batch API use, and audit logging.
+- [Guides hub](https://fuck-claude.vercel.app/guides/): Catalog of the anti-ban knowledge base.
+
+## Chinese guides
+
+Simplified Chinese versions of the same guides.
+
+- [防封速查](https://fuck-claude.vercel.app/zh/guides/antiban-essentials/): 官方封禁原因、申诉渠道与简明检查清单。
+- [隐写与风控模型](https://fuck-claude.vercel.app/zh/guides/claude-steganography-and-risk-model/): Claude Code Unicode 隐写与 Anthropic 多层风控。
+- [环境纯化与 IP](https://fuck-claude.vercel.app/zh/guides/environment-cleanup-and-ip-setup/): 对齐时区、语言、字体，并检查 WebRTC/DNS 泄漏。
+- [注册与支付](https://fuck-claude.vercel.app/zh/guides/account-registration-and-payment-antiban/): 手机验证、虚拟卡 BIN、账单地址与续费失败。
+- [Claude Code 与 API](https://fuck-claude.vercel.app/zh/guides/claude-code-and-api-safety/): ANTHROPIC_BASE_URL、TZ 环境变量与中转选择。
+- [申诉 SOP](https://fuck-claude.vercel.app/zh/guides/account-appeal-and-recovery-sop/): 区分拦截、退款、禁用与组织暂停，并给出英文申诉提纲。
+- [替代方案](https://fuck-claude.vercel.app/zh/guides/domestic-and-open-source-alternatives/): 国产模型与 Ollama/One-API 降级通道。
+- [浏览器配置](https://fuck-claude.vercel.app/zh/guides/browser-configuration-guide/): Chrome、Firefox、Edge 的时区、语言与 WebRTC 设置。
+- [VPN 与代理](https://fuck-claude.vercel.app/zh/guides/vpn-and-proxy-selection/): 住宅 IP 与机房 IP、协议选择与 DNS 泄漏。
+- [封号案例](https://fuck-claude.vercel.app/zh/guides/ban-case-studies/): 未经独立核实的社区案例与规避清单。
+- [多账号管理](https://fuck-claude.vercel.app/zh/guides/multi-account-management/): 合规多账号场景下的 Profile、账单与登录隔离。
+- [API 进阶优化](https://fuck-claude.vercel.app/zh/guides/api-advanced-optimization/): Prompt Cache、Token 计费与重试逻辑。
+- [故障排查](https://fuck-claude.vercel.app/zh/guides/troubleshooting-guide/): 登录失败、API 异常与支付绑卡问题。
+- [设备配置](https://fuck-claude.vercel.app/zh/guides/device-setup-guide/): macOS、Windows、Linux 与移动端环境设置。
+- [支付方式对比](https://fuck-claude.vercel.app/zh/guides/payment-methods-comparison/): 可用支付方式、卡风险与扣款失败排查。
+- [地区访问策略](https://fuck-claude.vercel.app/zh/guides/regional-access-strategy/): 支持与不支持地区、注册要求与出行注意事项。
+- [自动化安全](https://fuck-claude.vercel.app/zh/guides/automation-safety-practices/): 速率限制、批量调用与审计日志。
+- [中文指南目录](https://fuck-claude.vercel.app/zh/guides/): 防封知识库目录。
+
+## Optional
+
+- [About](https://fuck-claude.vercel.app/about/): Who runs the site and its relationship to Anthropic.
+- [Privacy](https://fuck-claude.vercel.app/privacy/): Local scan, IP check, analytics, and WebRTC probing.
+- [News](https://fuck-claude.vercel.app/news/): Curated Claude policy and product notes.

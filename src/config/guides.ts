@@ -29,6 +29,12 @@ export interface GuideArticle {
   category: GuideCategory;
   title: LocalizedText;
   summary: LocalizedText;
+  /** English document title. Visible H1 stays `title`. */
+  seoTitle?: string;
+  /** English meta description. Visible lead stays `summary`. */
+  seoDescription?: string;
+  /** English page-level keywords. */
+  seoKeywords?: string;
   /** First publication date, `YYYY-MM-DD`. */
   publishedAt: string;
   /** Last content change: `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. */
@@ -162,6 +168,11 @@ export const GUIDES: GuideArticle[] = [
       en: 'Official Anthropic ban reasons and appeal routes, plus a short checklist for account and payment consistency, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.',
       zh: '先列出官方封禁原因与申诉渠道，再给出简明检查清单：账号与支付信息一致、环境卫生、API 速率限制与使用模式，并链到深度指南。',
     },
+    seoTitle: 'How to Avoid Claude Ban: Reasons, Appeals & Checklist (2026)',
+    seoDescription:
+      'Why Claude accounts get banned and how to avoid suspension. Official Anthropic ban reasons, appeal links, plus a quick IP, payment & browser checklist.',
+    seoKeywords:
+      'how to avoid claude ban, claude anti ban, claude ban reasons, claude appeal checklist',
     publishedAt: PUBLISHED,
     updatedAt: VERIFIED,
     verifiedAt: VERIFIED,

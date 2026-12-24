@@ -30,8 +30,9 @@ const breadcrumbJsonLd = {
 <BaseLayout
   lang={lang}
   path={path}
-  title={`${t('ip.meta.title')} | Fuck Claude`}
+  title={lang === 'en' || lang === 'zh' ? t('ip.meta.title') : `${t('ip.meta.title')} | Fuck Claude`}
   description={t('ip.meta.description')}
+  keywords={lang === 'en' || lang === 'zh' ? t('ip.meta.keywords') : undefined}
   omitFaq
   jsonLdExtra={breadcrumbJsonLd}
 >

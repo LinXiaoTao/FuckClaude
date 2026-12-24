@@ -86,8 +86,9 @@ const jsonLdExtra = [
 <BaseLayout
   lang={lang}
   path={articlePath}
-  title={`${title} | Fuck Claude`}
-  description={summary}
+  title={lang === 'en' && guide.seoTitle ? guide.seoTitle : `${title} | Fuck Claude`}
+  description={lang === 'en' && guide.seoDescription ? guide.seoDescription : summary}
+  keywords={lang === 'en' && guide.seoKeywords ? guide.seoKeywords : undefined}
   omitFaq
   jsonLdExtra={jsonLdExtra}
   omitHreflangFor={thinEnDuplicate ? lang : undefined}
