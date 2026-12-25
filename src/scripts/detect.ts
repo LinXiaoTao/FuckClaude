@@ -59,7 +59,26 @@ interface Hit {
 }
 
 type MascotState = 'doze' | 'search' | 'low' | 'medium' | 'high';
+function loadMascotState(state: MascotState) {
+  const img = q<HTMLImageElement>(`.mascot__fig[data-mstate="${state}"][data-src]`);
+  if (img && !img.getAttribute('src') && img.dataset.src) {
+    img.src = img.dataset.src;
+  }
+}
+
+let mascotStatesPreloaded = false;
+function preloadMascotStates() {
+  if (mascotStatesPreloaded) return;
+  mascotStatesPreloaded = true;
+  for (const img of document.querySelectorAll<HTMLImageElement>('.mascot__fig[data-src]')) {
+    if (!img.getAttribute('src') && img.dataset.src) {
+      img.src = img.dataset.src;
+    }
+  }
+}
+
 function setMascot(state: MascotState) {
+  loadMascotState(state);
   q('#mascot')?.setAttribute('data-state', state);
 }
 
@@ -495,6 +514,7 @@ async function run() {
   if (btn) btn.disabled = true;
   if (label) label.textContent = t('ui.scanning');
 
+  preloadMascotStates();
   setMascot('search');
   resetUI();
   // B′: parallel IP purity with the China-user scan; never feeds the ring total.
@@ -558,7 +578,11 @@ async function run() {
  * then it wakes up and hunts for signals.
  */
 function init() {
-  q('#retest')?.addEventListener('click', () => run());
+  const retestBtn = q('#retest');
+  retestBtn?.addEventListener('click', () => run());
+  for (const type of ['pointerenter', 'focus', 'touchstart'] as const) {
+    retestBtn?.addEventListener(type, preloadMascotStates, { once: true, passive: true });
+  }
   initShare();
   initApiCopy();
   initLangMemory();

@@ -323,9 +323,9 @@ export default {
   'api.ex2': '# Forzar idioma mediante cabecera',
   'api.ex3': '# Salida JSON',
 
-  'ip.meta.title': 'Pureza de IP',
+  'ip.meta.title': 'Test de IP para Claude: Residencial, VPN y Proxy | Fuck Claude',
   'ip.meta.description':
-    'Puntuación de pureza independiente de 0–100 para la IP de salida, desde proxycheck.io, AbuseIPDB e ipwho.is. Más alto significa más parecido a residencial. No forma parte de la puntuación del usuario cubano ni es una garantía de Claude.',
+    'Comprueba gratis la pureza de tu IP (0–100) para Claude: detecta si es residencial o datacenter, VPN, proxy y riesgo de abuso con proxycheck.io y AbuseIPDB.',
   'ip.title': 'Pureza de IP',
   'ip.lead':
     'Esta página puntúa la IP de salida de esta visita. Más alto significa más limpia y parecida a residencial. Es una heurística para los modelos de riesgo de cuentas de Claude, no una comprobación de Anthropic, y nunca se fusiona con la puntuación del usuario cubano.',
@@ -382,6 +382,39 @@ export default {
   'ip.deduction.abuser': 'Listado como abusador',
   'ip.deduction.proxycheck_risk': 'riesgo de proxycheck',
   'ip.deduction.conflict': 'Las fuentes no coinciden; se conserva la lectura de mayor riesgo',
+  'ip.how.title': 'Cómo se calcula la pureza de IP',
+  'ip.how.intro':
+    'Cada comprobación parte de 100 puntos y aplica deducciones con datos de proxycheck.io y AbuseIPDB (ipwho.is solo aporta geolocalización y ASN). Si las fuentes difieren, prevalece la lectura de mayor riesgo.',
+  'ip.how.item1.title': 'Tipo de red',
+  'ip.how.item1.desc':
+    'Las redes residenciales conservan todos los puntos. Las redes de datacenter o hosting pierden 42 puntos; las empresariales u otras no residenciales pierden 35 puntos.',
+  'ip.how.item2.title': 'Proxy, VPN y Tor',
+  'ip.how.item2.desc':
+    'Un indicador de proxy o VPN resta 30 puntos (35 una sola vez si coinciden ambos, sin acumularse). Los nodos de salida Tor restan 40 puntos en lugar de la penalización de proxy.',
+  'ip.how.item3.title': 'Historial de abuso y riesgo',
+  'ip.how.item3.desc':
+    'La confianza de AbuseIPDB resta hasta 40 puntos (40 % redondeado hacia abajo). La marca de abuso sin puntuación resta 20. El riesgo de proxycheck.io resta 10 desde 50 o 20 desde 75.',
+  'ip.how.item4.title': 'Rangos de puntuación',
+  'ip.how.item4.desc':
+    '80–100 es Alta (limitada a Media si hay alguna señal de riesgo), 50–79 es Media y 0–49 es Baja. Si las fuentes no responden, no se inventa una puntuación.',
+  'ip.faq.title': 'Preguntas frecuentes',
+  'ip.faq.q1': '¿Por qué importa la pureza de IP para Claude?',
+  'ip.faq.a1':
+    'Las IP compartidas de datacenter, VPN o con alto historial de abuso suelen recibir controles automáticos más estrictos junto con la región, la cuenta y el pago. Es una heurística, no una comprobación oficial de Anthropic.',
+  'ip.faq.q2': '¿Se combina la pureza de IP con la puntuación principal?',
+  'ip.faq.a2':
+    'No. La página principal evalúa señales del navegador y del entorno, mientras que esta página analiza únicamente la IP de salida de la solicitud. Ambos números siempre permanecen separados.',
+  'ip.faq.q3': '¿Cuál es la diferencia entre una IP residencial, de datacenter y de VPN?',
+  'ip.faq.a3':
+    'Las IP residenciales pertenecen a proveedores domésticos o móviles. Las de datacenter pertenecen a nubes o servicios de hosting, y las VPN o proxies enrutan tráfico compartido mediante servidores intermedios.',
+  'ip.faq.q4': '¿Esta página guarda o registra mi dirección IP?',
+  'ip.faq.a4':
+    'No se guarda en ninguna base de datos permanente ni se crea perfil de visitante. Tu IP de salida se consulta bajo demanda ante las API de reputación con solo una breve caché en memoria para evitar duplicados.',
+  'ip.linksAria': 'Herramientas y guías relacionadas',
+  'ip.link.home': 'Comprobador de entorno para Claude',
+  'ip.link.whoami': 'Quién soy y prueba WebRTC',
+  'ip.link.extension': 'Extensión Control de configuración regional',
+  'ip.link.guide': 'Guía de entorno y configuración de IP',
 
   'ui.claudeBadge': 'Igual que Claude',
   'ui.retest': 'Escanear de nuevo',
@@ -389,6 +422,9 @@ export default {
   'ui.scanning': 'Escaneando…',
 
   'ext.title': 'Control de configuración regional del sitio',
+  'ext.meta.title': 'Extensión Chrome: zona horaria, idioma y WebRTC | Fuck Claude',
+  'ext.meta.description':
+    'Extensión Chrome gratis y de código abierto para ajustar zona horaria, idioma, fuentes y WebRTC por sitio. 100 % local y sin telemetría.',
   'ext.description':
     'En los sitios que elija, esta extensión presenta la zona horaria, el idioma, la configuración regional Intl, el user agent, las métricas de fuentes y los candidatos WebRTC como la región seleccionada. No cambia la dirección IP, no sube datos y no tiene analíticas. Aún no está en Chrome Web Store; cargue la carpeta sin empaquetar en modo desarrollador.',
   'ext.versionLabel': 'Versión',
@@ -570,8 +606,8 @@ export default {
   'whoami.link.ip': 'Comprobación de pureza de IP',
   'whoami.linksAria': 'Herramientas relacionadas',
   'whoami.meta.description':
-    'Lecturas que un sitio puede obtener de su navegador y solicitud, y comprobaciones cuando no coinciden. Sin puntuación.',
-  'whoami.meta.title': 'Quién soy',
+    'Comprueba qué ven los sitios de tu navegador y solicitud: IP, zona horaria, idioma, fuentes, UA y fugas de WebRTC en un test local para Claude.',
+  'whoami.meta.title': 'Huella del navegador y fuga WebRTC | Fuck Claude',
   'whoami.probe.note':
     'Solo se inicia tras hacer clic. Usa el STUN público de Cloudflare; nada de la sonda se sube.',
   'whoami.probe.run': 'Ejecutar sonda WebRTC',

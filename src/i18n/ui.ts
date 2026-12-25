@@ -420,6 +420,39 @@ export const ui = {
     'ip.deduction.abuser': 'Listed as an abuser',
     'ip.deduction.proxycheck_risk': 'proxycheck risk',
     'ip.deduction.conflict': 'Sources disagree; the higher-risk reading is kept',
+    'ip.how.title': 'How IP purity is scored',
+    'ip.how.intro':
+      'Every check starts from 100 and deducts points using proxycheck.io and AbuseIPDB (with ipwho.is as a geo and ASN fallback). When sources disagree, the higher-risk reading wins.',
+    'ip.how.item1.title': 'Network type',
+    'ip.how.item1.desc':
+      'Consumer residential networks keep full points. Datacenter or hosting networks lose 42 points; business or other non-residential networks lose 35 points.',
+    'ip.how.item2.title': 'Proxy, VPN & Tor',
+    'ip.how.item2.desc':
+      'Proxy or VPN flags lose 30 points (35 once if both apply, never stacked). Tor exit nodes lose 40 points instead of taking a separate proxy penalty.',
+    'ip.how.item3.title': 'Abuse history & risk',
+    'ip.how.item3.desc':
+      'AbuseIPDB confidence deducts up to 40 points (40% of the score, rounded down). An abuser flag with no score loses 20. proxycheck.io risk deducts 10 at 50+ or 20 at 75+.',
+    'ip.how.item4.title': 'Score bands',
+    'ip.how.item4.desc':
+      '80–100 is High (capped at Medium if any risk flag is set), 50–79 is Medium, and 0–49 is Low. If reputation sources cannot be reached, no score is invented.',
+    'ip.faq.title': 'FAQ',
+    'ip.faq.q1': 'Why does IP purity matter for Claude?',
+    'ip.faq.a1':
+      'Shared datacenter, VPN, and high-abuse exit IPs often face stricter automated risk checks alongside account, region, and payment signals. This score is a heuristic reference, not an official Anthropic check.',
+    'ip.faq.q2': 'Is IP purity combined with the China-user score?',
+    'ip.faq.a2':
+      'No. The homepage checks browser and environment signals, while this page evaluates only the egress IP of your request. The two scores are always kept separate.',
+    'ip.faq.q3': 'What is the difference between residential, datacenter, and VPN IPs?',
+    'ip.faq.a3':
+      'Residential IPs belong to consumer broadband or mobile ISPs. Datacenter IPs belong to cloud or hosting providers, and VPN or proxy exits route shared traffic through intermediary servers.',
+    'ip.faq.q4': 'Does this page log or store my IP address?',
+    'ip.faq.a4':
+      'No durable database or visitor profile is kept. Your egress IP is checked on demand against reputation APIs with only a brief in-memory de-duplication cache on the server instance.',
+    'ip.linksAria': 'Related tools and guides',
+    'ip.link.home': 'Claude environment check',
+    'ip.link.whoami': 'Who am I & WebRTC check',
+    'ip.link.extension': 'Site Locale Control extension',
+    'ip.link.guide': 'Environment & IP setup guide',
 
     'nav.whoami': 'Who am I',
     'nav.whoami.desc': 'See what this site can read about your visit.',
@@ -1181,6 +1214,39 @@ export const ui = {
     'ip.deduction.abuser': '被标为滥用地址',
     'ip.deduction.proxycheck_risk': 'proxycheck 风险',
     'ip.deduction.conflict': '来源不一致，采用风险更高的读数',
+    'ip.how.title': 'IP 纯净度怎么评分',
+    'ip.how.intro':
+      '每次检测从 100 分起算，综合 proxycheck.io 与 AbuseIPDB 的信誉数据逐项扣分（ipwho.is 仅作地理与 ASN 补全）。来源结论不一致时，取风险更高的读数。',
+    'ip.how.item1.title': '网络类型',
+    'ip.how.item1.desc':
+      '普通宽带或移动住宅网络不扣分；数据中心/托管机房网络扣 42 分；企业或其他非住宅网络扣 35 分。',
+    'ip.how.item2.title': '代理、VPN 与 Tor',
+    'ip.how.item2.desc':
+      '检测到代理或 VPN 扣 30 分（同时命中只扣 35 分，不叠加）；Tor 出口节点扣 40 分，不再重复叠加代理扣分。',
+    'ip.how.item3.title': '滥用记录与风险值',
+    'ip.how.item3.desc':
+      'AbuseIPDB 置信度按 40% 向下取整扣分（最高扣 40 分）；无分但标为滥用者扣 20 分；proxycheck 风险 ≥ 50 扣 10 分，≥ 75 扣 20 分。',
+    'ip.how.item4.title': '分段标准',
+    'ip.how.item4.desc':
+      '80–100 为高（若命中任何风险标记则封顶为中），50–79 为中，0–49 为低。若信誉源不可用，本站不会虚构分数。',
+    'ip.faq.title': '常见问题',
+    'ip.faq.q1': 'IP 纯净度对 Claude 账号有什么影响？',
+    'ip.faq.a1':
+      '共享机房、VPN 出口或滥用记录较多的 IP 通常更容易触发自动化风控，并与账号、地区和支付信号叠加判断。本站分数仅作启发式参考，不是 Anthropic 官方检测。',
+    'ip.faq.q2': 'IP 纯净度会并入首页的中国用户分吗？',
+    'ip.faq.a2':
+      '不会。首页检测的是浏览器与环境信号，本页只评估本次请求的出口 IP，两个分数始终完全独立、绝不合并。',
+    'ip.faq.q3': '住宅 IP 和机房 IP、VPN IP 有什么区别？',
+    'ip.faq.a3':
+      '住宅 IP 属于家庭宽带或移动运营商；机房 IP 属于云厂商或托管服务商；VPN 或代理出口则把多名用户的流量汇集到同一批中转服务器。',
+    'ip.faq.q4': '这个页面会记录或保存我的 IP 地址吗？',
+    'ip.faq.a4':
+      '不会写入数据库或建立访客档案。出口 IP 仅在请求时按需发送给信誉源查询，服务端实例内只保留短时内存去重缓存。',
+    'ip.linksAria': '相关工具与指南',
+    'ip.link.home': 'Claude 环境风险检测',
+    'ip.link.whoami': '网站眼里的你与 WebRTC 检测',
+    'ip.link.extension': '站点区域控制扩展',
+    'ip.link.guide': '环境纯化与 IP 配置指南',
 
     'nav.whoami': '网站眼里的你',
     'nav.whoami.desc': '查看本站能从这次访问读到哪些信息。',

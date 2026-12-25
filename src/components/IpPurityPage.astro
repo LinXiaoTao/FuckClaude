@@ -25,16 +25,35 @@ const breadcrumbJsonLd = {
     { '@type': 'ListItem', position: 2, name: t('ip.title'), item: currentUrl },
   ],
 };
+const faqItems = [1, 2, 3, 4].map((i) => ({
+  q: t(`ip.faq.q${i}`),
+  a: t(`ip.faq.a${i}`),
+}));
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+const howItems = [1, 2, 3, 4].map((i) => ({
+  title: t(`ip.how.item${i}.title`),
+  desc: t(`ip.how.item${i}.desc`),
+}));
+const whoamiPath = localePath(lang, '/who-am-i/');
+const extensionPath = localePath(lang, '/extension/');
+const guidePath = localePath(lang, '/guides/environment-cleanup-and-ip-setup/');
 ---
 
 <BaseLayout
   lang={lang}
   path={path}
-  title={lang === 'en' || lang === 'zh' ? t('ip.meta.title') : `${t('ip.meta.title')} | Fuck Claude`}
+  title={t('ip.meta.title')}
   description={t('ip.meta.description')}
   keywords={lang === 'en' || lang === 'zh' ? t('ip.meta.keywords') : undefined}
   omitFaq
-  jsonLdExtra={breadcrumbJsonLd}
+  jsonLdExtra={[breadcrumbJsonLd, faqJsonLd]}
 >
   <SiteHeader lang={lang} current="ip" />
 
@@ -50,7 +69,44 @@ const breadcrumbJsonLd = {
       <h1>{t('ip.title')}</h1>
       <p class="ip-hero__lead">{t('ip.lead')}</p>
     </section>
+
     <IpPurityCard lang={lang} variant="page" />
+
+    <section class="ip-section" aria-labelledby="ip-how-heading">
+      <h2 id="ip-how-heading">{t('ip.how.title')}</h2>
+      <p class="ip-section__intro">{t('ip.how.intro')}</p>
+      <div class="ip-how-grid">
+        {
+          howItems.map((item) => (
+            <div class="ip-how-card">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="ip-faq" aria-labelledby="ip-faq-heading">
+      <h2 id="ip-faq-heading">{t('ip.faq.title')}</h2>
+      <div class="ip-faq__list">
+        {
+          faqItems.map((item) => (
+            <details class="ip-faq__item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <nav class="ip-links" aria-label={t('ip.linksAria')}>
+      <a class="ip-link" href={home}>{t('ip.link.home')}</a>
+      <a class="ip-link" href={whoamiPath}>{t('ip.link.whoami')}</a>
+      <a class="ip-link" href={extensionPath}>{t('ip.link.extension')}</a>
+      <a class="ip-link" href={guidePath}>{t('ip.link.guide')}</a>
+    </nav>
   </main>
 
   <Footer lang={lang} />
@@ -93,5 +149,131 @@ const breadcrumbJsonLd = {
     color: var(--muted);
     font-size: 1.02rem;
     line-height: 1.55;
+  }
+  .ip-section {
+    padding: 28px 0 8px;
+  }
+  .ip-section h2,
+  .ip-faq h2 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+  .ip-section__intro {
+    margin: 0 0 16px;
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .ip-how-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ip-how-card {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .ip-how-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .ip-how-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .ip-faq {
+    padding: 24px 0 8px;
+  }
+  .ip-faq__list {
+    counter-reset: ip-faq;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .ip-faq__item + .ip-faq__item {
+    border-top: 1px solid var(--border);
+  }
+  .ip-faq__item summary {
+    counter-increment: ip-faq;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.94rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .ip-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .ip-faq__item summary::before {
+    content: 'Q' counter(ip-faq);
+    flex: none;
+    min-width: 2.2em;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--muted-2);
+  }
+  .ip-faq__item summary::after {
+    content: '';
+    flex: none;
+    margin-inline-start: auto;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--muted-2);
+    border-bottom: 2px solid var(--muted-2);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.18s;
+  }
+  .ip-faq__item[open] summary::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+  .ip-faq__item summary:hover {
+    background: var(--accent-soft);
+  }
+  .ip-faq__item summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .ip-faq__item p {
+    margin: 0;
+    padding: 0 16px 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .ip-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 20px 0 8px;
+  }
+  .ip-link {
+    font-weight: 650;
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    .ip-how-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

@@ -304,7 +304,7 @@ const apiExamples = [
         featuredGuides.map((guide) => (
           <a class="guide-box" href={guideUrl(guide.slug)}>
             <h3>{localize(guide.title, lang)}</h3>
-            <p>{guide.summary[lang]}</p>
+            <p>{localize(guide.summary, lang)}</p>
             <span class="guide-box__more">{t('guides.readMore')} →</span>
           </a>
         ))

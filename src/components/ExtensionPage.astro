@@ -77,8 +77,8 @@ function formatBytes(bytes: number): string {
 <BaseLayout
   lang={lang}
   path={extensionPage}
-  title={lang === 'en' || lang === 'zh' ? t('ext.meta.title') : `${t('ext.title')} | Fuck Claude`}
-  description={lang === 'en' || lang === 'zh' ? t('ext.meta.description') : t('ext.description')}
+  title={t('ext.meta.title')}
+  description={t('ext.meta.description')}
   keywords={lang === 'en' || lang === 'zh' ? t('ext.meta.keywords') : undefined}
   omitFaq
   jsonLdExtra={breadcrumbJsonLd}

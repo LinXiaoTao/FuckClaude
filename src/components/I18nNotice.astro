@@ -1,5 +1,5 @@
 ---
-import { LOCALES, defaultLang, localePath, type Lang } from '../i18n/locales';
+import { alternatePaths, defaultLang, type Lang } from '../i18n/locales';
 import { useTranslations } from '../i18n/ui';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const enUrl = localePath(defaultLang, Astro.url.pathname);
+const enUrl = alternatePaths(Astro.url.pathname)[defaultLang];
 ---
 
 {

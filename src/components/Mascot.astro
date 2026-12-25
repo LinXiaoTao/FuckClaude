@@ -26,17 +26,17 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const STATES = [
-  { id: 'doze', src: '/mascot/ceo-doze.webp' },
-  { id: 'search', src: '/mascot/ceo-search.webp' },
-  { id: 'low', src: '/mascot/ceo-happy.webp' },
-  { id: 'medium', src: '/mascot/ceo-suspect.webp' },
-  { id: 'high', src: '/mascot/ceo-gun.webp' },
+  { id: 'doze', src: '/mascot/ceo-doze.webp', width: 377, height: 640 },
+  { id: 'search', src: '/mascot/ceo-search.webp', width: 595, height: 640 },
+  { id: 'low', src: '/mascot/ceo-happy.webp', width: 501, height: 640 },
+  { id: 'medium', src: '/mascot/ceo-suspect.webp', width: 434, height: 640 },
+  { id: 'high', src: '/mascot/ceo-gun.webp', width: 568, height: 640 },
 ];
 
 const REACTIONS = [
-  { level: 1, src: '/mascot/ceo-hit-1.webp' },
-  { level: 2, src: '/mascot/ceo-hit-2.webp' },
-  { level: 3, src: '/mascot/ceo-hit-3.webp' },
+  { level: 1, src: '/mascot/ceo-hit-1.webp', width: 427, height: 640 },
+  { level: 2, src: '/mascot/ceo-hit-2.webp', width: 404, height: 640 },
+  { level: 3, src: '/mascot/ceo-hit-3.webp', width: 409, height: 640 },
 ];
 ---
 
@@ -45,8 +45,47 @@ const REACTIONS = [
   <button class="mascot__hit" id="mascot-hit" type="button" aria-label={t('rage.aria')}>
     <span class="mascot__stage" id="mascot-stage">
       <span class="mascot__body" id="mascot-body">
-        {STATES.map((s) => <img class="mascot__fig" data-mstate={s.id} src={s.src} alt="" decoding="async" draggable="false" />)}
-        {REACTIONS.map((r) => <img class="mascot__hitfig" data-level={r.level} data-src={r.src} alt="" decoding="async" draggable="false" />)}
+        {
+          STATES.map((s) =>
+            s.id === 'doze' ? (
+              <img
+                class="mascot__fig"
+                data-mstate={s.id}
+                src={s.src}
+                width={s.width}
+                height={s.height}
+                alt=""
+                decoding="async"
+                draggable="false"
+              />
+            ) : (
+              <img
+                class="mascot__fig"
+                data-mstate={s.id}
+                data-src={s.src}
+                width={s.width}
+                height={s.height}
+                alt=""
+                decoding="async"
+                draggable="false"
+              />
+            ),
+          )
+        }
+        {
+          REACTIONS.map((r) => (
+            <img
+              class="mascot__hitfig"
+              data-level={r.level}
+              data-src={r.src}
+              width={r.width}
+              height={r.height}
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
+          ))
+        }
       </span>
       <span class="mascot__zzz"><i>Z</i><i>Z</i><i>Z</i></span>
       <span class="mascot__dizzy" aria-hidden="true"><i style="--i:0">💫</i><i style="--i:1">⭐</i><i style="--i:2">💫</i></span>
