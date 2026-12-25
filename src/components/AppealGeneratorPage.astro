@@ -1,0 +1,504 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import Footer from './Footer.astro';
+import I18nNotice from './I18nNotice.astro';
+import { localePath, type Lang } from '../i18n/locales';
+import { translationNoticeApplies, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = localePath(lang, '/');
+const path = localePath(lang, '/tools/appeal-generator/');
+const sopPath = localePath(lang, '/guides/account-appeal-and-recovery-sop/');
+const showNotice = translationNoticeApplies(lang, 'fallback');
+
+const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
+const currentUrl = new URL(path, site).href;
+const homeUrl = new URL(home, site).href;
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: t('appeal.title'), item: currentUrl },
+  ],
+};
+
+const reasons = [
+  { id: 'unusual_activity', label: 'appeal.reason.unusual', desc: 'appeal.reason.unusual.desc' },
+  { id: 'usage_policy', label: 'appeal.reason.policy', desc: 'appeal.reason.policy.desc' },
+  { id: 'unsupported_region', label: 'appeal.reason.region', desc: 'appeal.reason.region.desc' },
+  { id: 'kyc', label: 'appeal.reason.kyc', desc: 'appeal.reason.kyc.desc' },
+  { id: 'organization', label: 'appeal.reason.org', desc: 'appeal.reason.org.desc' },
+  { id: 'unsure', label: 'appeal.reason.unsure', desc: 'appeal.reason.unsure.desc' },
+] as const;
+
+const surfaces = [
+  { id: 'web', label: 'appeal.surface.web' },
+  { id: 'desktop', label: 'appeal.surface.desktop' },
+  { id: 'mobile', label: 'appeal.surface.mobile' },
+  { id: 'claude_code', label: 'appeal.surface.code' },
+  { id: 'api', label: 'appeal.surface.api' },
+] as const;
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${t('appeal.meta.title')} | Fuck Claude`}
+  description={t('appeal.meta.description')}
+  omitFaq
+  jsonLdExtra={breadcrumbJsonLd}
+>
+  <SiteHeader lang={lang} current="appeal" />
+
+  <main class="wrap appeal">
+    <section class="appeal-hero">
+      {showNotice && <I18nNotice lang={lang} />}
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={home}>{t('nav.home')}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{t('appeal.title')}</li>
+        </ol>
+      </nav>
+      <h1>{t('appeal.title')}</h1>
+      <p class="appeal-hero__lead">{t('appeal.lead')}</p>
+      <p class="appeal-privacy">{t('appeal.privacy')}</p>
+      <p class="appeal-english">{t('appeal.englishNote')}</p>
+    </section>
+
+    <form class="appeal__root" data-appeal data-lang={lang} onsubmit="return false;">
+      <section class="appeal__card" aria-labelledby="appeal-step-1">
+        <h2 id="appeal-step-1">{t('appeal.step1')}</h2>
+        <div class="appeal__reasons">
+          {
+            reasons.map((reason) => (
+              <label class="appeal__reason">
+                <input type="radio" name="appeal-reason" value={reason.id} />
+                <span>
+                  <strong>{t(reason.label)}</strong>
+                  <em>{t(reason.desc)}</em>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+        <p class="appeal__warn" data-appeal-region-warn hidden>{t('appeal.region.warning')}</p>
+        <p class="appeal__note" data-appeal-org-note hidden>{t('appeal.org.note')}</p>
+      </section>
+
+      <section class="appeal__card" aria-labelledby="appeal-step-2">
+        <h2 id="appeal-step-2">{t('appeal.step2')}</h2>
+        <label class="appeal__field">
+          <span>{t('appeal.notice')}</span>
+          <textarea id="appeal-notice" rows="3" placeholder={t('appeal.notice.placeholder')}></textarea>
+        </label>
+        <label class="appeal__field">
+          <span>{t('appeal.date')}</span>
+          <input id="appeal-date" type="date" />
+        </label>
+        <p class="appeal__hint">{t('appeal.use.hint')}</p>
+        <label class="appeal__field">
+          <span>{t('appeal.use1')}</span>
+          <input id="appeal-use-1" type="text" placeholder={t('appeal.use.placeholder1')} />
+        </label>
+        <label class="appeal__field">
+          <span>{t('appeal.use2')}</span>
+          <input id="appeal-use-2" type="text" placeholder={t('appeal.use.placeholder2')} />
+        </label>
+        <label class="appeal__field">
+          <span>{t('appeal.use3')}</span>
+          <input id="appeal-use-3" type="text" placeholder={t('appeal.use.placeholder3')} />
+        </label>
+        <fieldset class="appeal__fieldset">
+          <legend>{t('appeal.surfaces')}</legend>
+          <div class="appeal__checks">
+            {
+              surfaces.map((surface) => (
+                <label class="appeal__chip">
+                  <input type="checkbox" name="appeal-surface" value={surface.id} />
+                  <span>{t(surface.label)}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <div class="appeal__row">
+          <label class="appeal__field">
+            <span>{t('appeal.plan')}</span>
+            <select id="appeal-plan">
+              <option value="">{t('appeal.plan.unset')}</option>
+              <option value="free">{t('appeal.plan.free')}</option>
+              <option value="pro">{t('appeal.plan.pro')}</option>
+              <option value="max">{t('appeal.plan.max')}</option>
+              <option value="team">{t('appeal.plan.team')}</option>
+              <option value="enterprise">{t('appeal.plan.enterprise')}</option>
+            </select>
+          </label>
+          <label class="appeal__field">
+            <span>{t('appeal.duration')}</span>
+            <input id="appeal-duration" type="text" placeholder={t('appeal.duration.placeholder')} />
+          </label>
+        </div>
+        <label class="appeal__field">
+          <span>{t('appeal.lastAction')}</span>
+          <input id="appeal-last-action" type="text" placeholder={t('appeal.lastAction.placeholder')} />
+        </label>
+        <label class="appeal__checkline">
+          <input id="appeal-personal" type="checkbox" />
+          <span>{t('appeal.personal')}</span>
+        </label>
+        <label class="appeal__field" data-appeal-kyc hidden>
+          <span>{t('appeal.kycDate')}</span>
+          <input id="appeal-kyc-date" type="date" />
+        </label>
+        <label class="appeal__field">
+          <span>{t('appeal.billing')}</span>
+          <input id="appeal-billing" type="text" placeholder={t('appeal.billing.placeholder')} />
+        </label>
+        <div data-appeal-location hidden>
+          <p class="appeal__hint">{t('appeal.location.hint')}</p>
+          <label class="appeal__field">
+            <span>{t('appeal.location')}</span>
+            <textarea
+              id="appeal-location"
+              rows="3"
+              placeholder={t('appeal.location.placeholder')}
+            ></textarea>
+          </label>
+          <label class="appeal__checkline">
+            <input id="appeal-travel" type="checkbox" />
+            <span>{t('appeal.travel')}</span>
+          </label>
+          <label class="appeal__field">
+            <span>{t('appeal.travelNote')}</span>
+            <input id="appeal-travel-note" type="text" placeholder={t('appeal.travelNote.placeholder')} />
+          </label>
+        </div>
+      </section>
+
+      <section class="appeal__card" aria-labelledby="appeal-step-3">
+        <div class="appeal__step-head">
+          <h2 id="appeal-step-3">{t('appeal.step3')}</h2>
+          <div class="appeal__rephrase">
+            <button type="button" class="appeal__btn" data-appeal-rephrase>{t('appeal.rephrase')}</button>
+            <span data-appeal-variant></span>
+          </div>
+        </div>
+        <p class="appeal__hint">{t('appeal.outputHint')}</p>
+        <div class="appeal__box">
+          <div class="appeal__box-head">
+            <label for="appeal-box-1">What do you use your account for?</label>
+            <button type="button" class="appeal__btn appeal__btn--primary" data-appeal-copy="1">
+              {t('appeal.copy')}
+            </button>
+          </div>
+          <textarea id="appeal-box-1" rows="7" readonly dir="ltr"></textarea>
+          <p class="appeal__count" data-appeal-count="1"></p>
+        </div>
+        <div class="appeal__box">
+          <div class="appeal__box-head">
+            <label for="appeal-box-2">Anything else we should know?</label>
+            <button type="button" class="appeal__btn appeal__btn--primary" data-appeal-copy="2">
+              {t('appeal.copy')}
+            </button>
+          </div>
+          <textarea id="appeal-box-2" rows="10" readonly dir="ltr"></textarea>
+          <p class="appeal__count" data-appeal-count="2"></p>
+        </div>
+      </section>
+
+      <section class="appeal__card" aria-labelledby="appeal-step-4">
+        <h2 id="appeal-step-4">{t('appeal.step4')}</h2>
+        <div data-appeal-checks></div>
+        <h3>{t('appeal.checklist.title')}</h3>
+        <ul class="appeal__todo">
+          <li>{t('appeal.checklist.login')}</li>
+          <li>{t('appeal.checklist.english')}</li>
+          <li>{t('appeal.checklist.noDup')}</li>
+          <li>{t('appeal.checklist.noNew')}</li>
+        </ul>
+        <p class="appeal__hint">
+          <a href={sopPath}>{t('appeal.sopLink')}</a>
+        </p>
+        <p class="appeal__disclaimer">{t('appeal.disclaimer')}</p>
+      </section>
+    </form>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<script>
+  import '../scripts/appeal-generator-ui';
+</script>
+
+<style>
+  .appeal {
+    padding-block: 36px 56px;
+  }
+  .breadcrumb {
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+  }
+  .breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-2);
+  }
+  .breadcrumb a {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .appeal-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+    margin: 0 0 10px;
+    line-height: 1.2;
+  }
+  .appeal-hero__lead,
+  .appeal-english,
+  .appeal__hint,
+  .appeal__disclaimer {
+    margin: 0 0 12px;
+    max-width: 72ch;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .appeal-privacy {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+  .appeal__root {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .appeal__card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .appeal__card h2 {
+    margin: 0 0 14px;
+    font-size: 1.12rem;
+  }
+  .appeal__card h3 {
+    margin: 18px 0 8px;
+    font-size: 0.98rem;
+  }
+  .appeal__reasons {
+    display: grid;
+    gap: 10px;
+  }
+  .appeal__reason {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .appeal__reason strong {
+    display: block;
+  }
+  .appeal__reason em {
+    display: block;
+    margin-top: 4px;
+    font-style: normal;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .appeal__warn,
+  .appeal__note {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    line-height: 1.5;
+  }
+  .appeal__warn {
+    border: 1px solid color-mix(in srgb, var(--high) 40%, var(--border));
+    background: color-mix(in srgb, var(--high) 8%, var(--surface));
+  }
+  .appeal__note {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+  .appeal__field,
+  .appeal__fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 12px;
+    min-width: 0;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .appeal__fieldset {
+    border: 0;
+    padding: 0;
+  }
+  .appeal__field input,
+  .appeal__field textarea,
+  .appeal__field select,
+  .appeal__box textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 500;
+  }
+  .appeal__box textarea {
+    font-family: var(--font);
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .appeal__row {
+    display: grid;
+    grid-template-columns: minmax(min(180px, 100%), 1fr) minmax(min(180px, 100%), 1fr);
+    gap: 12px;
+  }
+  .appeal__checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .appeal__chip,
+  .appeal__checkline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 550;
+    color: var(--text);
+  }
+  .appeal__chip {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+  .appeal__checkline {
+    margin: 0 0 12px;
+  }
+  .appeal__step-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+  .appeal__rephrase {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .appeal__box {
+    margin-top: 14px;
+  }
+  .appeal__box-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .appeal__box-head label {
+    font-weight: 700;
+  }
+  .appeal__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .appeal__btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .appeal__count {
+    margin: 6px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted-2);
+  }
+  .appeal__count[data-over='true'] {
+    color: var(--high);
+    font-weight: 650;
+  }
+  .appeal__todo {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  @media (max-width: 640px) {
+    .appeal__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<style is:global>
+  .appeal__check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .appeal__check {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    line-height: 1.45;
+  }
+  .appeal__check--ok {
+    border: 1px solid color-mix(in srgb, var(--low) 40%, var(--border));
+    background: color-mix(in srgb, var(--low) 10%, var(--surface));
+  }
+  .appeal__check--error {
+    border: 1px solid color-mix(in srgb, var(--high) 40%, var(--border));
+    background: color-mix(in srgb, var(--high) 8%, var(--surface));
+  }
+  .appeal__check--warning {
+    border: 1px solid color-mix(in srgb, var(--medium) 40%, var(--border));
+    background: color-mix(in srgb, var(--medium) 10%, var(--surface));
+  }
+</style>

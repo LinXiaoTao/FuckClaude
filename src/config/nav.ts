@@ -45,6 +45,14 @@ export const NAV_ITEMS = [
     footer: false,
   },
   {
+    id: 'appeal',
+    path: '/tools/appeal-generator/',
+    group: 'tools',
+    labelKey: 'nav.appeal',
+    descKey: 'nav.appeal.desc',
+    footer: false,
+  },
+  {
     id: 'guides',
     path: '/guides/',
     group: 'explore',

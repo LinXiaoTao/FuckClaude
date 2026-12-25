@@ -38,6 +38,8 @@ const thinEnDuplicate = bodySource === 'fallback' && lang !== 'en' && lang !== '
 const { html, toc } = prepareArticleHtml(rawHtml, t('guides.tableLabel'));
 const readTime = t('guides.readTime').replace('{n}', String(estimateReadMinutes(rawHtml, lang)));
 const relatedGuides = getRelatedGuides(guide);
+const appealGeneratorPath = localePath(lang, '/tools/appeal-generator/');
+const showAppealCta = slug === 'account-appeal-and-recovery-sop';
 const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
 const currentUrl = new URL(articlePath, site).href;
 const homeUrl = new URL(home, site).href;
@@ -127,6 +129,16 @@ const jsonLdExtra = [
         </p>
         <p class="article__status article__compliance">{t('guides.compliance')}</p>
       </header>
+
+      {
+        showAppealCta && (
+          <aside class="appeal-cta">
+            <h2>{t('guides.appealCta.title')}</h2>
+            <p>{t('guides.appealCta.body')}</p>
+            <a class="appeal-cta__btn" href={appealGeneratorPath}>{t('guides.appealCta.button')}</a>
+          </aside>
+        )
+      }
 
       {
         toc.length >= 3 && (
@@ -233,6 +245,37 @@ const jsonLdExtra = [
     color: #fff;
     border-color: var(--accent);
     text-decoration: none;
+  }
+  .appeal-cta {
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .appeal-cta h2 {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+  }
+  .appeal-cta p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .appeal-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .appeal-cta__btn:hover {
+    background: var(--accent-strong);
+    color: #fff;
   }
   .article__header {
     margin-bottom: 24px;
