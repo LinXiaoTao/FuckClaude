@@ -20,6 +20,8 @@ The China-user scan runs in the browser and is not uploaded. The IP purity score
 - [Site Locale Control extension](https://fuck-claude.vercel.app/extension/): Open-source Chrome extension that aligns timezone, language, Intl locale, fonts, and WebRTC per site. Local only, zero telemetry.
 - [Chinese extension page](https://fuck-claude.vercel.app/zh/extension/): Extension documentation in Simplified Chinese.
 - [MIT-FC 1.0 license](https://fuck-claude.vercel.app/license/): License text generator and README badge for MIT-FC 1.0.
+- [Claude appeal copy generator](https://fuck-claude.vercel.app/tools/appeal-generator/): Local two-box English draft for the official claude.ai/restricted form. Inputs stay in the browser.
+- [Chinese appeal copy generator](https://fuck-claude.vercel.app/zh/tools/appeal-generator/): Same local appeal-copy tool with a Chinese interface. Generated boxes stay English.
 
 ## Guides
 
