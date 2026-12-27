@@ -14,6 +14,7 @@
  */
 import { loadLocaleData } from '../i18n/locale-data-client';
 import { langFromDocument, useTranslations } from '../i18n/ui-client';
+import { STATS_POLL_MS, shouldFetchStats } from '../lib/stats-poll';
 
 type Kind = 'smash' | 'scan';
 /** Mirrors `data-state` on [data-stats]; `loading` lasts until the first snapshot. */
@@ -36,7 +37,6 @@ interface Snapshot {
 const STORAGE_KEY = 'fc:smashes';
 const FLUSH_DELAY_MS = 1500;
 const FLUSH_AT = 30;
-const POLL_MS = 30_000;
 const MAX_FX = 64;
 const MAX_MARKS = 5;
 const STAMP_EVERY = 25;
@@ -84,6 +84,8 @@ let reactionsLoaded = false;
 let streakTimer: number | undefined;
 let streak = 0;
 let lastLine = -1;
+let lastStatsFetchAt = 0;
+let statsFetchInFlight = false;
 const marks: HTMLElement[] = [];
 
 function readYou(): number {
@@ -174,6 +176,9 @@ function applySnapshot(snap: Snapshot) {
 }
 
 async function refresh() {
+  if (statsFetchInFlight) return;
+  statsFetchInFlight = true;
+  lastStatsFetchAt = Date.now();
   try {
     const res = await fetch('/api/stats', { headers: { Accept: 'application/json' } });
     if (res.ok) {
@@ -182,8 +187,23 @@ async function refresh() {
     }
   } catch {
     /* offline: keep what is on screen */
+  } finally {
+    statsFetchInFlight = false;
   }
   if (state === 'loading') setStatsState('off');
+}
+
+function refreshIfDue() {
+  if (
+    !shouldFetchStats({
+      visibilityState: document.visibilityState,
+      lastFetchAt: lastStatsFetchAt,
+      now: Date.now(),
+    })
+  ) {
+    return;
+  }
+  void refresh();
 }
 
 function send(kind: Kind, n: number, keepalive = false) {
@@ -470,15 +490,17 @@ for (const type of ['pointerenter', 'focus', 'touchstart'] as const) {
 window.setTimeout(loadReactions, PRELOAD_DELAY_MS);
 document.addEventListener('fc:scan-complete', onScanComplete);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') flush(true);
+  if (document.visibilityState === 'hidden') {
+    flush(true);
+    return;
+  }
+  refreshIfDue();
 });
 window.addEventListener('pagehide', () => flush(true));
 
 setNum('#stat-you', you);
 if (you > 0) mascotEl?.setAttribute('data-engaged', 'true');
 await refresh();
-window.setInterval(() => {
-  if (document.visibilityState === 'visible') void refresh();
-}, POLL_MS);
+window.setInterval(refreshIfDue, STATS_POLL_MS);
 
 export {};
