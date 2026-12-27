@@ -12,6 +12,9 @@ import { MAX_BATCH, countryOf, readStats, recordStat, type StatKind } from '../.
 
 export const prerender = false;
 
+/** CDN TTL for GET snapshots. Each origin miss costs two Redis HGETALL commands. */
+export const STATS_GET_CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=600';
+
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8' };
 
 function json(body: unknown, status: number, cache: string): Response {
@@ -35,7 +38,7 @@ function clientKeyOf(context: { clientAddress?: string }): string {
 
 export const GET: APIRoute = async () => {
   try {
-    return json(await readStats(), 200, 'public, s-maxage=30, stale-while-revalidate=60');
+    return json(await readStats(), 200, STATS_GET_CACHE_CONTROL);
   } catch {
     return json({ error: 'unavailable' }, 503, 'no-store');
   }

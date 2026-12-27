@@ -22,6 +22,7 @@
     "memorial:check": "tsx scripts/memorial-check.mjs",
     "whoami:check": "tsx scripts/whoami-check.mjs",
     "appeal:check": "tsx --test src/lib/appeal-generator.test.ts",
+    "stats:check": "tsx --test src/lib/stats-poll.test.ts src/pages/api/stats.test.ts",
     "sponsors:check": "tsx scripts/sponsors-check.mjs",
     "env:check": "tsx scripts/env-checks.mjs"
   },
