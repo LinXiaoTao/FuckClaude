@@ -45,7 +45,8 @@ Best regards,
 
 <ol>
   <li>Submit the appeal email above first.</li>
-  <li>Request a refund in the product with Get help &gt; Claude Refund Request. For subscriptions bought through the App Store or Google Play, use that store's refund flow. Keep the "Your receipt from Anthropic" emails.</li>
+  <li><a href="https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan">Request a refund</a> in the product with Get help &gt; Claude Refund Request. For subscriptions bought through the App Store or Google Play, use that store's refund flow. Keep the "Your receipt from Anthropic" emails.</li>
+  <li>Match each receipt to its service dates. Note when access stopped, any credits, and the support reply or pending status. An optional <a href="https://github.com/thkbaldpsychologist/claude-survival-kit/blob/main/skills/claude-chargeback/SKILL.md">community checklist and refund template</a> works without a Claude login. Redact personal and payment details before sharing.</li>
   <li>Treat a bank dispute as a last resort after the refund request. Anthropic has not published how disputes affect an account.</li>
 </ol>
 `,
@@ -95,7 +96,8 @@ Best regards,
 
 <ol>
   <li>优先发送上述英文申诉邮件申请解封。</li>
-  <li>在产品内通过 Get help &gt; Claude Refund Request 申请退款。通过 App Store 或 Google Play 订阅的，使用对应商店的退款流程。保留「Your receipt from Anthropic」邮件。</li>
+  <li>在产品内通过 Get help &gt; Claude Refund Request <a href="https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan">申请退款</a>。通过 App Store 或 Google Play 订阅的，使用对应商店的退款流程。保留「Your receipt from Anthropic」邮件。</li>
+  <li>逐笔核对收据上的服务起止日期，记下停用时间、已退或抵扣的金额，以及客服回复或待处理状态。无法登录 Claude 时，也可以直接查看<a href="https://github.com/thkbaldpsychologist/claude-survival-kit/blob/main/skills/claude-chargeback/SKILL.md">社区整理的材料清单和英文退款模板</a>。分享前请隐去个人和支付信息。</li>
   <li>银行争议是退款申请之后的最后手段。Anthropic 没有公布银行争议对账号的影响。</li>
 </ol>
 `,
