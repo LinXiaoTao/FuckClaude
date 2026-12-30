@@ -570,6 +570,29 @@ const jsonLd = {
         gap: clamp(16px, 4vw, 56px);
         flex-wrap: wrap;
       }
+      /* Desktop: scan column grows, mascot stays compact. */
+      @media (min-width: 721px) {
+        .panel__main {
+          flex-wrap: nowrap;
+          align-items: center;
+          gap: clamp(20px, 3vw, 40px);
+        }
+        .panel__main .gauge {
+          flex: 1 1 340px;
+          width: min(440px, 100%);
+          max-width: 440px;
+        }
+      }
+      /* Phone / narrow: scan block stacks above the mascot. */
+      @media (max-width: 720px) {
+        .panel__main {
+          flex-direction: column;
+          flex-wrap: nowrap;
+        }
+        .panel__main .gauge {
+          order: -1;
+        }
+      }
       .gauge {
         display: flex;
         flex-direction: column;
@@ -755,6 +778,27 @@ const jsonLd = {
       .scan-btn svg {
         width: 18px;
         height: 18px;
+      }
+      /* Desktop scan block: larger ring, score, and button after the base sizes. */
+      @media (min-width: 721px) {
+        .gauge__ring {
+          width: 272px;
+          height: 272px;
+        }
+        .gauge__num {
+          font-size: 4.4rem;
+        }
+        .gauge__outof {
+          font-size: 1rem;
+        }
+        .risk-badge {
+          margin-top: 20px;
+          font-size: 1.02rem;
+        }
+        .scan-btn {
+          padding: 16px 44px;
+          font-size: 1.14rem;
+        }
       }
 
       /* ---------- sections ---------- */
@@ -1315,6 +1359,10 @@ const jsonLd = {
         .scan-btn,
         .scan-save {
           width: 100%;
+        }
+        .panel__main .gauge {
+          width: 100%;
+          max-width: 100%;
         }
       }
 
