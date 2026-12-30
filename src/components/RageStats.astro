@@ -57,6 +57,11 @@ const t = useTranslations(lang);
   .stats[data-kind='scan'][data-state='off'] {
     display: none;
   }
+  @media (min-width: 721px) {
+    .stats[data-kind='scan'] {
+      width: min(320px, 100%);
+    }
+  }
   .stats[data-state='off'] .stat--global {
     display: none;
   }
