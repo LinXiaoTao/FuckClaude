@@ -1,5 +1,5 @@
 export default {
-  "Claude Ban Reasons, Appeals, and a Short Safety Checklist": "أساسيات تجنّب حظر Claude: قائمة تحقق سريعة للسلامة",
+  "How to avoid a Claude ban: what gets you banned": "كيف تتجنب حظر Claude: ما الذي يؤدي إلى الحظر",
   "Official Anthropic ban reasons and appeal routes, plus a short checklist for account and payment consistency, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.": "أولًا أسباب الحظر الرسمية ومسارات الاستئناف، ثم قائمة مختصرة للبقاء ضمن سياسات Anthropic: بيانات حساب ودفع متسقة، نظافة البيئة، حدود معدل API وأنماط الاستخدام، مع روابط إلى الأدلة التفصيلية.",
   "Anthropic: Supported Regions Policy": "Anthropic: سياسة المناطق المدعومة",
   "Claude Help Center: Safeguards warnings and appeals": "مركز مساعدة Claude: تحذيرات Safeguards والاستئناف",

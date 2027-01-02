@@ -1,4 +1,10 @@
 export const content = `
+<ul>
+  <li><strong>Qué provoca el bloqueo:</strong> el Centro de ayuda de Anthropic enumera violaciones repetidas de la política de uso, la creación de una cuenta desde una ubicación no admitida y violaciones de los términos de servicio.</li>
+  <li><strong>Por qué puede bloquearte Claude:</strong> esas mismas tres razones oficiales. China continental, Hong Kong y Macao no figuran en la lista de regiones admitidas.</li>
+  <li><strong>Cómo apelar:</strong> inicia sesión en claude.ai con la cuenta bloqueada. Las advertencias de API van a usersafety@anthropic.com.</li>
+  <li><strong>Qué no hace esta lista:</strong> los puntos fuera de la sección oficial son observaciones de la comunidad. Ninguno convierte una cuenta no elegible en elegible.</li>
+</ul>
 <p>Esta lista de verificación comienza con lo que Anthropic declara oficialmente y luego enumera las prácticas que con más frecuencia aparecen en informes de la comunidad y en análisis públicos de ingeniería inversa. Los puntos fuera de la sección oficial son observaciones, no reglas documentadas, y ninguno de ellos convierte una cuenta no elegible en elegible. Cada sección enlaza a una guía más detallada.</p>
 
 <h2>Reglas oficiales primero</h2>

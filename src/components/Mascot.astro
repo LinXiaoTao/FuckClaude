@@ -26,18 +26,18 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const STATES = [
-  { id: 'doze', src: '/mascot/ceo-doze.webp', width: 377, height: 640 },
-  { id: 'search', src: '/mascot/ceo-search.webp', width: 595, height: 640 },
-  { id: 'low', src: '/mascot/ceo-happy.webp', width: 501, height: 640 },
-  { id: 'medium', src: '/mascot/ceo-suspect.webp', width: 434, height: 640 },
-  { id: 'high', src: '/mascot/ceo-gun.webp', width: 568, height: 640 },
-];
+  { id: 'doze', src: '/mascot/ceo-doze.webp', width: 377, height: 640, altKey: 'mascot.alt.doze' },
+  { id: 'search', src: '/mascot/ceo-search.webp', width: 595, height: 640, altKey: 'mascot.alt.search' },
+  { id: 'low', src: '/mascot/ceo-happy.webp', width: 501, height: 640, altKey: 'mascot.alt.low' },
+  { id: 'medium', src: '/mascot/ceo-suspect.webp', width: 434, height: 640, altKey: 'mascot.alt.medium' },
+  { id: 'high', src: '/mascot/ceo-gun.webp', width: 568, height: 640, altKey: 'mascot.alt.high' },
+] as const;
 
 const REACTIONS = [
-  { level: 1, src: '/mascot/ceo-hit-1.webp', width: 427, height: 640 },
-  { level: 2, src: '/mascot/ceo-hit-2.webp', width: 404, height: 640 },
-  { level: 3, src: '/mascot/ceo-hit-3.webp', width: 409, height: 640 },
-];
+  { level: 1, src: '/mascot/ceo-hit-1.webp', width: 427, height: 640, altKey: 'mascot.alt.hit1' },
+  { level: 2, src: '/mascot/ceo-hit-2.webp', width: 404, height: 640, altKey: 'mascot.alt.hit2' },
+  { level: 3, src: '/mascot/ceo-hit-3.webp', width: 409, height: 640, altKey: 'mascot.alt.hit3' },
+] as const;
 ---
 
 <div class="mascot" id="mascot" data-state="doze" data-hurt="0" data-react="0" data-engaged="false">
@@ -54,7 +54,7 @@ const REACTIONS = [
                 src={s.src}
                 width={s.width}
                 height={s.height}
-                alt=""
+                alt={t(s.altKey)}
                 decoding="async"
                 draggable="false"
               />
@@ -65,7 +65,7 @@ const REACTIONS = [
                 data-src={s.src}
                 width={s.width}
                 height={s.height}
-                alt=""
+                alt={t(s.altKey)}
                 decoding="async"
                 draggable="false"
               />
@@ -80,7 +80,7 @@ const REACTIONS = [
               data-src={r.src}
               width={r.width}
               height={r.height}
-              alt=""
+              alt={t(r.altKey)}
               decoding="async"
               draggable="false"
             />
