@@ -1,5 +1,11 @@
 export const antiban_essentials_content = {
   en: `
+<ul>
+  <li><strong>What gets you banned:</strong> Anthropic's Help Center lists repeated Usage Policy violations, creating an account from an unsupported location, and Terms of Service violations.</li>
+  <li><strong>What Claude can ban you for:</strong> those same three official reasons. Mainland China, Hong Kong, and Macau are not on the Supported Regions list.</li>
+  <li><strong>How to appeal:</strong> sign in at claude.ai with the banned account. API warnings go to usersafety@anthropic.com.</li>
+  <li><strong>What this page does not do:</strong> points outside the official section are community observations. None of them make an ineligible account eligible.</li>
+</ul>
 <p>This checklist starts with what Anthropic states officially, then lists the practices most often cited in community reports and public reverse-engineering. Items outside the official section are observations, not documented rules, and none of them make an ineligible account eligible. Each section links to a deeper guide.</p>
 
 <h2>Official Rules First</h2>
@@ -62,6 +68,12 @@ export const antiban_essentials_content = {
 <p>Run the <a href="/">Fuck Claude detector</a> on the same browser profile you use for Claude. Score above 60? Fix timezone and language before touching payment or API settings. Score below 30 but still banned? The scan cannot see your account region, IP reputation, payment method, or usage pattern, so check those next. An account created from an unsupported location can be disabled regardless of the browser score.</p>
 `,
   zh: `
+<ul>
+  <li><strong>什么会被封：</strong>Anthropic 帮助中心列出三类：反复违反使用政策、从不受支持的地区创建账户、违反服务条款。</li>
+  <li><strong>Claude 会因什么封号：</strong>就是上面这三类官方原因。中国大陆、香港、澳门不在支持地区名单内。</li>
+  <li><strong>怎么申诉：</strong>用被封账号登录 claude.ai。API 警告发到 usersafety@anthropic.com。</li>
+  <li><strong>这份清单做不到什么：</strong>官方规则之外的内容是社区观察，不能让不符合资格的账号变得符合资格。</li>
+</ul>
 <p>这份清单先列出 Anthropic 官方公布的规则，再列出社区反馈和公开逆向分析中最常被提到的做法。官方规则之外的内容是观察，不是文档化的规则，也不能让不符合资格的账号变得符合资格。每个板块都链接到更详细的指南。</p>
 
 <h2>官方规则先看</h2>

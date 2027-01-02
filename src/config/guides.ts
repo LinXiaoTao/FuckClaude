@@ -165,17 +165,17 @@ export const GUIDES: GuideArticle[] = [
     slug: 'antiban-essentials',
     category: 'account',
     title: {
-      en: 'Claude Ban Reasons, Appeals, and a Short Safety Checklist',
-      zh: 'Claude 封号原因、申诉路径和检查清单',
+      en: 'How to avoid a Claude ban: what gets you banned',
+      zh: '怎样避免 Claude 封号：哪些行为会被封',
     },
     summary: {
       en: 'Official Anthropic ban reasons and appeal routes, plus a short checklist for account and payment consistency, environment hygiene, API rate limits, and usage patterns, with links to the in-depth guides.',
       zh: '先列出官方封禁原因与申诉渠道，再给出简明检查清单：账号与支付信息一致、环境卫生、API 速率限制与使用模式，并链到深度指南。',
     },
-    seoTitle: 'How to Avoid Claude Ban: Reasons, Appeals & Checklist (2026)',
+    seoTitle: 'How to Avoid a Claude Ban (2027): What Gets You Banned',
     seoDescription:
       'Why Claude accounts get banned and how to avoid suspension. Official Anthropic ban reasons, appeal links, plus a quick IP, payment & browser checklist.',
-    seoTitleZh: 'Claude 防封指南：封号原因、申诉路径与检查清单 | Fuck Claude',
+    seoTitleZh: '怎样避免 Claude 封号（2027）：封号原因与检查清单 | Fuck Claude',
     seoDescriptionZh:
       '汇总 Anthropic 官方封号原因与申诉渠道，附账号支付一致性、环境卫生与 API 速率检查清单，助你快速排查封禁风险。',
     seoKeywords:
@@ -492,7 +492,7 @@ export const GUIDES: GuideArticle[] = [
       en: 'Which payment methods Claude accepts, how card type and billing address affect approval, what the official decline checklist says, and how to avoid unreliable card sellers.',
       zh: 'Claude 接受哪些支付方式，卡类型与账单地址如何影响扣款，官方的扣款失败排查清单，以及如何避开不可靠的卡商。',
     },
-    seoTitle: 'Claude Payment Methods & Card Decline Fixes (2026)',
+    seoTitle: 'Claude Payment Methods & Card Decline Fixes (2027)',
     seoDescription:
       'Which payment methods Claude accepts, why cards get declined, the official Anthropic billing checklist, and how to avoid risky prepaid card sellers.',
     seoTitleZh: 'Claude 支付方式与扣款失败排查指南 | Fuck Claude',

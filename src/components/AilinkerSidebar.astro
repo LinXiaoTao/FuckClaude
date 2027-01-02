@@ -34,7 +34,7 @@ const brandName = lang === 'zh' ? sponsor.name : 'AI LINKER';
       src="/sponsors/ailinker-sidebar.svg"
       width="320"
       height="180"
-      alt=""
+      alt={`${brandName} banner`}
       loading="lazy"
       decoding="async"
     />
@@ -44,7 +44,7 @@ const brandName = lang === 'zh' ? sponsor.name : 'AI LINKER';
         src={sponsor.logo}
         width={sponsor.logoWidth}
         height={sponsor.logoHeight}
-        alt=""
+        alt={`${brandName} logo`}
       />
       <span class="ailinker-side__name">{brandName}</span>
     </span>
