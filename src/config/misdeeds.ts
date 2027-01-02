@@ -277,23 +277,6 @@ export const MISDEEDS: readonly Misdeed[] = [
       'https://venturebeat.com/technology/anthropic-cracks-down-on-unauthorized-claude-usage-by-third-party-harnesses',
   },
   {
-    id: 'openai-cutoff',
-    date: { en: '2025-08', zh: '2025-08' },
-    year: '2025',
-    category: 'access',
-    china: false,
-    title: {
-      en: 'Cut off OpenAI’s access to Claude',
-      zh: '切断 OpenAI 的 Claude 访问',
-    },
-    body: {
-      en: 'Anthropic said OpenAI’s use of its coding tools violated the terms.',
-      zh: 'Anthropic 称 OpenAI 使用其编程工具违反了条款。',
-    },
-    sourceName: 'Business of GTM',
-    sourceUrl: 'https://businessofgtm.com/articles/anthropic-next-opus-pretraining-research-block',
-  },
-  {
     id: 'sales-restriction',
     date: { en: '2025-09-04', zh: '2025-09-04' },
     year: '2025',
@@ -310,6 +293,23 @@ export const MISDEEDS: readonly Misdeed[] = [
     sourceName: 'AI Chat Daily',
     sourceUrl:
       'https://www.aichatdaily.com/ai-security/anthropic-claude-region-rules-take-effect-barring-china-controlled',
+  },
+  {
+    id: 'openai-cutoff',
+    date: { en: '2025-08', zh: '2025-08' },
+    year: '2025',
+    category: 'access',
+    china: false,
+    title: {
+      en: 'Cut off OpenAI’s access to Claude',
+      zh: '切断 OpenAI 的 Claude 访问',
+    },
+    body: {
+      en: 'Anthropic said OpenAI’s use of its coding tools violated the terms.',
+      zh: 'Anthropic 称 OpenAI 使用其编程工具违反了条款。',
+    },
+    sourceName: 'Business of GTM',
+    sourceUrl: 'https://businessofgtm.com/articles/anthropic-next-opus-pretraining-research-block',
   },
 ];
 
