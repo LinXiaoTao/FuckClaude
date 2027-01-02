@@ -629,6 +629,26 @@ export const ui = {
 
     'nav.memorial': 'Claude memorial',
     'nav.memorial.desc': 'Self-reported wall of banned Claude accounts.',
+    'nav.misdeeds': 'Misdeeds',
+    'nav.misdeeds.desc': 'A sourced timeline of disputed Claude actions.',
+    'misdeeds.meta.title': 'Claude Misdeeds',
+    'misdeeds.meta.description':
+      'A reverse-chronological record of Anthropic actions on Claude that were unfriendly to users or disputed. Each entry links a public source.',
+    'misdeeds.title': 'Claude Misdeeds',
+    'misdeeds.lead':
+      'Written down one by one. This page collects things Anthropic did with Claude that were unfriendly to users or disputed. Each entry cites a public source and is listed newest first.',
+    'misdeeds.folder': 'Case file · CLAUDE MISDEEDS',
+    'misdeeds.stat.events': 'Events recorded',
+    'misdeeds.stat.latest': 'Latest entry',
+    'misdeeds.stat.china': 'Involving China users',
+    'misdeeds.filter.label': 'Filter entries',
+    'misdeeds.filter.all': 'All',
+    'misdeeds.filter.china': 'Involving China',
+    'misdeeds.latest': 'Latest entry',
+    'misdeeds.chinaTag': 'Involving China',
+    'misdeeds.source': 'Source',
+    'misdeeds.note':
+      'This page compiles public reporting and official statements. It is not a legal conclusion about any party. Entries involving litigation note that the case is still in court.',
     'memorial.meta.title': 'Banned Claude account memorial',
     'memorial.meta.description':
       'A self-reported wall of banned Claude accounts with survival-day statistics. Entries are not verified by Anthropic.',
@@ -1427,6 +1447,26 @@ export const ui = {
 
     'nav.memorial': 'Claude 纪念碑',
     'nav.memorial.desc': '用户自报的 Claude 封号账户纪念墙。',
+    'nav.misdeeds': '恶行录',
+    'nav.misdeeds.desc': '按时间整理、附公开来源的 Claude 争议记录。',
+    'misdeeds.meta.title': 'Claude 恶行录',
+    'misdeeds.meta.description':
+      '按时间倒序收录 Anthropic 在 Claude 上做过的、对用户不友好或有争议的事，每条都附公开来源。',
+    'misdeeds.title': 'Claude 恶行录',
+    'misdeeds.lead':
+      '一件一件记下来。这里收录 Anthropic 在 Claude 上做过的、对用户不友好或有争议的事。每条都附公开来源，按时间倒序排列。',
+    'misdeeds.folder': '案卷 · CLAUDE MISDEEDS',
+    'misdeeds.stat.events': '收录事件',
+    'misdeeds.stat.latest': '最近一条',
+    'misdeeds.stat.china': '涉及中国用户',
+    'misdeeds.filter.label': '筛选条目',
+    'misdeeds.filter.all': '全部',
+    'misdeeds.filter.china': '涉及中国',
+    'misdeeds.latest': '最新一条',
+    'misdeeds.chinaTag': '涉及中国',
+    'misdeeds.source': '来源',
+    'misdeeds.note':
+      '本页整理公开报道与官方说明，不代表对任何一方的法律结论；涉及诉讼的条目会注明案件仍在审理中。',
     'memorial.meta.title': 'Claude 封号账户纪念墙',
     'memorial.meta.description':
       '由用户自报提交的 Claude 封号账户纪念墙与存活天数统计。条目未经 Anthropic 核实。',

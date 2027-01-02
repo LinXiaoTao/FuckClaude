@@ -16,6 +16,7 @@ const CONFIG_FILES = [
   'src/config/signals.ts',
   'src/config/sponsors.ts',
   'src/config/site.ts',
+  'src/config/misdeeds.ts',
   'src/i18n/api-messages.ts',
   'src/server/ip-purity.ts',
 ];

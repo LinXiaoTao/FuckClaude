@@ -1,0 +1,578 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import Footer from './Footer.astro';
+import I18nNotice from './I18nNotice.astro';
+import {
+  MISDEEDS,
+  MISDEED_CATEGORY_ICON,
+  MISDEED_CATEGORY_LABEL,
+  misdeedCaseNo,
+} from '../config/misdeeds';
+import { localePath, type Lang } from '../i18n/locales';
+import { localize, translationNoticeApplies, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  filter?: 'all' | 'china';
+}
+
+const { lang, filter = 'all' } = Astro.props;
+const t = useTranslations(lang);
+const home = localePath(lang, '/');
+const allPath = localePath(lang, '/misdeeds/');
+const chinaPath = localePath(lang, '/misdeeds/china/');
+const path = filter === 'china' ? chinaPath : allPath;
+const showNotice = translationNoticeApplies(lang, 'fallback');
+
+const site = Astro.site ?? new URL('https://fuck-claude.vercel.app');
+const currentUrl = new URL(path, site).href;
+const homeUrl = new URL(home, site).href;
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: t('misdeeds.title'), item: currentUrl },
+  ],
+};
+
+const total = MISDEEDS.length;
+const chinaCount = MISDEEDS.filter((item) => item.china).length;
+const latest = MISDEEDS[0];
+const latestDate = localize(latest.date, lang);
+
+const indexed = MISDEEDS.map((item, index) => ({
+  item,
+  index,
+  caseNo: misdeedCaseNo(index, total),
+}));
+
+const timeline =
+  filter === 'china'
+    ? indexed.filter((row) => row.item.china)
+    : indexed.slice(1);
+
+const featured = filter === 'all' ? indexed[0] : null;
+
+function featuredParts(date: string): { big: string; year: string } | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match) return null;
+  return { big: `${match[2]}·${match[3]}`, year: match[1] };
+}
+
+const featuredDate = featured ? featuredParts(localize(featured.item.date, lang)) : null;
+
+const titleText = t('misdeeds.title');
+const titleLead = titleText.startsWith('Claude ') ? 'Claude ' : '';
+const titleAccent = titleLead ? titleText.slice(titleLead.length) : titleText;
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${t('misdeeds.meta.title')} | Fuck Claude`}
+  description={t('misdeeds.meta.description')}
+  omitFaq
+  jsonLdExtra={breadcrumbJsonLd}
+>
+  <SiteHeader lang={lang} current="misdeeds" />
+
+  <main class="wrap md-page">
+    {showNotice && <I18nNotice lang={lang} />}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={home}>{t('nav.home')}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{t('misdeeds.title')}</li>
+      </ol>
+    </nav>
+
+    <section class="md-hero">
+      <span class="md-hero__folder">{t('misdeeds.folder')}</span>
+      <div class="md-hero__main">
+        <h1>
+          {titleLead}<em>{titleAccent}</em>
+        </h1>
+        <p class="md-hero__lead">{t('misdeeds.lead')}</p>
+        <div class="md-hero__nums">
+          <div class="md-num">
+            <b>{total}</b>
+            <span>{t('misdeeds.stat.events')}</span>
+          </div>
+          <div class="md-num">
+            <b>{latestDate}</b>
+            <span>{t('misdeeds.stat.latest')}</span>
+          </div>
+          <div class="md-num md-num--hot">
+            <b>{chinaCount}</b>
+            <span>{t('misdeeds.stat.china')}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="md-filter" aria-label={t('misdeeds.filter.label')}>
+      <a class:list={['md-filter__btn', { 'is-on': filter === 'all' }]} href={allPath} aria-current={filter === 'all' ? 'page' : undefined}>
+        {t('misdeeds.filter.all')} <b>{total}</b>
+      </a>
+      <a class:list={['md-filter__btn', { 'is-on': filter === 'china' }]} href={chinaPath} aria-current={filter === 'china' ? 'page' : undefined}>
+        {t('misdeeds.filter.china')} <b>{chinaCount}</b>
+      </a>
+    </nav>
+
+    {
+      featured && (
+        <section class="md-feat" data-misdeed={featured.item.id}>
+          <span class="md-feat__label">{t('misdeeds.latest')}</span>
+          <div class="md-feat__date">
+            {featuredDate ? (
+              <>
+                <b>{featuredDate.big}</b>
+                <span>{featuredDate.year}</span>
+              </>
+            ) : (
+              <b>{localize(featured.item.date, lang)}</b>
+            )}
+          </div>
+          <div>
+            <span class="md-chip">
+              {MISDEED_CATEGORY_ICON[featured.item.category]}{' '}
+              {localize(MISDEED_CATEGORY_LABEL[featured.item.category], lang)}
+            </span>
+            <h2>{localize(featured.item.title, lang)}</h2>
+            <p>{localize(featured.item.body, lang)}</p>
+            {featured.item.sourceUrl ? (
+              <a class="md-src" href={featured.item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {t('misdeeds.source')}: {featured.item.sourceName} ↗
+              </a>
+            ) : (
+              <span class="md-src">
+                {t('misdeeds.source')}: {featured.item.sourceName}
+              </span>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="md-tl">
+      {
+        timeline.map((row, visibleIndex) => {
+          const prev = timeline[visibleIndex - 1];
+          const showYear = !prev || prev.item.year !== row.item.year;
+          const right = visibleIndex % 2 === 1;
+          const category = localize(MISDEED_CATEGORY_LABEL[row.item.category], lang);
+          return (
+            <>
+              {showYear && (
+                <div class="md-year">
+                  <span>{row.item.year}</span>
+                </div>
+              )}
+              <div class:list={['md-row', { 'md-row--r': right }]} data-misdeed={row.item.id}>
+                <span class="md-pin" aria-hidden="true">
+                  {MISDEED_CATEGORY_ICON[row.item.category]}
+                </span>
+                <span class="md-no">#{row.caseNo}</span>
+                <article class="md-card">
+                  <div class="md-meta">
+                    <span class="md-date">{localize(row.item.date, lang)}</span>
+                    <span class="md-chip">{category}</span>
+                    {row.item.china && <span class="md-cn">{t('misdeeds.chinaTag')}</span>}
+                  </div>
+                  <h3>{localize(row.item.title, lang)}</h3>
+                  <p>{localize(row.item.body, lang)}</p>
+                  {row.item.sourceUrl ? (
+                    <a class="md-src" href={row.item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      {t('misdeeds.source')}: {row.item.sourceName} ↗
+                    </a>
+                  ) : (
+                    <span class="md-src">
+                      {t('misdeeds.source')}: {row.item.sourceName}
+                    </span>
+                  )}
+                </article>
+              </div>
+            </>
+          );
+        })
+      }
+    </div>
+
+    <p class="md-note">{t('misdeeds.note')}</p>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
+
+<style>
+  .md-page {
+    padding-bottom: 48px;
+  }
+  .breadcrumb {
+    margin: 26px 0 12px;
+    font-size: 0.86rem;
+  }
+  .breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-2);
+  }
+  .breadcrumb a {
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .md-hero {
+    position: relative;
+    margin: 28px 0 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .md-hero__folder {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 28px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    padding: 6px 16px 7px;
+    border-radius: 0 0 10px 10px;
+  }
+  .md-hero__main {
+    padding: 52px 36px 30px;
+  }
+  .md-hero h1 {
+    font-family: var(--serif);
+    margin: 0 0 10px;
+    font-size: clamp(2.2rem, 4.4vw, 3rem);
+    line-height: 1.15;
+  }
+  .md-hero h1 em {
+    font-style: normal;
+    color: var(--accent-strong);
+  }
+  .md-hero__lead {
+    max-width: 62ch;
+    color: var(--muted);
+    margin: 0 0 22px;
+    line-height: 1.6;
+    font-size: 1.02rem;
+  }
+  .md-hero__nums {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .md-num {
+    background: var(--bg-soft);
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 10px 16px;
+    min-width: 120px;
+  }
+  .md-num b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .md-num span {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .md-num--hot b {
+    color: var(--high);
+  }
+  .md-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 22px;
+  }
+  .md-filter__btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .md-filter__btn b {
+    font-family: var(--mono);
+    margin-inline-start: 4px;
+  }
+  .md-filter__btn.is-on {
+    border-color: var(--accent);
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  }
+  .md-feat {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 22px;
+    background: linear-gradient(135deg, #fff 60%, #fbeee6);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    padding: 24px 26px;
+    margin: 0 0 30px;
+  }
+  .md-feat__label {
+    position: absolute;
+    top: -12px;
+    inset-inline-start: 22px;
+    background: var(--high);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  .md-feat__date {
+    border-inline-end: 1px dashed var(--border-strong);
+    padding-inline-end: 18px;
+  }
+  .md-feat__date b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--accent-strong);
+  }
+  .md-feat__date span {
+    display: block;
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+  .md-feat h2 {
+    font-family: var(--serif);
+    margin: 6px 0 8px;
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
+  .md-feat p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .md-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-weight: 600;
+  }
+  .md-src {
+    font-size: 0.86rem;
+    color: var(--accent-strong);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a.md-src:hover {
+    text-decoration: underline;
+  }
+  .md-tl {
+    position: relative;
+    padding: 0;
+  }
+  .md-tl::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-strong);
+    transform: translateX(-1px);
+  }
+  .md-year {
+    position: relative;
+    text-align: center;
+    margin: 6px 0 22px;
+  }
+  .md-year span {
+    position: relative;
+    display: inline-block;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 4px 18px;
+    border-radius: 999px;
+  }
+  .md-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-bottom: 18px;
+  }
+  .md-row .md-card {
+    grid-column: 1;
+  }
+  .md-row--r .md-card {
+    grid-column: 2;
+  }
+  .md-pin {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    transform: translate(-50%, 0);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    z-index: 2;
+    box-shadow: var(--shadow-sm);
+  }
+  .md-no {
+    position: absolute;
+    top: 26px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .md-row .md-no {
+    left: calc(50% + 30px);
+  }
+  .md-row--r .md-no {
+    left: auto;
+    right: calc(50% + 30px);
+  }
+  .md-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius);
+    padding: 16px 20px 15px;
+    overflow-wrap: anywhere;
+  }
+  .md-row .md-card::after,
+  .md-row--r .md-card::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    width: 26px;
+    border-top: 2px dashed var(--border-strong);
+  }
+  .md-row .md-card::after {
+    right: -28px;
+  }
+  .md-row--r .md-card::after {
+    left: -28px;
+  }
+  .md-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .md-date {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .md-card h3 {
+    font-family: var(--serif);
+    margin: 0 0 6px;
+    font-size: 1.14rem;
+    line-height: 1.35;
+  }
+  .md-card p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+  .md-cn {
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--high) 35%, transparent);
+    color: var(--high);
+    font-weight: 600;
+  }
+  .md-note {
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 12px;
+    margin: 26px 0 0;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 760px) {
+    .md-hero__main {
+      padding: 52px 18px 22px;
+    }
+    .md-feat {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 28px 18px 18px;
+    }
+    .md-feat__date {
+      border-inline-end: 0;
+      padding-inline-end: 0;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 10px;
+    }
+    .md-tl::before {
+      left: 18px;
+    }
+    .md-row,
+    .md-row--r {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-inline-start: 52px;
+    }
+    .md-row .md-card,
+    .md-row--r .md-card {
+      grid-column: 1;
+    }
+    .md-pin {
+      left: 18px;
+    }
+    .md-row .md-no,
+    .md-row--r .md-no {
+      position: static;
+      display: block;
+      margin: 0 0 6px;
+    }
+    .md-row .md-card::after,
+    .md-row--r .md-card::after {
+      display: none;
+    }
+  }
+</style>
