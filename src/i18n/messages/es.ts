@@ -177,10 +177,6 @@ export default {
     'Un escritorio comunitario independiente en máquina virtual para comprobaciones de red, zona horaria y aislamiento.',
   'tools.cageCta': 'Ver proyecto',
   'tools.cageNote': 'No es un proyecto oficial y no garantiza que una cuenta permanezca sin restricciones.',
-  'hero.point.scan':
-    'Esta comprobación mira la zona horaria del navegador, el idioma, las fuentes chinas y el locale Intl para ver si Claude Code te trataría como usuario de China.',
-  'hero.point.local': 'El escaneo se queda en el navegador. La puntuación de usuario de China no se sube.',
-  'hero.point.ip': 'La pureza de IP es una comprobación aparte y no se suma a esta puntuación.',
   'rage.aria': 'Golpear a la mascota del control de riesgos',
   'mascot.alt.doze': 'Mascota de control de riesgos de dibujos, dormida, con chaqueta de barras y estrellas',
   'mascot.alt.search': 'Mascota de control de riesgos de dibujos mirando por una lupa',

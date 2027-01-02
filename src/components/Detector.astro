@@ -61,16 +61,6 @@ const apiExamples = [
 
     <h1>{t('hero.title')}</h1>
 
-    {
-      lang === 'zh' && (
-        <ul class="hero__points">
-          <li>{t('hero.point.scan')}</li>
-          <li>{t('hero.point.local')}</li>
-          <li>{t('hero.point.ip')}</li>
-        </ul>
-      )
-    }
-
     <div class="panel">
       <div class="panel__main">
         <Mascot lang={lang} />
@@ -364,18 +354,6 @@ const apiExamples = [
 </script>
 
 <style>
-  .hero__points {
-    margin: 16px auto 0;
-    max-width: 40rem;
-    padding-inline-start: 1.2em;
-    text-align: start;
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-  .hero__points li {
-    margin: 0.35em 0;
-  }
   .privacy__link {
     margin-top: 8px;
   }
