@@ -155,23 +155,6 @@ export const MISDEEDS: readonly Misdeed[] = [
     sourceUrl: 'https://www.fuel.ventures/news/claude-users-criticise-anthropic-2026',
   },
   {
-    id: 'openai-cutoff',
-    date: { en: '2026-08', zh: '2026-08' },
-    year: '2026',
-    category: 'access',
-    china: false,
-    title: {
-      en: 'Cut off OpenAI’s access to Claude',
-      zh: '切断 OpenAI 的 Claude 访问',
-    },
-    body: {
-      en: 'Anthropic said OpenAI’s use of its coding tools violated the terms.',
-      zh: 'Anthropic 称 OpenAI 使用其编程工具违反了条款。',
-    },
-    sourceName: 'Business of GTM',
-    sourceUrl: 'https://businessofgtm.com/articles/anthropic-next-opus-pretraining-research-block',
-  },
-  {
     id: 'claude-code-markers',
     date: { en: '2026-06-30', zh: '2026-06-30' },
     year: '2026',
@@ -254,8 +237,8 @@ export const MISDEEDS: readonly Misdeed[] = [
       en: 'Anthropic admitted three engineering changes made performance worse, including lowering the default reasoning effort.',
       zh: 'Anthropic 承认三次工程改动让表现变差，包括调低默认推理强度。',
     },
-    sourceName: 'WebProNews',
-    sourceUrl: null,
+    sourceName: 'Anthropic',
+    sourceUrl: 'https://www.anthropic.com/research/april-23-postmortem',
   },
   {
     id: 'source-leak',
@@ -292,6 +275,23 @@ export const MISDEEDS: readonly Misdeed[] = [
     sourceName: 'VentureBeat',
     sourceUrl:
       'https://venturebeat.com/technology/anthropic-cracks-down-on-unauthorized-claude-usage-by-third-party-harnesses',
+  },
+  {
+    id: 'openai-cutoff',
+    date: { en: '2025-08', zh: '2025-08' },
+    year: '2025',
+    category: 'access',
+    china: false,
+    title: {
+      en: 'Cut off OpenAI’s access to Claude',
+      zh: '切断 OpenAI 的 Claude 访问',
+    },
+    body: {
+      en: 'Anthropic said OpenAI’s use of its coding tools violated the terms.',
+      zh: 'Anthropic 称 OpenAI 使用其编程工具违反了条款。',
+    },
+    sourceName: 'Business of GTM',
+    sourceUrl: 'https://businessofgtm.com/articles/anthropic-next-opus-pretraining-research-block',
   },
   {
     id: 'sales-restriction',
