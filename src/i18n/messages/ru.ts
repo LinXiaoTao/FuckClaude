@@ -512,6 +512,26 @@ export default {
   'nav.whoami.desc': 'Что этот сайт может прочитать о вашем визите.',
   'nav.memorial': 'Мемориал Claude',
   'nav.memorial.desc': 'Стена самоотчётов о забаненных аккаунтах Claude.',
+  'nav.misdeeds': 'Проступки',
+  'nav.misdeeds.desc': 'Хронология спорных действий вокруг Claude, с открытыми источниками.',
+  'misdeeds.meta.title': 'Проступки Claude',
+  'misdeeds.meta.description':
+    'Записи в обратном хронологическом порядке о действиях Anthropic вокруг Claude, которые были недружелюбны к пользователям или вызвали споры. У каждой записи есть открытый источник.',
+  'misdeeds.title': 'Проступки Claude',
+  'misdeeds.lead':
+    'Записываем по одному. Здесь собрано то, что Anthropic сделала с Claude и что было недружелюбно к пользователям или вызвало споры. У каждой записи есть открытый источник, порядок — от новых к старым.',
+  'misdeeds.folder': 'Дело · CLAUDE MISDEEDS',
+  'misdeeds.stat.events': 'Записей',
+  'misdeeds.stat.latest': 'Последняя запись',
+  'misdeeds.stat.china': 'Касается пользователей из Китая',
+  'misdeeds.filter.label': 'Фильтр записей',
+  'misdeeds.filter.all': 'Все',
+  'misdeeds.filter.china': 'Касается Китая',
+  'misdeeds.latest': 'Последняя запись',
+  'misdeeds.chinaTag': 'Касается Китая',
+  'misdeeds.source': 'Источник',
+  'misdeeds.note':
+    'Страница собирает открытые публикации и официальные разъяснения и не является юридическим выводом в пользу какой-либо стороны. В записях о судебных делах указано, что дело ещё рассматривается.',
 
   'whoami.meta.title': 'Отпечаток браузера и тест утечки WebRTC | Fuck Claude',
   'whoami.meta.description':

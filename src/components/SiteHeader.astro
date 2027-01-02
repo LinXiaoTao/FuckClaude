@@ -7,7 +7,7 @@ import SocialLinks from './SocialLinks.astro';
 
 interface Props {
   lang: Lang;
-  current?: NavItemId;
+  current?: NavItemId | 'misdeeds';
 }
 
 const { lang, current } = Astro.props;
@@ -75,6 +75,17 @@ function groupIsCurrent(items: typeof NAV_ITEMS): boolean {
             </details>
           ))
         }
+        <a
+          class:list={[
+            'nav-dropdown__summary',
+            'nav-misdeeds',
+            { 'nav-dropdown__summary--active': current === 'misdeeds' },
+          ]}
+          href={localePath(lang, '/misdeeds/')}
+          aria-current={current === 'misdeeds' ? 'page' : undefined}
+        >
+          {t('nav.misdeeds')}
+        </a>
       </div>
       <LangToggle lang={lang} />
       <div class="nav__socials">
@@ -111,6 +122,16 @@ function groupIsCurrent(items: typeof NAV_ITEMS): boolean {
               </div>
             ))
           }
+          <div class="nav-drawer__group">
+            <a
+              class="nav-drawer__item"
+              href={localePath(lang, '/misdeeds/')}
+              aria-current={current === 'misdeeds' ? 'page' : undefined}
+            >
+              <span class="nav-drawer__title">{t('nav.misdeeds')}</span>
+              <span class="nav-drawer__desc">{t('nav.misdeeds.desc')}</span>
+            </a>
+          </div>
           <SocialLinks lang={lang} variant="drawer" />
         </div>
       </details>
@@ -279,6 +300,13 @@ function groupIsCurrent(items: typeof NAV_ITEMS): boolean {
   }
   .nav-dropdown__summary--active {
     color: var(--accent-strong);
+  }
+  a.nav-misdeeds {
+    text-decoration: none;
+  }
+  a.nav-misdeeds:hover {
+    text-decoration: none;
+    color: var(--text);
   }
   .nav-dropdown__panel {
     position: absolute;

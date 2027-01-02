@@ -506,6 +506,26 @@ export default {
   'nav.whoami.desc': 'ببینید این سایت از بازدید شما چه می‌خواند.',
   'nav.memorial': 'یادبود Claude',
   'nav.memorial.desc': 'دیوار گزارش‌های خودداوطلبانهٔ حساب‌های مسدودشدهٔ Claude.',
+  'nav.misdeeds': 'خلاف‌ها',
+  'nav.misdeeds.desc': 'گاه‌شمار کارهای بحث‌برانگیز پیرامون Claude، همراه با منبع عمومی.',
+  'misdeeds.meta.title': 'خلاف‌های Claude',
+  'misdeeds.meta.description':
+    'ثبت زمانی معکوس کارهایی که Anthropic پیرامون Claude انجام داده و برای کاربران نامطلوب یا بحث‌برانگیز بوده است. هر مورد منبع عمومی دارد.',
+  'misdeeds.title': 'خلاف‌های Claude',
+  'misdeeds.lead':
+    'یکی‌یکی ثبت می‌شود. اینجا کارهایی آمده که Anthropic پیرامون Claude انجام داده و برای کاربران نامطلوب یا بحث‌برانگیز بوده است. هر مورد منبع عمومی دارد و از جدید به قدیم مرتب شده است.',
+  'misdeeds.folder': 'پرونده · CLAUDE MISDEEDS',
+  'misdeeds.stat.events': 'رویدادهای ثبت‌شده',
+  'misdeeds.stat.latest': 'آخرین مورد',
+  'misdeeds.stat.china': 'مربوط به کاربران چین',
+  'misdeeds.filter.label': 'پالایش موارد',
+  'misdeeds.filter.all': 'همه',
+  'misdeeds.filter.china': 'مربوط به چین',
+  'misdeeds.latest': 'آخرین مورد',
+  'misdeeds.chinaTag': 'مربوط به چین',
+  'misdeeds.source': 'منبع',
+  'misdeeds.note':
+    'این صفحه گزارش‌های عمومی و توضیحات رسمی را گردآوری می‌کند و نتیجهٔ حقوقی دربارهٔ هیچ طرفی نیست. موارد مربوط به دعوا یادداشت می‌کنند که پرونده هنوز در دادگاه است.',
 
   'whoami.meta.title': 'اثر انگشت مرورگر و تست نشت WebRTC | Fuck Claude',
   'whoami.meta.description':
