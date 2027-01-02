@@ -230,7 +230,7 @@ const titleAccent = titleLead ? titleText.slice(titleLead.length) : titleText;
   }
   .md-hero {
     position: relative;
-    margin: 28px 0 18px;
+    margin: 16px 0 12px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 22px;
@@ -250,12 +250,12 @@ const titleAccent = titleLead ? titleText.slice(titleLead.length) : titleText;
     border-radius: 0 0 10px 10px;
   }
   .md-hero__main {
-    padding: 52px 36px 30px;
+    padding: 38px 28px 14px;
   }
   .md-hero h1 {
     font-family: var(--serif);
-    margin: 0 0 10px;
-    font-size: clamp(2.2rem, 4.4vw, 3rem);
+    margin: 0 0 6px;
+    font-size: clamp(1.7rem, 3.2vw, 2.15rem);
     line-height: 1.15;
   }
   .md-hero h1 em {
@@ -265,32 +265,36 @@ const titleAccent = titleLead ? titleText.slice(titleLead.length) : titleText;
   .md-hero__lead {
     max-width: 62ch;
     color: var(--muted);
-    margin: 0 0 22px;
+    margin: 0 0 10px;
     line-height: 1.6;
     font-size: 1.02rem;
   }
   .md-hero__nums {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
+    align-items: baseline;
   }
   .md-num {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
     background: var(--bg-soft);
     border: 1px dashed var(--border-strong);
-    border-radius: 14px;
-    padding: 10px 16px;
-    min-width: 120px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    min-width: 0;
   }
   .md-num b {
-    display: block;
+    display: inline;
     font-family: var(--mono);
-    font-size: 1.6rem;
+    font-size: 1.05rem;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
   }
   .md-num span {
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
   .md-num--hot b {
     color: var(--high);
@@ -535,7 +539,7 @@ const titleAccent = titleLead ? titleText.slice(titleLead.length) : titleText;
   }
   @media (max-width: 760px) {
     .md-hero__main {
-      padding: 52px 18px 22px;
+      padding: 38px 16px 12px;
     }
     .md-feat {
       grid-template-columns: 1fr;
