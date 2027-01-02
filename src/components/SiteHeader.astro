@@ -75,17 +75,19 @@ function groupIsCurrent(items: typeof NAV_ITEMS): boolean {
             </details>
           ))
         }
-        <a
-          class:list={[
-            'nav-dropdown__summary',
-            'nav-misdeeds',
-            { 'nav-dropdown__summary--active': current === 'misdeeds' },
-          ]}
-          href={localePath(lang, '/misdeeds/')}
-          aria-current={current === 'misdeeds' ? 'page' : undefined}
-        >
-          {t('nav.misdeeds')}
-        </a>
+        <div class="nav-dropdown">
+          <a
+            class:list={[
+              'nav-dropdown__summary',
+              'nav-misdeeds',
+              { 'nav-dropdown__summary--active': current === 'misdeeds' },
+            ]}
+            href={localePath(lang, '/misdeeds/')}
+            aria-current={current === 'misdeeds' ? 'page' : undefined}
+          >
+            {t('nav.misdeeds')}
+          </a>
+        </div>
       </div>
       <LangToggle lang={lang} />
       <div class="nav__socials">
