@@ -125,10 +125,6 @@ export const ui = {
     'community.relatedGuide': 'Related guide',
 
     'hero.title': 'Are you a Claude “China\u00A0user”?',
-    'hero.point.scan':
-      'This check looks at browser time zone, language, Chinese fonts, and Intl locale to see if Claude Code would treat you as a China user.',
-    'hero.point.local': 'The scan stays in the browser. The China-user score is not uploaded.',
-    'hero.point.ip': 'IP purity is a separate check and is not added to this score.',
     'hero.badge.local': 'China scan stays local',
     'hero.badge.noUpload': 'China score stays on-device',
     'hero.badge.openSource': 'Open source',
@@ -840,7 +836,7 @@ export const ui = {
   },
 
   zh: {
-    'meta.title': 'Fuck Claude｜Claude 中国用户检测',
+    'meta.title': 'Fuck Claude｜检测你是不是 Claude 中国用户',
     'meta.description':
       '检测浏览器时区、语言、中文字体与 locale，评估你是不是会被 Claude Code 视为中国用户。检测留在浏览器本地。IP 纯净度是单独检查，不会并入这项评分。',
     'meta.keywords':
@@ -941,11 +937,7 @@ export const ui = {
 
     'community.relatedGuide': '相关指南',
 
-    'hero.title': 'Claude 中国用户检测：你是「Claude 中国用户」吗',
-    'hero.point.scan':
-      '这项检测看浏览器时区、语言、中文字体和 Intl locale，用来判断 Claude Code 会不会把你当成中国用户。',
-    'hero.point.local': '检测留在浏览器本地，中国用户分不会上传。',
-    'hero.point.ip': 'IP 纯净度是另一项检查，不会并入这项评分。',
+    'hero.title': '你是「Claude 中国用户」吗',
     'hero.badge.local': '中国用户检测留在本地',
     'hero.badge.noUpload': '中国用户分不上传',
     'hero.badge.openSource': '开源代码',
